@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aziz Tahin - Bursa'nın tadı</title>
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-SemiBold.otf"); font-weight: 600; }
+      @font-face { font-family: "AzizSerif"; src: url("fonts/Playfair-Italic.ttf"); font-style: italic; }
+
+      :root {
+        --krem: #f6ecd9;
+        --susam: #e3c48f;
+        --kahve: #4a2c17;
+        --koyu: #2a170a;
+        --kirmizi: #b3202a;
+        --altin: #d9a441;
+      }
+
+      html, body {
+        margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--koyu); font-family: "AzizSans", sans-serif; color: var(--krem);
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--koyu); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+
+      /* Instagram güvenli alanı: üst 230, alt 480, sağ 230 yazısız kalır */
+      .safe { position: absolute; left: 80px; top: 260px; width: 740px; }
+
+      .kicker { font-weight: 700; font-size: 40px; letter-spacing: 6px; color: var(--altin); }
+      .big { font-weight: 900; font-size: 124px; line-height: 0.95; letter-spacing: -4px; margin: 0; }
+      .serif { font-family: "AzizSerif", serif; font-style: italic; font-weight: 400; }
+      .pill { display: inline-block; font-weight: 900; border-radius: 22px; }
+      .photo { position: absolute; background-size: cover; background-position: center; }
+      .shade { position: absolute; inset: 0; }
+      .mapcard {
+        position: absolute; left: 70px; width: 940px; border-radius: 34px; overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); border: 8px solid var(--krem); background: #f1f1f1;
+      }
+      .mapcard img { display: block; width: 100%; }
+      .credit { position: absolute; right: 16px; bottom: 10px; font-weight: 600; font-size: 22px; color: #5f6368; background: rgba(255,255,255,0.85); padding: 2px 10px; border-radius: 8px; }
+      .ring { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 10px solid var(--kirmizi); opacity: 0; }
+      .pin {
+        position: absolute; width: 120px; height: 120px; border-radius: 50% 50% 50% 0;
+        background: var(--kirmizi); transform: rotate(-45deg); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+      }
+      .pin:after { content: ""; position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%; background: var(--krem); }
+    
+      .num { display: inline-block; width: 130px; height: 130px; border-radius: 50%; background: var(--kirmizi); color: var(--krem); font-weight: 900; font-size: 84px; line-height: 130px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+      .lbl { font-weight: 900; font-size: 96px; line-height: 0.98; letter-spacing: -3px; margin-top: 26px; text-shadow: 0 6px 24px rgba(0,0,0,0.55); }
+      .bant { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(180deg, rgba(30,15,5,0.92) 0%, rgba(30,15,5,0.75) 45%, rgba(30,15,5,0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="bursanin-tadi" data-width="1080" data-height="1920" data-start="0" data-duration="25.0">
+      <div id="s1" class="scene clip" data-start="0.0" data-duration="3.9" data-track-index="1" style="z-index: 3"><div class="bant"></div>
+        <div class="safe"><div class="kicker" id="k1">AZİZ TAHİN · BURSA</div><h1 class="big" id="t1" style="margin-top: 22px; font-size: 78px">Uzaktaki sevdiklerinize<br>Bursa'nın tadını<br>gönderin.</h1></div></div>
+<div id="s2" class="scene clip" data-start="3.9" data-duration="2.2" data-track-index="1" style="z-index: 3"><div class="bant"></div>
+        <div class="safe"><div class="kicker" id="k2"></div><h1 class="big" id="t2" style="margin-top: 22px; font-size: 90px">Taş değirmende<br>çekilmiş<br>hakiki tahin…</h1></div></div>
+<div id="s3" class="scene clip" data-start="6.1" data-duration="3.4" data-track-index="1">
+        <div class="photo" id="p3" style="inset: 0; background-image: url('assets/p3.jpg'); background-position: 50% 55%"></div><div class="bant"></div>
+        <div class="safe"><div class="lbl" id="l3" style="font-size: 66px">…yanında da Orhaneli'de,<br>Uludağ'ın eteklerinde…</div></div></div>
+<div id="s4" class="scene clip" data-start="9.5" data-duration="3.8" data-track-index="1">
+        <div class="photo" id="p4" style="inset: 0; background-image: url('assets/p4.jpg'); background-position: 50% 50%"></div><div class="bant"></div>
+        <div class="safe"><div class="lbl" id="l4" style="font-size: 86px">…yapılan doğal<br>üzüm pekmezi.</div></div></div>
+<div id="s5" class="scene clip" data-start="13.3" data-duration="3.7" data-track-index="1" style="z-index: 3"><div class="bant"></div>
+        <div class="safe"><div class="kicker" id="k5"></div><h1 class="big" id="t5" style="margin-top: 22px; font-size: 70px">Siz seçin, biz özenle<br>paketleyip kapılarına<br>kadar gönderelim.</h1></div></div>
+<div id="s6" class="scene clip" data-start="17.0" data-duration="2.4" data-track-index="1" style="z-index: 3"><div class="bant"></div>
+        <div class="safe"><div class="kicker" id="k6"></div><h1 class="big" id="t6" style="margin-top: 22px; font-size: 86px">Türkiye'nin her<br>iline kargo<br>yapıyoruz.</h1></div></div>
+<div id="s7" class="scene clip" data-start="19.4" data-duration="5.6" data-track-index="1" style="background: var(--krem); z-index: 5">
+        <div class="safe" style="top: 250px"><div id="c1" style="font-weight: 900; font-size: 92px; line-height: 0.95; color: var(--kirmizi); letter-spacing: -3px">SİPARİŞ İÇİN</div>
+        <div id="c2" style="font-weight: 700; font-size: 42px; line-height: 1.3; margin-top: 18px; color: var(--kahve)"></div></div>
+        <div class="safe" style="top: 1230px"><div id="c3"><span class="pill" style="background: var(--kahve); color: var(--krem); font-size: 60px; line-height: 1.12; padding: 26px 34px">DM'DEN<br />TAHİN YAZIN</span></div>
+        <div id="c4" style="margin-top: 28px; font-weight: 700; font-size: 44px; color: var(--kahve)">Türkiye'nin her iline gönderim<br /><span style="color: var(--kirmizi)">@aziz.tahin</span></div></div></div>
+      <video id="v1" class="clip" src="assets/v1.mp4" muted playsinline data-start="0.0" data-duration="3.9" data-track-index="2" style="z-index: 2; position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover"></video>
+<video id="v2" class="clip" src="assets/v2.mp4" muted playsinline data-start="3.9" data-duration="2.2" data-track-index="2" style="z-index: 2; position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover"></video>
+<video id="v5" class="clip" src="assets/v5.mp4" muted playsinline data-start="13.3" data-duration="3.7" data-track-index="2" style="z-index: 2; position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover"></video>
+<video id="v6" class="clip" src="assets/v6.mp4" muted playsinline data-start="17.0" data-duration="2.4" data-track-index="2" style="z-index: 2; position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover"></video>
+<video id="vk" class="clip" src="assets/kavanoz.mp4" muted playsinline data-start="19.4" data-duration="3.37" data-track-index="2" style="z-index: 6; position: absolute; left: 0; top: 590px; width: 1080px; height: 608px; object-fit: cover"></video>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          if (19.4 > 0) { tl.set("#s7", { autoAlpha: 0 }, 0); tl.set("#s7", { autoAlpha: 1 }, 19.4); } 
+if (17.0 > 0) { tl.set("#s6", { autoAlpha: 0 }, 0); tl.set("#s6", { autoAlpha: 1 }, 17.0); } tl.set("#s6", { autoAlpha: 0 }, 19.4);
+if (13.3 > 0) { tl.set("#s5", { autoAlpha: 0 }, 0); tl.set("#s5", { autoAlpha: 1 }, 13.3); } tl.set("#s5", { autoAlpha: 0 }, 17.0);
+if (9.5 > 0) { tl.set("#s4", { autoAlpha: 0 }, 0); tl.set("#s4", { autoAlpha: 1 }, 9.5); } tl.set("#s4", { autoAlpha: 0 }, 13.3);
+if (6.1 > 0) { tl.set("#s3", { autoAlpha: 0 }, 0); tl.set("#s3", { autoAlpha: 1 }, 6.1); } tl.set("#s3", { autoAlpha: 0 }, 9.5);
+if (3.9 > 0) { tl.set("#s2", { autoAlpha: 0 }, 0); tl.set("#s2", { autoAlpha: 1 }, 3.9); } tl.set("#s2", { autoAlpha: 0 }, 6.1);
+if (0.0 > 0) { tl.set("#s1", { autoAlpha: 0 }, 0); tl.set("#s1", { autoAlpha: 1 }, 0.0); } tl.set("#s1", { autoAlpha: 0 }, 3.9);
+tl.fromTo("#k1", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, 0.0);
+tl.fromTo("#t1", { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, ease: "back.out(1.7)", duration: 0.45 }, 0.1);
+tl.fromTo("#k2", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, 3.9);
+tl.fromTo("#t2", { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, ease: "back.out(1.7)", duration: 0.45 }, 4.0);
+tl.fromTo("#p3", { scale: 1.18 }, { scale: 1.02, duration: 3.4, ease: "power1.out" }, 6.1);
+tl.fromTo("#l3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 6.3);
+tl.fromTo("#p4", { scale: 1.18 }, { scale: 1.02, duration: 3.8, ease: "power1.out" }, 9.5);
+tl.fromTo("#l4", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.7);
+tl.fromTo("#k5", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, 13.3);
+tl.fromTo("#t5", { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, ease: "back.out(1.7)", duration: 0.45 }, 13.4);
+tl.fromTo("#k6", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, 17.0);
+tl.fromTo("#t6", { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, ease: "back.out(1.7)", duration: 0.45 }, 17.1);
+tl.fromTo("#c1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "back.out(1.7)", duration: 0.45 }, 19.45);
+tl.fromTo("#c2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 19.7);
+tl.fromTo("#vk", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 19.4);
+tl.fromTo("#c3", { opacity: 0, scale: 0.8, transformOrigin: "left center" }, { opacity: 1, scale: 1, ease: "back.out(1.7)", duration: 0.45 }, 20.0);
+tl.to("#c3", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20.7);
+tl.fromTo("#c4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 20.299999999999997);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["bursanin-tadi"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>
