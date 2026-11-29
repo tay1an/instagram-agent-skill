@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<title>Kış sabahı kahramanları</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+@font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Bold.otf"); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#1b2a4a; font-family:"AzizSans",sans-serif; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.scene { position:absolute; inset:0; overflow:hidden; }
+.cap { position:absolute; z-index:5; left:70px; right:110px; top:250px; font-weight:900; font-size:84px; line-height:1.03; color:#fff; letter-spacing:-2px; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+.cap .y { color:#ffd36b; } .cap .r { color:#b3202a; }
+.koyu { color:#4a2c17; text-shadow:none; }
+.pill { display:inline-block; background:#b3202a; color:#fff; font-weight:900; font-size:72px; line-height:1.1; padding:28px 40px; border-radius:26px; box-shadow:0 14px 30px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="kis-kahramanlari" data-width="1080" data-height="1920" data-start="0" data-duration="27">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="jar" viewBox="0 0 120 160">
+  <rect x="22" y="0" width="76" height="26" rx="8" fill="#c8232c"/><rect x="22" y="18" width="76" height="8" fill="#9e1a22"/>
+  <path d="M14 34 Q14 26 24 26 H96 Q106 26 106 34 V146 Q106 160 92 160 H28 Q14 160 14 146 Z" fill="#e9d4a8"/>
+  <path d="M20 40 Q20 32 28 32 H40 V150 H30 Q20 150 20 140 Z" fill="#fff" opacity=".35"/>
+  <rect x="14" y="62" width="92" height="62" fill="#fbf3e2"/><rect x="14" y="62" width="92" height="10" fill="#c8232c"/><rect x="14" y="114" width="92" height="10" fill="#c8232c"/>
+  <text x="60" y="94" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="17" fill="#b3202a">AZİZ</text>
+  <text x="60" y="110" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="15" fill="#a77b2a">TAHİN</text>
+</symbol>
+<symbol id="pekjar" viewBox="0 0 120 160">
+  <rect x="22" y="0" width="76" height="26" rx="8" fill="#d9a441"/><rect x="22" y="18" width="76" height="8" fill="#b8862c"/>
+  <path d="M14 34 Q14 26 24 26 H96 Q106 26 106 34 V146 Q106 160 92 160 H28 Q14 160 14 146 Z" fill="#3a1608"/>
+  <path d="M20 40 Q20 32 28 32 H40 V150 H30 Q20 150 20 140 Z" fill="#fff" opacity=".18"/>
+  <rect x="14" y="62" width="92" height="62" fill="#fbf3e2"/><rect x="14" y="62" width="92" height="10" fill="#d9a441"/><rect x="14" y="114" width="92" height="10" fill="#d9a441"/>
+  <text x="60" y="100" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="17" fill="#3a1608">PEKMEZ</text>
+</symbol>
+<symbol id="susam" viewBox="0 0 200 260">
+  <path d="M100 8 C160 40 190 120 180 180 C170 240 130 256 100 256 C70 256 30 240 20 180 C10 120 40 40 100 8 Z" fill="#f3dfae" stroke="#8a5a2b" stroke-width="7"/>
+  <path d="M70 40 C55 70 48 110 52 150" stroke="#fff" stroke-width="10" fill="none" opacity=".55" stroke-linecap="round"/>
+  <ellipse cx="74" cy="150" rx="13" ry="17" fill="#2a170a"/><ellipse cx="126" cy="150" rx="13" ry="17" fill="#2a170a"/>
+  <circle cx="79" cy="144" r="5" fill="#fff"/><circle cx="131" cy="144" r="5" fill="#fff"/>
+  <ellipse cx="56" cy="182" rx="14" ry="8" fill="#f2a08f" opacity=".7"/><ellipse cx="144" cy="182" rx="14" ry="8" fill="#f2a08f" opacity=".7"/>
+  <path d="M82 188 Q100 208 118 188" stroke="#2a170a" stroke-width="7" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="spoon" viewBox="0 0 60 200">
+  <rect x="25" y="70" width="10" height="130" rx="5" fill="#c9ccd3"/><ellipse cx="30" cy="40" rx="26" ry="38" fill="#d9dce2"/><ellipse cx="30" cy="36" rx="20" ry="28" fill="#e2c38c"/>
+</symbol>
+<symbol id="cloud" viewBox="0 0 300 120"><g fill="#fff"><circle cx="70" cy="80" r="40"/><circle cx="130" cy="55" r="55"/><circle cx="200" cy="70" r="45"/><circle cx="245" cy="88" r="30"/><rect x="40" y="80" width="230" height="40" rx="20"/></g></symbol>
+<symbol id="yuz" viewBox="0 0 120 60">
+  <ellipse cx="38" cy="22" rx="9" ry="12" fill="#2a170a"/><ellipse cx="82" cy="22" rx="9" ry="12" fill="#2a170a"/>
+  <circle cx="41" cy="18" r="3.5" fill="#fff"/><circle cx="85" cy="18" r="3.5" fill="#fff"/>
+  <path d="M46 42 Q60 56 74 42" stroke="#2a170a" stroke-width="6" fill="none" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+<!-- 1: buz kesen Bursa -->
+<div id="s1" class="scene clip" data-start="0" data-duration="4.4" data-track-index="1" style="background:linear-gradient(#1c2b5a,#4a6aa8 70%,#8fb3e0)">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <path d="M-50 1350 L330 880 L430 960 L560 800 L760 1040 L1130 1350 Z" fill="#9fb4d8"/>
+    <path d="M330 880 L410 980 L340 960 L300 1000 L250 970Z M560 800 L650 920 L590 905 L545 940 L490 890Z" fill="#fff"/>
+    <g fill="#2b3360"><rect x="0" y="1380" width="1080" height="540"/><rect x="20" y="1290" width="130" height="130"/><rect x="170" y="1250" width="100" height="170"/>
+      <ellipse cx="520" cy="1290" rx="110" ry="80"/><rect x="410" y="1290" width="220" height="130"/><rect x="370" y="1110" width="18" height="300"/><rect x="652" y="1110" width="18" height="300"/>
+      <rect x="720" y="1280" width="120" height="140"/><rect x="860" y="1240" width="110" height="180"/><rect x="980" y="1300" width="120" height="120"/></g>
+    <g fill="#fff"><rect x="20" y="1282" width="130" height="16" rx="8"/><rect x="170" y="1242" width="100" height="16" rx="8"/><ellipse cx="520" cy="1218" rx="70" ry="16"/>
+      <rect x="720" y="1272" width="120" height="16" rx="8"/><rect x="860" y="1232" width="110" height="16" rx="8"/><rect x="980" y="1292" width="120" height="16" rx="8"/><rect x="0" y="1372" width="1080" height="20"/></g>
+    <g fill="#dff3ff"><path d="M40 1298 l10 40 l10 -40Z M90 1298 l8 30 l8 -30Z M190 1258 l10 46 l10 -46Z M740 1288 l9 36 l9 -36Z M880 1248 l10 44 l10 -44Z M1010 1308 l8 30 l8 -30Z"/></g>
+  </svg>
+  <div id="kar1" style="position:absolute;inset:0"></div>
+  <div class="cap" id="c1">Soğuk bir kış sabahı…<br/><span class="y">Bursa buz kesti.</span></div>
+</div>
+
+<!-- 2: Soğuk Sabah -->
+<div id="s2" class="scene clip" data-start="4.4" data-duration="4.4" data-track-index="1" style="background:linear-gradient(#2a3d78,#6d8cc7)">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <g id="kotu">
+      <g fill="#cfe9ff"><circle cx="420" cy="840" r="150"/><circle cx="600" cy="790" r="180"/><circle cx="770" cy="870" r="130"/><rect x="300" y="860" width="560" height="140" rx="70"/></g>
+      <path d="M470 820 L560 860 M730 820 L640 860" stroke="#16305e" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="530" cy="900" rx="20" ry="26" fill="#16305e"/><ellipse cx="670" cy="900" rx="20" ry="26" fill="#16305e"/>
+      <ellipse id="agiz" cx="600" cy="975" rx="44" ry="26" fill="#16305e"/>
+    </g>
+    <g id="ruzgar" stroke="#e6f4ff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9">
+      <path d="M560 1040 Q500 1120 560 1180 T520 1320"/><path d="M640 1040 Q700 1130 640 1200 T690 1330"/><path d="M600 1050 Q600 1150 600 1260"/>
+    </g>
+    <g id="yatak">
+      <rect x="140" y="1440" width="800" height="200" rx="40" fill="#7a4fa0"/>
+      <path d="M150 1460 Q260 1340 370 1460 Q480 1350 590 1460 Q700 1340 810 1460 Q880 1400 930 1460 V1520 H150Z" fill="#b28bd6"/>
+      <rect x="120" y="1380" width="50" height="320" rx="20" fill="#5a3a22"/><rect x="910" y="1380" width="50" height="320" rx="20" fill="#5a3a22"/>
+    </g>
+  </svg>
+  <div class="cap" id="c2"><span class="y">"Soğuk Sabah"</span><br/>herkesi yorganın<br/>altına hapsetti.</div>
+</div>
+
+<!-- 3: kahramanlar -->
+<div id="s3" class="scene clip" data-start="8.8" data-duration="4.4" data-track-index="1" style="background:#b3202a">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <g id="patlama" opacity=".9"><path d="M540 1180 L470 -200 L610 -200Z M540 1180 L1400 500 L1400 750Z M540 1180 L-300 500 L-300 750Z M540 1180 L1400 1700 L1200 2100Z M540 1180 L-300 1700 L-100 2100Z M540 1180 L470 2400 L610 2400Z" fill="#d9363e"/></g>
+    <g id="hTahin"><g transform="translate(60,960) scale(1.5)">
+      <path class="pel" d="M40 40 Q-60 180 -20 330 L120 280 L260 330 Q300 180 200 40Z" fill="#ffd36b"/>
+      <use href="#jar" x="0" y="0" width="240" height="320"/>
+      <use href="#yuz" x="60" y="70" width="120" height="60"/>
+      <rect x="-6" y="200" width="40" height="18" rx="9" fill="#ffd36b"/><rect x="206" y="200" width="40" height="18" rx="9" fill="#ffd36b"/>
+    </g></g>
+    <g id="hPekmez"><g transform="translate(660,960) scale(1.5)">
+      <path class="pel" d="M40 40 Q-60 180 -20 330 L120 280 L260 330 Q300 180 200 40Z" fill="#ffffff"/>
+      <use href="#pekjar" x="0" y="0" width="240" height="320"/>
+      <use href="#yuz" x="60" y="70" width="120" height="60"/>
+      <rect x="-6" y="200" width="40" height="18" rx="9" fill="#ffffff"/><rect x="206" y="200" width="40" height="18" rx="9" fill="#ffffff"/>
+    </g></g>
+  </svg>
+  <div class="cap" id="c3">Ama iki kahraman<br/>yola çıktı:<br/><span class="y">Tahin ve Pekmez!</span></div>
+</div>
+
+<!-- 4: kaşıklar ve ekmek -->
+<div id="s4" class="scene clip" data-start="13.2" data-duration="4.2" data-track-index="1" style="background:linear-gradient(#ffcf8a,#f6a35b)">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <use id="k1" href="#spoon" x="440" y="760" width="120" height="400"/>
+    <use id="k2" href="#spoon" x="520" y="760" width="120" height="400"/>
+    <g id="ekmekler">
+      <g id="e1"><rect x="310" y="1320" width="200" height="190" rx="50" fill="#e9a44c"/><rect x="330" y="1340" width="160" height="150" rx="40" fill="#f6d7a0"/></g>
+      <g id="e2"><rect x="570" y="1320" width="200" height="190" rx="50" fill="#e9a44c"/><rect x="590" y="1340" width="160" height="150" rx="40" fill="#f6d7a0"/></g>
+    </g>
+    <rect x="260" y="1420" width="560" height="300" rx="60" fill="#c9ccd3"/><rect x="300" y="1440" width="480" height="24" rx="12" fill="#8d9098"/>
+    <circle cx="760" cy="1600" r="24" fill="#b3202a"/>
+  </svg>
+  <div class="cap koyu" id="c4">Kaşıklar hazır,<br/><span class="r">ekmekler kızardı…</span></div>
+</div>
+
+<!-- 5: Bursa uyandı -->
+<div id="s5" class="scene clip" data-start="17.4" data-duration="5.2" data-track-index="1" style="background:#f3e3c3">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <defs><clipPath id="cam"><rect x="560" y="620" width="420" height="480" rx="10"/></clipPath></defs>
+    <rect x="540" y="600" width="460" height="520" rx="18" fill="#8a5a2b"/>
+    <g clip-path="url(#cam)">
+      <rect x="560" y="620" width="420" height="480" fill="#9fd4f2"/><rect x="560" y="900" width="420" height="200" fill="#ffe2a8" opacity=".7"/>
+      <circle id="gunes5" cx="880" cy="760" r="70" fill="#ffd34d"/>
+      <g transform="translate(470,300) scale(0.6)">
+        <g id="eriyen"><g fill="#cfe9ff"><circle cx="230" cy="760" r="80"/><circle cx="330" cy="730" r="95"/><rect x="160" y="760" width="250" height="80" rx="40"/></g>
+          <ellipse cx="290" cy="790" rx="12" ry="16" fill="#16305e"/><ellipse cx="350" cy="790" rx="12" ry="16" fill="#16305e"/>
+          <path d="M290 830 Q320 812 350 830" stroke="#16305e" stroke-width="8" fill="none"/></g>
+        <g id="damla" fill="#a7d3f5"><path d="M250 860 q10 20 0 30 q-10 -10 0 -30Z"/><path d="M330 870 q10 20 0 30 q-10 -10 0 -30Z"/></g>
+      </g>
+      <g fill="#6b5a7a"><rect x="560" y="1020" width="420" height="80"/><rect x="580" y="990" width="60" height="40"/><ellipse cx="760" cy="1010" rx="50" ry="34"/><rect x="700" y="940" width="8" height="90"/><rect x="812" y="940" width="8" height="90"/><rect x="860" y="980" width="70" height="50"/></g>
+    </g>
+    <rect x="766" y="620" width="10" height="480" fill="#8a5a2b"/><rect x="560" y="855" width="420" height="10" fill="#8a5a2b"/>
+    <rect x="520" y="1110" width="500" height="26" rx="8" fill="#6e4520"/>
+    <rect x="0" y="1260" width="1080" height="660" fill="#a8693a"/>
+    <g stroke="#8a5428" stroke-width="6"><line x1="0" y1="1420" x2="1080" y2="1420"/><line x1="0" y1="1600" x2="1080" y2="1600"/><line x1="0" y1="1780" x2="1080" y2="1780"/></g>
+    <rect x="0" y="1260" width="1080" height="24" fill="#c98a4f"/>
+    <defs><pattern id="ortu5" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#fff"/><rect width="40" height="40" fill="#d9363e"/><rect x="40" y="40" width="40" height="40" fill="#d9363e"/></pattern></defs>
+    <rect x="160" y="1300" width="760" height="620" fill="url(#ortu5)" opacity=".95"/>
+    <defs>
+      <radialGradient id="thnG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f1d9a8"/><stop offset=".7" stop-color="#dcb67c"/><stop offset="1" stop-color="#c79a5c"/></radialGradient>
+      <radialGradient id="pekG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8a3a14"/><stop offset=".45" stop-color="#5a1f0a"/><stop offset="1" stop-color="#2e0d03"/></radialGradient>
+      <linearGradient id="kaseG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d4cc"/></linearGradient>
+    </defs>
+    <ellipse cx="540" cy="1700" rx="380" ry="50" fill="#000" opacity=".18"/>
+    <path d="M200 1440 Q220 1700 540 1710 Q860 1700 880 1440Z" fill="url(#kaseG)"/>
+    <path d="M250 1520 Q540 1600 830 1520" stroke="#b3202a" stroke-width="16" fill="none" opacity=".85"/>
+    <ellipse cx="540" cy="1440" rx="340" ry="110" fill="#f4f1ea"/>
+    <ellipse cx="540" cy="1446" rx="305" ry="92" fill="url(#thnG)"/>
+    <g id="pekmez" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="spr" d="M550 1446 C580 1430 610 1446 596 1466 C578 1490 512 1484 500 1452 C488 1418 548 1398 600 1404 C670 1412 702 1452 676 1482 C644 1516 540 1520 480 1500 C420 1478 404 1436 440 1410 C480 1382 560 1374 640 1384 C720 1396 770 1430 760 1470" stroke="#3a1206" stroke-width="22"/>
+      <path class="spr" d="M550 1446 C580 1430 610 1446 596 1466 C578 1490 512 1484 500 1452 C488 1418 548 1398 600 1404 C670 1412 702 1452 676 1482 C644 1516 540 1520 480 1500 C420 1478 404 1436 440 1410 C480 1382 560 1374 640 1384 C720 1396 770 1430 760 1470" stroke="#8a3a14" stroke-width="7" opacity=".8" transform="translate(-3,-5)"/>
+    </g>
+    <g id="parlak" fill="#fff" opacity="0"><ellipse cx="606" cy="1400" rx="14" ry="4"/><ellipse cx="470" cy="1494" rx="12" ry="4"/><ellipse cx="690" cy="1474" rx="10" ry="3"/></g>
+    <rect id="akis" x="548" y="1000" width="16" height="0" rx="8" fill="#4a1708"/>
+    <g id="ekmek5" transform="rotate(10 140 1600)"><rect x="40" y="1540" width="190" height="170" rx="46" fill="#c98636"/><rect x="56" y="1556" width="158" height="138" rx="36" fill="#f3d9a3"/>
+      <path d="M68 1590 Q140 1560 200 1590 Q170 1640 80 1630Z" fill="#d9b06c"/><path d="M90 1600 Q140 1588 180 1606" stroke="#4a1708" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+    <use href="#jar" x="70" y="1150" width="150" height="200"/><use href="#pekjar" x="860" y="1150" width="150" height="200"/>
+  </svg>
+  <div class="cap koyu" id="c5">Sofra kuruldu,<br/><span class="r">Bursa uyandı.</span></div>
+</div>
+
+<div id="sK" class="scene clip" data-start="22.0" data-duration="5.0" data-track-index="1" style="background:#f6ecd9">
+  <img id="kLogo" src="assets/logo.png" style="position:absolute;left:290px;top:250px;width:500px" />
+  <svg id="kJar" style="position:absolute;left:420px;top:620px" width="240" height="320"><use href="#jar" width="240" height="320"/></svg>
+  <div id="kT" style="position:absolute;left:60px;right:60px;top:1000px;text-align:center;font-weight:900;font-size:72px;line-height:1.05;color:#4a2c17;letter-spacing:-2px">Kahramanlarınız<br/>sofranızda mı? <span style="color:#b3202a">Yoksa…</span></div>
+  <div id="kC" style="position:absolute;left:0;right:0;top:1250px;text-align:center"><div class="pill">DM'den<br/>TAHİN yazın</div>
+    <div style="margin-top:24px;font-weight:700;font-size:42px;color:#4a2c17">Türkiye'nin her iline gönderiyoruz<br/><span style="color:#b3202a">@aziz.tahin</span></div></div>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tl = gsap.timeline({ paused: true });
+  const baslik = (sel, a) => tl.fromTo(sel, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, a);
+
+  // 1 kar
+  const k = document.getElementById("kar1");
+  for (let i = 0; i < 70; i++) { const x = (i * 157) % 1080, r = 5 + (i % 4) * 3, y0 = -50 - (i * 97) % 1900;
+    k.insertAdjacentHTML("beforeend", `<div class="kt" style="position:absolute;left:${x}px;top:${y0}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:#fff;opacity:${0.5 + (i % 5) / 10}"></div>`); }
+  tl.fromTo(".kt", { y: 0 }, { y: 2100, duration: 4.4, ease: "none" }, 0);
+  baslik("#c1", 0.3);
+  // 2
+  tl.fromTo("#kotu", { y: -700 }, { y: 0, duration: 0.7, ease: "back.out(1.4)" }, 4.5);
+  tl.fromTo("#agiz", { scaleY: 0.5, svgOrigin: "600 975" }, { scaleY: 1.4, svgOrigin: "600 975", duration: 0.3, yoyo: true, repeat: 5 }, 5.3);
+  tl.fromTo("#ruzgar", { opacity: 0, y: -40 }, { opacity: 0.9, y: 60, duration: 0.6, repeat: 4 }, 5.3);
+  tl.fromTo("#yatak", { x: -8 }, { x: 8, duration: 0.07, yoyo: true, repeat: 40, ease: "none" }, 5.6);
+  baslik("#c2", 4.6);
+  // 3
+  tl.fromTo("#patlama", { rotation: 0, svgOrigin: "540 1180" }, { rotation: 30, svgOrigin: "540 1180", duration: 4.4, ease: "none" }, 8.8);
+  tl.fromTo("#hTahin", { x: -800, y: 300, rotation: -20, svgOrigin: "240 1200" }, { x: 0, y: 0, rotation: 0, svgOrigin: "240 1200", duration: 0.8, ease: "back.out(1.3)" }, 9.3);
+  tl.fromTo("#hPekmez", { x: 800, y: 300, rotation: 20, svgOrigin: "840 1200" }, { x: 0, y: 0, rotation: 0, svgOrigin: "840 1200", duration: 0.8, ease: "back.out(1.3)" }, 9.6);
+  tl.to(".pel", { skewX: 6, duration: 0.25, yoyo: true, repeat: 9, ease: "sine.inOut" }, 10.2);
+  tl.to("#hTahin, #hPekmez", { y: -30, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, 10.4);
+  baslik("#c3", 9.0);
+  // 4
+  tl.fromTo("#k1", { rotation: 0, svgOrigin: "500 1160" }, { rotation: 28, svgOrigin: "500 1160", duration: 0.4, ease: "back.out(3)" }, 13.6);
+  tl.fromTo("#k2", { rotation: 0, svgOrigin: "580 1160" }, { rotation: -28, svgOrigin: "580 1160", duration: 0.4, ease: "back.out(3)" }, 13.6);
+  tl.fromTo("#k1, #k2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 13.3);
+  tl.fromTo("#e1", { y: 120 }, { y: -260, duration: 0.5, ease: "power2.out" }, 15.0);
+  tl.fromTo("#e2", { y: 120 }, { y: -300, duration: 0.5, ease: "power2.out" }, 15.15);
+  tl.to("#e1, #e2", { y: -220, duration: 0.4, ease: "bounce.out" }, 15.6);
+  baslik("#c4", 13.4);
+  // 5
+  tl.fromTo("#gunes5", { y: 260 }, { y: 0, duration: 1.5, ease: "power2.out" }, 17.5);
+  tl.fromTo("#eriyen", { scale: 1, svgOrigin: "290 800" }, { scale: 0.2, svgOrigin: "290 800", duration: 2.2, ease: "power1.in" }, 17.8);
+  tl.to("#eriyen", { opacity: 0, duration: 0.4 }, 19.8);
+  tl.fromTo("#damla", { y: 0, opacity: 1 }, { y: 200, opacity: 0, duration: 0.8, repeat: 2 }, 17.8);
+  tl.fromTo("#akis", { height: 0 }, { height: 430, duration: 0.5, ease: "power1.in" }, 18.2);
+  tl.to("#akis", { y: 430, height: 0, duration: 0.5, ease: "power1.in" }, 19.3);
+  tl.fromTo("#akis", { height: 0 }, { height: 446, duration: 0.4, ease: "power1.in" }, 18.2);
+  tl.to("#akis", { y: 446, height: 0, duration: 0.4, ease: "power1.in" }, 20.1);
+  tl.fromTo(".spr", { strokeDasharray: 1700, strokeDashoffset: 1700 }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut" }, 18.6);
+  tl.fromTo("#parlak", { opacity: 0 }, { opacity: 0.7, duration: 0.4 }, 20.1);
+  tl.fromTo("#ekmek5", { x: -400 }, { x: 0, duration: 0.6, ease: "back.out(1.5)" }, 20.2);
+  baslik("#c5", 17.6);
+
+
+  tl.fromTo("#sK", { clipPath: "circle(0px at 540px 960px)" }, { clipPath: "circle(1200px at 540px 960px)", duration: 0.6, ease: "power2.in" }, 22.0);
+  tl.fromTo("#kJar", { y: -900, rotation: -15, transformOrigin: "50% 100%" }, { y: 0, rotation: 0, duration: 0.7, ease: "bounce.out" }, 22.3);
+  tl.fromTo("#kLogo", { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 22.6);
+  tl.fromTo("#kT", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, 23.0);
+  tl.fromTo("#kC", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 23.5);
+  tl.to("#kC .pill", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 24.3);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["kis-kahramanlari"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>

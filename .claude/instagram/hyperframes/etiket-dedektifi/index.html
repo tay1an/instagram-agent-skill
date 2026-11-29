@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<title>Etiket dedektifi</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+@font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Bold.otf"); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#1b2a4a; font-family:"AzizSans",sans-serif; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.scene { position:absolute; inset:0; overflow:hidden; }
+.cap { position:absolute; z-index:5; left:70px; right:110px; top:250px; font-weight:900; font-size:84px; line-height:1.03; color:#fff; letter-spacing:-2px; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+.cap .y { color:#ffd36b; } .cap .r { color:#b3202a; }
+.koyu { color:#4a2c17; text-shadow:none; }
+.pill { display:inline-block; background:#b3202a; color:#fff; font-weight:900; font-size:72px; line-height:1.1; padding:28px 40px; border-radius:26px; box-shadow:0 14px 30px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="etiket-dedektifi" data-width="1080" data-height="1920" data-start="0" data-duration="27.2">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="jar" viewBox="0 0 120 160">
+  <rect x="22" y="0" width="76" height="26" rx="8" fill="#c8232c"/><rect x="22" y="18" width="76" height="8" fill="#9e1a22"/>
+  <path d="M14 34 Q14 26 24 26 H96 Q106 26 106 34 V146 Q106 160 92 160 H28 Q14 160 14 146 Z" fill="#e9d4a8"/>
+  <path d="M20 40 Q20 32 28 32 H40 V150 H30 Q20 150 20 140 Z" fill="#fff" opacity=".35"/>
+  <rect x="14" y="62" width="92" height="62" fill="#fbf3e2"/><rect x="14" y="62" width="92" height="10" fill="#c8232c"/><rect x="14" y="114" width="92" height="10" fill="#c8232c"/>
+  <text x="60" y="94" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="17" fill="#b3202a">AZİZ</text>
+  <text x="60" y="110" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="15" fill="#a77b2a">TAHİN</text>
+</symbol>
+<symbol id="pekjar" viewBox="0 0 120 160">
+  <rect x="22" y="0" width="76" height="26" rx="8" fill="#d9a441"/><rect x="22" y="18" width="76" height="8" fill="#b8862c"/>
+  <path d="M14 34 Q14 26 24 26 H96 Q106 26 106 34 V146 Q106 160 92 160 H28 Q14 160 14 146 Z" fill="#3a1608"/>
+  <path d="M20 40 Q20 32 28 32 H40 V150 H30 Q20 150 20 140 Z" fill="#fff" opacity=".18"/>
+  <rect x="14" y="62" width="92" height="62" fill="#fbf3e2"/><rect x="14" y="62" width="92" height="10" fill="#d9a441"/><rect x="14" y="114" width="92" height="10" fill="#d9a441"/>
+  <text x="60" y="100" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="17" fill="#3a1608">PEKMEZ</text>
+</symbol>
+<symbol id="susam" viewBox="0 0 200 260">
+  <path d="M100 8 C160 40 190 120 180 180 C170 240 130 256 100 256 C70 256 30 240 20 180 C10 120 40 40 100 8 Z" fill="#f3dfae" stroke="#8a5a2b" stroke-width="7"/>
+  <path d="M70 40 C55 70 48 110 52 150" stroke="#fff" stroke-width="10" fill="none" opacity=".55" stroke-linecap="round"/>
+  <ellipse cx="74" cy="150" rx="13" ry="17" fill="#2a170a"/><ellipse cx="126" cy="150" rx="13" ry="17" fill="#2a170a"/>
+  <circle cx="79" cy="144" r="5" fill="#fff"/><circle cx="131" cy="144" r="5" fill="#fff"/>
+  <ellipse cx="56" cy="182" rx="14" ry="8" fill="#f2a08f" opacity=".7"/><ellipse cx="144" cy="182" rx="14" ry="8" fill="#f2a08f" opacity=".7"/>
+  <path d="M82 188 Q100 208 118 188" stroke="#2a170a" stroke-width="7" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="spoon" viewBox="0 0 60 200">
+  <rect x="25" y="70" width="10" height="130" rx="5" fill="#c9ccd3"/><ellipse cx="30" cy="40" rx="26" ry="38" fill="#d9dce2"/><ellipse cx="30" cy="36" rx="20" ry="28" fill="#e2c38c"/>
+</symbol>
+<symbol id="cloud" viewBox="0 0 300 120"><g fill="#fff"><circle cx="70" cy="80" r="40"/><circle cx="130" cy="55" r="55"/><circle cx="200" cy="70" r="45"/><circle cx="245" cy="88" r="30"/><rect x="40" y="80" width="230" height="40" rx="20"/></g></symbol>
+<symbol id="yuz" viewBox="0 0 120 60">
+  <ellipse cx="38" cy="22" rx="9" ry="12" fill="#2a170a"/><ellipse cx="82" cy="22" rx="9" ry="12" fill="#2a170a"/>
+  <circle cx="41" cy="18" r="3.5" fill="#fff"/><circle cx="85" cy="18" r="3.5" fill="#fff"/>
+  <path d="M46 42 Q60 56 74 42" stroke="#2a170a" stroke-width="6" fill="none" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+<!-- 1: market -->
+<div id="s1" class="scene clip" data-start="0" data-duration="4.4" data-track-index="1" style="background:#e9e2d4">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <rect x="0" y="990" width="1080" height="30" fill="#8a5a2b"/><rect x="0" y="1320" width="1080" height="30" fill="#8a5a2b"/>
+    <g><rect x="81.6" y="820" width="76.8" height="27.2" rx="8" fill="#7a7a7a"/>
+    <rect x="60" y="843.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="60" y="888.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="241.6" y="820" width="76.8" height="27.2" rx="8" fill="#5e7fa3"/>
+    <rect x="220" y="843.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="220" y="888.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="401.6" y="820" width="76.8" height="27.2" rx="8" fill="#8a6d4a"/>
+    <rect x="380" y="843.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="380" y="888.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="561.6" y="820" width="76.8" height="27.2" rx="8" fill="#6d8a5e"/>
+    <rect x="540" y="843.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="540" y="888.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="721.6" y="820" width="76.8" height="27.2" rx="8" fill="#7a7a7a"/>
+    <rect x="700" y="843.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="700" y="888.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="881.6" y="820" width="76.8" height="27.2" rx="8" fill="#5e7fa3"/>
+    <rect x="860" y="843.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="860" y="888.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="81.6" y="1150" width="76.8" height="27.2" rx="8" fill="#8a6d4a"/>
+    <rect x="60" y="1173.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="60" y="1218.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="241.6" y="1150" width="76.8" height="27.2" rx="8" fill="#6d8a5e"/>
+    <rect x="220" y="1173.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="220" y="1218.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="401.6" y="1150" width="76.8" height="27.2" rx="8" fill="#7a7a7a"/>
+    <rect x="380" y="1173.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="380" y="1218.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="561.6" y="1150" width="76.8" height="27.2" rx="8" fill="#5e7fa3"/>
+    <rect x="540" y="1173.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="540" y="1218.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="721.6" y="1150" width="76.8" height="27.2" rx="8" fill="#8a6d4a"/>
+    <rect x="700" y="1173.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="700" y="1218.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g><g><rect x="881.6" y="1150" width="76.8" height="27.2" rx="8" fill="#6d8a5e"/>
+    <rect x="860" y="1173.8" width="120" height="146.2" rx="14.399999999999999" fill="#e2d6bd"/>
+    <rect x="860" y="1218.0" width="120" height="57.800000000000004" fill="#b9b9b9"/></g>
+    <rect x="0" y="1560" width="1080" height="360" fill="#cfc4ad"/>
+    <g id="ded1"><g transform="translate(0,1100) scale(1.6)">
+  <path d="M40 330 L60 170 Q100 140 140 170 L160 330Z" fill="#c9a26b"/>
+  <path d="M100 170 L80 330 M100 170 L120 330" stroke="#a37f4c" stroke-width="6"/>
+  <rect x="62" y="320" width="26" height="60" fill="#3a2a1a"/><rect x="112" y="320" width="26" height="60" fill="#3a2a1a"/>
+  <circle cx="100" cy="120" r="52" fill="#ffd9b0"/>
+  <path d="M70 140 Q100 158 130 140" stroke="#5a3a22" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="82" cy="112" r="7" fill="#2a170a"/><circle cx="118" cy="112" r="7" fill="#2a170a"/>
+  <ellipse cx="100" cy="76" rx="86" ry="16" fill="#5a3a22"/><path d="M48 76 Q52 20 100 20 Q148 20 152 76Z" fill="#6e4a2c"/><rect x="50" y="58" width="100" height="12" fill="#2a170a"/>
+  <g class="buyutec"><line x1="160" y1="230" x2="200" y2="190" stroke="#5a3a22" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="222" cy="168" r="34" fill="#cfeaff" fill-opacity=".5" stroke="#5a3a22" stroke-width="10"/></g>
+</g></g>
+  </svg>
+  <div class="cap koyu" id="c1">Dedektif iş başında:<br/><span class="r">raftaki tahin</span><br/>kavanozunu inceliyor.</div>
+</div>
+
+<!-- 2: etiketin arkası -->
+<div id="s2" class="scene clip" data-start="4.4" data-duration="4.2" data-track-index="1" style="background:#2b3a55">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <rect x="390" y="760" width="300" height="80" rx="20" fill="#7a7a7a"/>
+    <rect x="290" y="820" width="500" height="760" rx="70" fill="#e2d6bd"/>
+    <rect x="290" y="1000" width="500" height="380" fill="#f4f1ea"/>
+    <text x="540" y="1080" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="44" fill="#2a170a">İÇİNDEKİLER</text>
+    <g fill="#c9c9c9"><rect x="340" y="1120" width="400" height="22" rx="11"/><rect x="340" y="1166" width="340" height="22" rx="11"/><rect x="340" y="1212" width="380" height="22" rx="11"/></g>
+    <g id="mercek"><circle cx="540" cy="1080" r="150" fill="#cfeaff" fill-opacity=".25" stroke="#5a3a22" stroke-width="22"/><line x1="650" y1="1190" x2="800" y2="1340" stroke="#5a3a22" stroke-width="34" stroke-linecap="round"/></g>
+  </svg>
+  <div class="cap" id="c2">İpucu etiketin arkasında:<br/><span class="y">İçindekiler.</span></div>
+</div>
+
+<!-- 3: uzayan liste -->
+<div id="s3" class="scene clip" data-start="8.6" data-duration="4.2" data-track-index="1" style="background:#f4f1ea">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <text x="90" y="760" font-family="AzizSans" font-weight="900" font-size="60" fill="#2a170a">İÇİNDEKİLER:</text>
+    <g id="liste" fill="#c9c9c9"></g>
+    <g id="unlem"><circle cx="900" cy="760" r="80" fill="#b3202a"/><text x="900" y="800" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="110" fill="#fff">!</text></g>
+  </svg>
+  <div class="cap koyu" id="c3">Liste uzadıkça<br/>uzuyorsa <span class="r">dikkat!</span></div>
+</div>
+
+<!-- 4: tek kelime -->
+<div id="s4" class="scene clip" data-start="12.8" data-duration="4.0" data-track-index="1" style="background:#ffd36b">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <rect x="140" y="900" width="800" height="420" rx="30" fill="#fff" stroke="#2a170a" stroke-width="8"/>
+    <text x="200" y="990" font-family="AzizSans" font-weight="900" font-size="52" fill="#2a170a">İÇİNDEKİLER:</text>
+    <text id="kelime" x="540" y="1200" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="170" fill="#b3202a">SUSAM</text>
+  </svg>
+  <div class="cap koyu" id="c4">Hakiki tahinde<br/>tek kelime yazar:<br/><span class="r">susam.</span></div>
+</div>
+
+<!-- 5: dava kapandı -->
+<div id="s5" class="scene clip" data-start="16.8" data-duration="6.0" data-track-index="1" style="background:#2b3a55">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <g id="onyuz"><use href="#jar" x="300" y="760" width="480" height="640"/></g>
+    <g id="arka" opacity="0">
+      <rect x="390" y="760" width="300" height="104" rx="30" fill="#c8232c"/>
+      <path d="M356 896 Q356 864 396 864 H684 Q724 864 724 896 V1344 Q724 1400 668 1400 H412 Q356 1400 356 1344 Z" fill="#e9d4a8"/>
+      <rect x="356" y="1000" width="368" height="260" fill="#fbf3e2"/>
+      <text x="540" y="1090" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="44" fill="#2a170a">İçindekiler:</text>
+      <text x="540" y="1190" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="80" fill="#b3202a">susam</text>
+    </g>
+    <g id="ded5"><g transform="translate(40,1260) scale(1.2)">
+  <path d="M40 330 L60 170 Q100 140 140 170 L160 330Z" fill="#c9a26b"/>
+  <path d="M100 170 L80 330 M100 170 L120 330" stroke="#a37f4c" stroke-width="6"/>
+  <rect x="62" y="320" width="26" height="60" fill="#3a2a1a"/><rect x="112" y="320" width="26" height="60" fill="#3a2a1a"/>
+  <circle cx="100" cy="120" r="52" fill="#ffd9b0"/>
+  <path d="M70 140 Q100 158 130 140" stroke="#5a3a22" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="82" cy="112" r="7" fill="#2a170a"/><circle cx="118" cy="112" r="7" fill="#2a170a"/>
+  <ellipse cx="100" cy="76" rx="86" ry="16" fill="#5a3a22"/><path d="M48 76 Q52 20 100 20 Q148 20 152 76Z" fill="#6e4a2c"/><rect x="50" y="58" width="100" height="12" fill="#2a170a"/>
+  <g class="buyutec"><line x1="160" y1="230" x2="200" y2="190" stroke="#5a3a22" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="222" cy="168" r="34" fill="#cfeaff" fill-opacity=".5" stroke="#5a3a22" stroke-width="10"/></g>
+</g></g>
+    <g id="parilti" fill="#ffd36b"><path class="pr" d="M300 820 l12 34 l34 12 l-34 12 l-12 34 l-12 -34 l-34 -12 l34 -12Z"/><path class="pr" d="M800 900 l10 28 l28 10 l-28 10 l-10 28 l-10 -28 l-28 -10 l28 -10Z"/><path class="pr" d="M780 1300 l12 34 l34 12 l-34 12 l-12 34 l-12 -34 l-34 -12 l34 -12Z"/></g>
+  </svg>
+  <div class="cap" id="c5">Dedektif <span class="y">Aziz Tahin'i</span><br/>çeviriyor…</div>
+</div>
+
+<div id="sK" class="scene clip" data-start="22.2" data-duration="5.0" data-track-index="1" style="background:#f6ecd9">
+  <img id="kLogo" src="assets/logo.png" style="position:absolute;left:290px;top:250px;width:500px" />
+  <svg id="kJar" style="position:absolute;left:420px;top:620px" width="240" height="320"><use href="#jar" width="240" height="320"/></svg>
+  <div id="kT" style="position:absolute;left:60px;right:60px;top:1000px;text-align:center;font-weight:900;font-size:72px;line-height:1.05;color:#4a2c17;letter-spacing:-2px">Sipariş için</div>
+  <div id="kC" style="position:absolute;left:0;right:0;top:1250px;text-align:center"><div class="pill">DM'den<br/>TAHİN yazın</div>
+    <div style="margin-top:24px;font-weight:700;font-size:42px;color:#4a2c17">Türkiye'nin her iline gönderiyoruz<br/><span style="color:#b3202a">@aziz.tahin</span></div></div>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tl = gsap.timeline({ paused: true });
+  const baslik = (sel, a) => tl.fromTo(sel, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, a);
+
+  // 1
+  tl.fromTo("#ded1", { x: -500 }, { x: 0, duration: 1.4, ease: "power2.out" }, 0.2);
+  tl.fromTo("#ded1", { y: 0 }, { y: -14, duration: 0.18, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.2);
+  tl.fromTo("#ded1 .buyutec", { rotation: 0, svgOrigin: "160 230" }, { rotation: -25, svgOrigin: "160 230", duration: 0.4, yoyo: true, repeat: 4 }, 1.8);
+  baslik("#c1", 0.3);
+  // 2
+  tl.fromTo("#mercek", { x: -300, y: 300 }, { x: 0, y: 0, duration: 1.0, ease: "power2.out" }, 4.6);
+  tl.to("#mercek", { x: 40, y: 80, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 5.7);
+  baslik("#c2", 4.6);
+  // 3
+  const L = document.getElementById("liste");
+  for (let i = 0; i < 16; i++) L.insertAdjacentHTML("beforeend", `<rect class="li" x="90" y="${820 + i * 64}" width="${420 + (i * 137) % 420}" height="34" rx="17"/>`);
+  tl.fromTo(".li", { scaleX: 0, svgOrigin: "90 0" }, { scaleX: 1, svgOrigin: "90 0", duration: 0.18, stagger: 0.16, ease: "power2.out" }, 8.8);
+  tl.fromTo("#unlem", { scale: 0, svgOrigin: "900 760" }, { scale: 1, svgOrigin: "900 760", duration: 0.4, ease: "back.out(3)" }, 10.6);
+  tl.to("#unlem", { rotation: 12, svgOrigin: "900 760", duration: 0.12, yoyo: true, repeat: 9 }, 11.0);
+  baslik("#c3", 8.8);
+  // 4
+  tl.fromTo("#kelime", { scale: 3, opacity: 0, svgOrigin: "540 1150" }, { scale: 1, opacity: 1, svgOrigin: "540 1150", duration: 0.4, ease: "power3.in" }, 13.6);
+  tl.to("#kelime", { scale: 1.08, svgOrigin: "540 1150", duration: 0.3, yoyo: true, repeat: 3 }, 14.2);
+  baslik("#c4", 13.0);
+  // 5
+  tl.fromTo("#onyuz", { scaleX: 1, svgOrigin: "540 1080" }, { scaleX: 0, svgOrigin: "540 1080", duration: 0.35, ease: "power2.in" }, 18.0);
+  tl.set("#arka", { opacity: 1 }, 18.35);
+  tl.fromTo("#arka", { scaleX: 0, svgOrigin: "540 1080" }, { scaleX: 1, svgOrigin: "540 1080", duration: 0.35, ease: "power2.out" }, 18.35);
+  tl.fromTo("#ded5", { x: -400 }, { x: 0, duration: 0.8, ease: "power2.out" }, 16.9);
+  tl.fromTo(".pr", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.15, ease: "back.out(3)" }, 19.0);
+  tl.to(".pr", { scale: 0.7, transformOrigin: "50% 50%", duration: 0.3, yoyo: true, repeat: 5 }, 19.6);
+  baslik("#c5", 17.0);
+
+
+  tl.fromTo("#sK", { clipPath: "circle(0px at 540px 960px)" }, { clipPath: "circle(1200px at 540px 960px)", duration: 0.6, ease: "power2.in" }, 22.2);
+  tl.fromTo("#kJar", { y: -900, rotation: -15, transformOrigin: "50% 100%" }, { y: 0, rotation: 0, duration: 0.7, ease: "bounce.out" }, 22.5);
+  tl.fromTo("#kLogo", { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 22.8);
+  tl.fromTo("#kT", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, 23.2);
+  tl.fromTo("#kC", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 23.7);
+  tl.to("#kC .pill", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 24.5);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["etiket-dedektifi"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>
