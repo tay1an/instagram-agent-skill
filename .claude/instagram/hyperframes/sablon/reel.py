@@ -46,7 +46,7 @@ for i, s in enumerate(spec["sahneler"], 1):
         scenes.append(f'''<div id="s{i}" class="scene clip" data-start="{a}" data-duration="{s["sure"]}" data-track-index="1" style="background: var(--krem); z-index: 5">
         <div class="safe" style="top: 250px"><div id="c1" style="font-weight: 900; font-size: {s.get("boy",92)}px; line-height: 0.95; color: var(--kirmizi); letter-spacing: -3px">{s["baslik"]}</div>
         <div id="c2" style="font-weight: 700; font-size: 42px; line-height: 1.3; margin-top: 18px; color: var(--kahve)">{s.get("alt","")}</div></div>
-        <div class="safe" style="top: 1230px"><div id="c3"><span class="pill" style="background: var(--kahve); color: var(--krem); font-size: 60px; line-height: 1.12; padding: 26px 34px">SİPARİŞ İÇİN<br />DM'DEN YAZIN</span></div>
+        <div class="safe" style="top: 1230px"><div id="c3"><span class="pill" style="background: var(--kahve); color: var(--krem); font-size: 60px; line-height: 1.12; padding: 26px 34px">{s.get("pill", "SİPARİŞ İÇİN<br />DM'DEN YAZIN")}</span></div>
         <div id="c4" style="margin-top: 28px; font-weight: 700; font-size: 44px; color: var(--kahve)">Türkiye'nin her iline gönderim<br /><span style="color: var(--kirmizi)">@aziz.tahin</span></div></div></div>''')
         anim += [f'tl.fromTo("#c1", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, ease: "back.out(1.7)", duration: 0.45 }}, {a + 0.05});',
                  f'tl.fromTo("#c2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {a + 0.3});',
