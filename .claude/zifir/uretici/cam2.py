@@ -9,7 +9,7 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 OLCEK = float(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] != "x" else 1.0
 W, H, FPS = int(1080 * OLCEK), int(1920 * OLCEK), 30
 SES = os.path.join(BURA, "uzak.m4a")
-T0, SURE = 35.5, 30.0
+T0, SURE = 35.5, 35.7
 NF = int(SURE * FPS)
 rng = np.random.default_rng(5)
 S = OLCEK
@@ -23,6 +23,11 @@ CAM_X = 540.0
 ZEMIN = 1300.0
 UK, AK, UY, BA, GV, BR = 100, 96, 122, 120, 210, 40   # üst kol, alt kol, uyluk, baldır, gövde, baş yarıçapı
 DOKUN = 23.54
+UZAT = (35.7 - DOKUN) / (30.0 - DOKUN)   # dokunuştan sonrası sözlere göre yayılır
+
+
+def zt(t):
+    return t if t <= DOKUN else DOKUN + (t - DOKUN) * UZAT
 
 
 def sm(x):
@@ -90,7 +95,7 @@ def anahtarlar():
     k.append((27.8, P(x=X0 - 12, govde=0, bas=22, omL=-8), {"R": (X0 + 4, 910)}))
     k.append((28.8, P(x=X0 - 60, y=226, govde=20, bas=30, omR=42, dirR=-48, omL=36, dirL=-42, kalL=135, dizL=-142, kalR=128, dizR=-136), None))  # oturur, başını dizlerine
     k.append((30.0, P(x=X0 - 60, y=228, govde=24, bas=36, omR=44, dirR=-48, omL=38, dirL=-42, kalL=135, dizL=-142, kalR=128, dizR=-136), None))
-    return k
+    return [(zt(t), p, e) for t, p, e in k]
 
 
 
@@ -198,7 +203,7 @@ def ciz(buf, eld, o):
         yon = 1 if o["bas"][0] <= CAM_X else -1
         L(u, (u[0] + 16 * yon, u[1] + 3), 14)
         d, u = o["kol" + s_]; L(o["omuz"], d); L(d, u, 14)
-        cv2.circle(eld, P_(u), int(15 * k), 1.0, -1, cv2.LINE_AA, 2)
+        cv2.circle(buf, P_(u), int(10.5 * k), 1.0, -1, cv2.LINE_AA, 2)
     cv2.circle(buf, P_(o["bas"]), int(BR * k), 1.0, -1, cv2.LINE_AA, 2)
 
 
@@ -215,7 +220,7 @@ rms = cv2.GaussianBlur((rms / rms.max()).reshape(-1, 1), (1, 7), 0).ravel()
 def isik_durumu(t):
     """Duyguya göre ışık: (parlaklık, sıcaklık 0-1, soğuk/ayna 0-1)."""
     keys = [(0, 0.92, 0.2, 0), (8.3, 0.95, 0.35, 0), (12.0, 0.9, 0.25, 0), (15.6, 0.62, 0.0, 0), (16.4, 0.8, 0.6, 0),
-            (20.5, 0.98, 0.85, 0), (DOKUN, 1.0, 0.8, 0.2), (26.0, 0.8, 0.2, 0.7), (28.5, 0.85, 0.75, 0.3), (30, 0.85, 0.8, 0.3)]
+            (20.5, 0.98, 0.85, 0), (DOKUN, 1.0, 0.8, 0.2), (zt(26.0), 0.8, 0.2, 0.7), (zt(28.5), 0.85, 0.75, 0.3), (SURE, 0.85, 0.8, 0.3)]
     for i in range(len(keys) - 1):
         a, b = keys[i], keys[i + 1]
         if a[0] <= t <= b[0]:
@@ -306,7 +311,7 @@ if __name__ == "__main__":
         ims = [cv2.resize(kare(int(float(v) * FPS)), (216, 384)) for v in sys.argv[2].split(",")]
         cv2.imwrite(sys.argv[3], cv2.cvtColor(np.concatenate(ims, 1), cv2.COLOR_RGB2BGR)); sys.exit()
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-ss", str(T0), "-t", str(SURE), "-i", SES, "-af", f"afade=t=in:d=0.3,afade=t=out:st={SURE - 1.5}:d=1.5",
+                           "-ss", str(T0), "-t", str(SURE), "-i", SES, "-af", f"afade=t=in:d=0.3,afade=t=out:st={SURE - 1.0}:d=1.0",
                            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-b:v", "7M", "-maxrate", "10M",
                            "-bufsize", "14M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                            "-shortest", sys.argv[1]], stdin=subprocess.PIPE)
