@@ -189,29 +189,51 @@ def ayna(o):
     return r
 
 
-def ciz_adam(buf, o, kalin=1.0, deger=1.0):
-    def L(a, b, w):
-        cv2.line(buf, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), float(deger), int(w * kalin), cv2.LINE_AA)
-    for s_ in ("L", "R"):   # bacaklar (pantolon)
-        L(o["kalca" + s_], o["bacak" + s_][0], 50); L(o["bacak" + s_][0], o["bacak" + s_][1], 42)
-        ay = o["bacak" + s_][1]
-        cv2.ellipse(buf, (int(ay[0]), int(ay[1] + 6)), (36, 15), 0, 0, 360, float(deger), -1, cv2.LINE_AA)
-    # palto: omuzlardan kalçanın altına inen yamuk
-    oL, oR, kL, kR = o["omuzL"], o["omuzR"], o["kalcaL"], o["kalcaR"]
-    etek = 60
-    poly = np.array([(oL[0] - 10, oL[1] - 8), (oR[0] + 10, oR[1] - 8), (kR[0] + 26, kR[1] + etek), (kL[0] - 26, kL[1] + etek)], np.int32)
-    cv2.fillPoly(buf, [poly], float(deger), cv2.LINE_AA)
-    L(o["kalca"], o["boyun"], 60)
+def kapsul(buf, a, b, r1, r2, deger=1.0):
+    """a'dan b'ye incelen uzuv: iki daire ve teğet dörtgen."""
+    ax, ay = a; bx, by = b
+    dx, dy = bx - ax, by - ay; L = math.hypot(dx, dy) + 1e-6
+    nx, ny = -dy / L, dx / L
+    p = np.array([(ax + nx * r1, ay + ny * r1), (bx + nx * r2, by + ny * r2), (bx - nx * r2, by - ny * r2), (ax - nx * r1, ay - ny * r1)])
+    cv2.fillConvexPoly(buf, np.round(p * 4).astype(np.int32), float(deger), cv2.LINE_AA, 2)
+    cv2.circle(buf, (int(round(ax * 4)), int(round(ay * 4))), int(r1 * 4), float(deger), -1, cv2.LINE_AA, 2)
+    cv2.circle(buf, (int(round(bx * 4)), int(round(by * 4))), int(r2 * 4), float(deger), -1, cv2.LINE_AA, 2)
+
+
+def ciz_adam(buf, o, kalin=1.0, deger=1.0, eldiven=None, yon=1):
+    """Pandomimci siluet: incelen uzuvlar, palto, ayakkabı, melon şapka; eller ayrı 'eldiven' katmanına."""
+    k = kalin
+    kalca, boyun, bas = o["kalca"], o["boyun"], o["bas"]
+    # bacaklar: uyluk ve baldır incelir, ayakkabı yöne doğru uzar
     for s_ in ("L", "R"):
-        L(o["omuz" + s_], o["kol" + s_][0], 38); L(o["kol" + s_][0], o["kol" + s_][1], 30)
-        el = o["kol" + s_][1]
-        cv2.circle(buf, (int(el[0]), int(el[1])), int(21 * kalin), float(deger), -1, cv2.LINE_AA)   # beyaz eldiven yeri (siluette aynı)
-    b = o["bas"]
-    L(o["boyun"], (b[0], b[1] + BAS_R * 0.6), 30)
-    cv2.circle(buf, (int(b[0]), int(b[1])), int(BAS_R * kalin), float(deger), -1, cv2.LINE_AA)
-    # melon şapka
-    cv2.ellipse(buf, (int(b[0]), int(b[1] - BAS_R + 10)), (78, 14), 0, 0, 360, float(deger), -1, cv2.LINE_AA)
-    cv2.ellipse(buf, (int(b[0]), int(b[1] - BAS_R - 6)), (44, 40), 0, 180, 360, float(deger), -1, cv2.LINE_AA)
+        kal = o["kalca" + s_]; diz, ayak = o["bacak" + s_]
+        kapsul(buf, kal, diz, 27 * k, 21 * k, deger); kapsul(buf, diz, ayak, 21 * k, 14 * k, deger)
+        kapsul(buf, (ayak[0] - 10 * yon, ayak[1] + 8), (ayak[0] + 40 * yon, ayak[1] + 12), 14 * k, 11 * k, deger)
+    # gövde: göğüs geniş, bel dar, palto eteği açılır
+    gogus = (boyun[0] * 0.8 + kalca[0] * 0.2, boyun[1] * 0.8 + kalca[1] * 0.2)
+    bel = (boyun[0] * 0.35 + kalca[0] * 0.65, boyun[1] * 0.35 + kalca[1] * 0.65)
+    kapsul(buf, gogus, bel, 44 * k, 31 * k, deger)
+    kapsul(buf, bel, kalca, 31 * k, 40 * k, deger)
+    etek = np.array([(bel[0] - 30, bel[1]), (bel[0] + 30, bel[1]), (kalca[0] + 58, kalca[1] + 74), (kalca[0] - 58, kalca[1] + 74)])
+    cv2.fillConvexPoly(buf, np.round(etek * 4).astype(np.int32), float(deger), cv2.LINE_AA, 2)
+    kapsul(buf, o["omuzL"], o["omuzR"], 20 * k, 20 * k, deger)
+    # kollar
+    for s_ in ("L", "R"):
+        om = o["omuz" + s_]; dirs, el = o["kol" + s_]
+        kapsul(buf, om, dirs, 22 * k, 17 * k, deger); kapsul(buf, dirs, el, 17 * k, 12 * k, deger)
+        if eldiven is not None:   # beyaz eldiven: bileğin ötesinde yuvarlak el + başparmak
+            ux, uy = el[0] - dirs[0], el[1] - dirs[1]; L = math.hypot(ux, uy) + 1e-6
+            ux, uy = ux / L, uy / L
+            avuc = (el[0] + ux * 16, el[1] + uy * 16)
+            kapsul(eldiven, el, avuc, 15 * k, 19 * k, 1.0)
+            kapsul(eldiven, avuc, (avuc[0] + ux * 16 - uy * 4, avuc[1] + uy * 16 + ux * 4), 17 * k, 12 * k, 1.0)
+            kapsul(eldiven, avuc, (avuc[0] - uy * 18 * yon + ux * 4, avuc[1] + ux * 18 * yon + uy * 4), 8 * k, 6 * k, 1.0)
+            cv2.circle(eldiven, (int(el[0] * 4), int(el[1] * 4)), int(16 * 4), 1.0, -1, cv2.LINE_AA, 2)
+    # boyun, baş (hafif oval), melon şapka
+    kapsul(buf, boyun, (bas[0], bas[1] + BAS_R * 0.7), 15 * k, 14 * k, deger)
+    cv2.ellipse(buf, (int(bas[0] * 4), int(bas[1] * 4)), (int(BAS_R * 0.86 * 4), int(BAS_R * 4)), 0, 0, 360, float(deger), -1, cv2.LINE_AA, 2)
+    cv2.ellipse(buf, (int(bas[0] * 4), int((bas[1] - BAS_R * 0.72) * 4)), (int(62 * 4), int(10 * 4)), 0, 0, 360, float(deger), -1, cv2.LINE_AA, 2)
+    cv2.ellipse(buf, (int(bas[0] * 4), int((bas[1] - BAS_R * 0.8) * 4)), (int(38 * 4), int(40 * 4)), 0, 180, 360, float(deger), -1, cv2.LINE_AA, 2)
 
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -244,22 +266,26 @@ def kare(f):
     fr = fr * (1 - ZEMIN_M * 0.12)
     o = poz(t)
     # karakterler (yumuşak kenarlı siluet + yere düşen gölge)
-    bufL = np.zeros((H, W), np.float32); ciz_adam(bufL, o)
+    bufL = np.zeros((H, W), np.float32); eldL = np.zeros((H, W), np.float32); ciz_adam(bufL, o, eldiven=eldL, yon=1)
     ayna_gor = min(1.0, max(0.0, (t - 3.6) / 1.2))
     if t > DOKUN:   # ayna anı: öbür taraf yansımaya dönüşür
         ayna_gor = 1.0
-    bufR = np.zeros((H, W), np.float32)
+    bufR = np.zeros((H, W), np.float32); eldR = np.zeros((H, W), np.float32)
     if ayna_gor > 0:
-        ciz_adam(bufR, ayna(o))
-    golge = cv2.GaussianBlur(cv2.resize(cv2.resize(bufL + bufR, (W // 4, H // 4)), (W, H)), (0, 0), 14)
+        ciz_adam(bufR, ayna(o), eldiven=eldR, yon=-1)
+    golge = cv2.GaussianBlur(cv2.resize(cv2.resize(bufL + bufR + eldL + eldR, (W // 4, H // 4)), (W, H)), (0, 0), 14)
     golge = np.roll(golge, 26, 0) * (yy > ZEMIN_Y - 30) * 0.35
     fr = fr * (1 - golge[..., None])
-    bL = cv2.GaussianBlur(bufL, (0, 0), 1.0)[..., None]
+    bL = cv2.GaussianBlur(bufL, (0, 0), 0.7)[..., None]
     fr = fr * (1 - bL) + LACI * bL
+    eL = cv2.GaussianBlur(eldL, (0, 0), 0.7)[..., None]
+    fr = fr * (1 - eL) + KREM * 1.02 * eL
     if ayna_gor > 0:
         yans = 1.0 if t < DOKUN else 0.55 + 0.1 * math.sin(t * 2)   # dokunuştan sonra yarı saydam yansıma
-        bR = cv2.GaussianBlur(bufR, (0, 0), 1.0)[..., None] * ayna_gor * yans
+        bR = cv2.GaussianBlur(bufR, (0, 0), 0.7)[..., None] * ayna_gor * yans
         fr = fr * (1 - bR) + LACI * bR
+        eR = cv2.GaussianBlur(eldR, (0, 0), 0.7)[..., None] * ayna_gor * yans
+        fr = fr * (1 - eR) + KREM * 1.02 * eR
     # cam: ince dikey ışık çizgisi + hafif parıltı
     cam = np.exp(-((xx - CAM_X) / 2.2) ** 2) * (yy > 520) * (yy < ZEMIN_Y) * 0.18
     fr = fr + cam[..., None] * KREM * 0.6
