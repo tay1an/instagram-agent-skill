@@ -96,7 +96,9 @@ def anahtarlar():
     k.append((27.8, P(x=X0 - 12, govde=0, bas=22, omL=-8), {"R": (X0 + 4, 910)}))
     k.append((28.8, P(x=X0 - 60, y=226, govde=20, bas=30, omR=42, dirR=-48, omL=36, dirL=-42, kalL=135, dizL=-142, kalR=128, dizR=-136), None))  # oturur, başını dizlerine
     k.append((30.0, P(x=X0 - 60, y=228, govde=24, bas=36, omR=44, dirR=-48, omL=38, dirL=-42, kalL=135, dizL=-142, kalR=128, dizR=-136), None))
-    return [(zt(t), p, e) for t, p, e in k]
+    son = [(t_, P(x=x_, y=228, govde=g_, bas=b_, omR=44, dirR=-48, omL=38, dirL=-42, kalL=135, dizL=-142, kalR=128, dizR=-136), None)
+           for t_, x_, g_, b_ in ((37.6, X0 - 60, 24, 36), (40.6, X0 - 26, 30, 14), (46.3, X0 - 24, 31, 12))]
+    return [(zt(t), p, e) for t, p, e in k] + son   # final: cam solar, başlar birbirine yaslanır
 
 
 
@@ -301,7 +303,7 @@ def kare(f):
         fr = fr * (1 - b_[..., None] * a_) + LACI * b_[..., None] * a_
         fr = fr * (1 - e_[..., None] * a_) + KREM * 1.03 * e_[..., None] * a_
     # cam çizgisi
-    cam = np.exp(-((xxw - CAM_X) / 1.8) ** 2) * (yyw > 480) * (yyw < ZEMIN) * 0.16
+    cam = np.exp(-((xxw - CAM_X) / 1.8) ** 2) * (yyw > 480) * (yyw < ZEMIN) * 0.16 * (1 - sm((t - 37.0) / 4.0))
     fr = fr + cam[..., None] * KREM * 0.7
     # çarpma halkası
     if 1.46 <= t < 2.3:
@@ -339,17 +341,8 @@ def kare(f):
         r = np.sqrt((xxw - CAM_X) ** 2 + ((yyw - 700) * 0.9) ** 2)
         fr = fr + (np.exp(-((r - 1300 * g) / 50) ** 2) * math.exp(-g * 1.4) * 0.7)[..., None] * SICAK
         fr = fr + (np.exp(-(r / 28) ** 2) * math.exp(-g * 2.5) * 1.4)[..., None] * SICAK
-        sag = (xxw > CAM_X).astype(np.float32)[..., None] * sm(g / 1.2)
+        sag = (xxw > CAM_X).astype(np.float32)[..., None] * sm(g / 1.2) * (1 - sm((t - 37.0) / 4.0))
         fr = fr * (1 - sag * 0.12) + sag * 0.12 * SOGUK
-    kk = kok_ciz(t)
-    if kk is not None:
-        m, bul = kk
-        par_ = 0.55 + 0.45 * e
-        kok_isik = np.clip(m + cv2.GaussianBlur(m, (0, 0), 6 * S + 1) * 1.6, 0, 1.4)
-        fr = fr + kok_isik[..., None] * SICAK * 0.75 * par_
-        if bul > 0:
-            r_ = np.sqrt((xxw - CAM_X) ** 2 + ((yyw - 1560) * 1.3) ** 2)
-            fr = fr + (np.exp(-(r_ / 26) ** 2) * 1.3 + np.exp(-(r_ / 150) ** 2) * 0.35)[..., None] * SICAK * bul * par_
     vin = (1 - 0.45 * np.clip(((xxw - 540) / 860) ** 2 + ((yyw - 900) / 1260) ** 2, 0, 1))[..., None]
     fr = fr * vin
     if t > SURE - 1.8:

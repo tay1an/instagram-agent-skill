@@ -65,6 +65,10 @@ dosyadaki genel tercihlerden önce gelir; "Deneyler" sürerken deney koşulu boz
 
 - Sözleri birebir görüntüye çevirme ("bakışlar ok olup taşları kırıyor" gibi). Anlatım dolaylı,
   sezdiren, metaforik olsun; söz ile görüntü arasında boşluk bırak, izleyici kendisi bağlasın.
+- 29 Kasım tekrar uyarı (KESİN KURAL): şarkı paylaşımlarında hiçbir şekilde açık anlatım yok, hep üstü
+  kapalı. Sözdeki nesneyi ekrana koyma: "Köklerini versene"de kök, "Ufuk"ta ufuk çizgisi, "kalp"te kalp,
+  "alev"de ateş YOK. Üretmeden önce her sahneyi kontrol et: "Bu görüntü o anki sözün birebir resmi mi?"
+  Evetse değiştir. (Cam videosunda figürün altından kök çıkması bu yüzden reddedildi.)
 - Çizgi kanatlar (yelpaze gibi) beğenilmedi; kanat ya da benzeri büyük dönüşüm gerekiyorsa
   çok daha iyi çizilmeli ya da hiç kullanılmamalı.
 - Hareket istenir: her bölümde tek durağan görsel değil, sürekli akan bir hikâye.

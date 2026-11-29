@@ -219,10 +219,6 @@ def kare(f):
     e = float(rms[min(f, NF - 1)])
     net = sm((t - SIL - 0.3) / 1.5)
     dis = dis_dunya(t, net)
-    # ufuk: silinince ufuk çizgisinde ince ışık
-    if t > SIL:
-        u = sm((t - SIL - 0.6) / 2.0)
-        dis = dis + ((np.exp(-((YY - UFUK_Y) / 6) ** 2) * u * 0.8 + np.exp(-((YY - UFUK_Y) / 230) ** 2) * u * 0.35) * GOK_B)[..., None] * np.array([255, 190, 140], np.float32) * (0.9 + 0.2 * e)
     kucuk = cv2.resize(dis, (135, 240), interpolation=cv2.INTER_AREA)
     bugu = cv2.resize(cv2.GaussianBlur(kucuk, (0, 0), 5), (1080, 1920), interpolation=cv2.INTER_CUBIC)
     sis = 0.52 + 0.06 * LEKE
