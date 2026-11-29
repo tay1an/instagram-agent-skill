@@ -918,7 +918,8 @@
       "medya": [
         ".claude/instagram/gorseller/hikaye-2026-12-01.jpg"
       ],
-      "durum": "bekliyor"
+      "durum": "iptal",
+      "notu": "Kullanıcı iptal etti (29 Kasım)"
     },
     {
       "id": "2026-12-02-hikaye-sabah",
@@ -936,7 +937,8 @@
       "medya": [
         ".claude/instagram/gorseller/hikaye-2026-12-03.jpg"
       ],
-      "durum": "bekliyor"
+      "durum": "iptal",
+      "notu": "Kullanıcı iptal etti (29 Kasım)"
     },
     {
       "id": "2026-12-04-hikaye-sabah",
@@ -973,6 +975,24 @@
         ".claude/instagram/gorseller/hikaye-2026-12-07.jpg"
       ],
       "durum": "bekliyor"
+    },
+    {
+      "id": "2026-12-01-hikaye-sabah-yeni",
+      "tur": "hikaye",
+      "zaman": "2026-12-01 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-01b.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-03-hikaye-sabah-yeni",
+      "tur": "hikaye",
+      "zaman": "2026-12-03 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-03b.jpg"
+      ],
+      "durum": "taslak"
     }
   ]
 }
