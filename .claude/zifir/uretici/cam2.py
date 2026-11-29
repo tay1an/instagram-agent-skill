@@ -9,7 +9,8 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 OLCEK = float(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] != "x" else 1.0
 W, H, FPS = int(1080 * OLCEK), int(1920 * OLCEK), 30
 SES = os.path.join(BURA, "uzak.m4a")
-T0, SURE = 35.5, 35.7
+T0, SURE = 35.5, 46.3
+KOK0, KOK1 = 69.87 - 35.5, 42.2   # "Köklerini versene": kökler toprağın altında birleşir
 NF = int(SURE * FPS)
 rng = np.random.default_rng(5)
 S = OLCEK
@@ -220,13 +221,55 @@ rms = cv2.GaussianBlur((rms / rms.max()).reshape(-1, 1), (1, 7), 0).ravel()
 def isik_durumu(t):
     """Duyguya göre ışık: (parlaklık, sıcaklık 0-1, soğuk/ayna 0-1)."""
     keys = [(0, 0.92, 0.2, 0), (8.3, 0.95, 0.35, 0), (12.0, 0.9, 0.25, 0), (15.6, 0.62, 0.0, 0), (16.4, 0.8, 0.6, 0),
-            (20.5, 0.98, 0.85, 0), (DOKUN, 1.0, 0.8, 0.2), (zt(26.0), 0.8, 0.2, 0.7), (zt(28.5), 0.85, 0.75, 0.3), (SURE, 0.85, 0.8, 0.3)]
+            (20.5, 0.98, 0.85, 0), (DOKUN, 1.0, 0.8, 0.2), (zt(26.0), 0.8, 0.2, 0.7), (zt(28.5), 0.85, 0.75, 0.3), (35.7, 0.85, 0.8, 0.3), (42.0, 0.97, 1.0, 0.05), (SURE, 0.97, 1.0, 0.05)]
     for i in range(len(keys) - 1):
         a, b = keys[i], keys[i + 1]
         if a[0] <= t <= b[0]:
             q = sm((t - a[0]) / (b[0] - a[0]))
             return tuple(a[j] * (1 - q) + b[j] * q for j in (1, 2, 3))
     return keys[-1][1:]
+
+
+def kok_uret():
+    """Sol figürün altından camın altına doğru dallanan kökler; sağdaki ayna simetriği."""
+    r = np.random.default_rng(8)
+    kokler = []
+    def buyu(p, aci, uz, kal, t0, hedef, derin):
+        pts = [p]; ts = [t0]; x, y = p; a = aci
+        adim = 7.0
+        for i in range(int(uz / adim)):
+            if hedef is not None:
+                ha = math.atan2(hedef[0] - x, hedef[1] - y)
+                a += (ha - a) * 0.06
+            a += r.normal(0, 0.09)
+            x += adim * math.sin(a); y += adim * math.cos(a)
+            y = max(y, ZEMIN + 14)
+            pts.append((x, y)); ts.append(t0 + (i + 1) * adim / uz * (1 - t0) * (0.9 if derin == 0 else 0.6))
+            if derin < 2 and i > 4 and r.random() < 0.07:
+                buyu((x, y), a + r.choice([-1, 1]) * r.uniform(0.5, 1.1), uz * r.uniform(0.18, 0.35), kal * 0.55, ts[-1], None, derin + 1)
+        kokler.append((np.array(pts, np.float32), np.array(ts, np.float32), kal))
+    bx = X0 - 60
+    for i, (dx, hy) in enumerate([(0, 1560), (40, 1480), (-30, 1640)]):
+        buyu((bx + dx, ZEMIN + 14), 0.5 + 0.2 * i, 420 + 60 * i, 4.2 - i * 0.8, 0.02 * i, (CAM_X - 2, hy), 0)
+    return kokler
+
+
+KOKLER = kok_uret()
+
+
+def kok_ciz(t):
+    g = sm((t - KOK0) / (KOK1 - KOK0))
+    if g <= 0:
+        return None
+    m = np.zeros((H, W), np.float32)
+    for pts, ts, kal in KOKLER:
+        n = int(np.searchsorted(ts, g))
+        if n < 2:
+            continue
+        for p in (pts[:n], np.c_[2 * CAM_X - pts[:n, 0], pts[:n, 1]]):
+            cv2.polylines(m, [np.round(p * S * 4).astype(np.int32)], False, 1.0, max(1, int(kal * S)), cv2.LINE_AA, 2)
+    bul = sm((t - (KOK0 + (KOK1 - KOK0) * 0.82)) / 1.8)
+    return m, bul
 
 
 def kare(f):
@@ -237,7 +280,7 @@ def kare(f):
     renk = renk * (1 - sog * 0.5) + SOGUK * sog * 0.5
     spot = np.exp(-(((xxw - 540) / 520) ** 2 + ((yyw - 900) / 780) ** 2))[..., None]
     fr = LACI * 0.55 + spot * (renk * par * (0.95 + 0.05 * e) - LACI * 0.55)
-    fr = fr * (1 - (yyw > ZEMIN + 12).astype(np.float32)[..., None] * 0.14)
+    fr = fr * (1 - (yyw > ZEMIN + 12).astype(np.float32)[..., None] * 0.42)
     o = poz(t)
     big = (H * SS, W * SS)
     bL = np.zeros(big, np.float32); eL = np.zeros(big, np.float32); ciz(bL, eL, o)
@@ -298,10 +341,19 @@ def kare(f):
         fr = fr + (np.exp(-(r / 28) ** 2) * math.exp(-g * 2.5) * 1.4)[..., None] * SICAK
         sag = (xxw > CAM_X).astype(np.float32)[..., None] * sm(g / 1.2)
         fr = fr * (1 - sag * 0.12) + sag * 0.12 * SOGUK
+    kk = kok_ciz(t)
+    if kk is not None:
+        m, bul = kk
+        par_ = 0.55 + 0.45 * e
+        kok_isik = np.clip(m + cv2.GaussianBlur(m, (0, 0), 6 * S + 1) * 1.6, 0, 1.4)
+        fr = fr + kok_isik[..., None] * SICAK * 0.75 * par_
+        if bul > 0:
+            r_ = np.sqrt((xxw - CAM_X) ** 2 + ((yyw - 1560) * 1.3) ** 2)
+            fr = fr + (np.exp(-(r_ / 26) ** 2) * 1.3 + np.exp(-(r_ / 150) ** 2) * 0.35)[..., None] * SICAK * bul * par_
     vin = (1 - 0.45 * np.clip(((xxw - 540) / 860) ** 2 + ((yyw - 900) / 1260) ** 2, 0, 1))[..., None]
     fr = fr * vin
-    if t > SURE - 0.7:
-        fr *= max(0, (SURE - t) / 0.7)
+    if t > SURE - 1.8:
+        fr *= max(0, (SURE - t) / 1.8)
     fr = fr + rng.normal(0, 2.5, (H, W, 1)).astype(np.float32)
     return np.clip(fr, 0, 255).astype(np.uint8)
 
@@ -311,7 +363,7 @@ if __name__ == "__main__":
         ims = [cv2.resize(kare(int(float(v) * FPS)), (216, 384)) for v in sys.argv[2].split(",")]
         cv2.imwrite(sys.argv[3], cv2.cvtColor(np.concatenate(ims, 1), cv2.COLOR_RGB2BGR)); sys.exit()
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-ss", str(T0), "-t", str(SURE), "-i", SES, "-af", f"afade=t=in:d=0.3,afade=t=out:st={SURE - 1.0}:d=1.0",
+                           "-ss", str(T0), "-t", str(SURE), "-i", SES, "-af", f"afade=t=in:d=0.3,afade=t=out:st={SURE - 2.0}:d=2.0",
                            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-b:v", "7M", "-maxrate", "10M",
                            "-bufsize", "14M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                            "-shortest", sys.argv[1]], stdin=subprocess.PIPE)
