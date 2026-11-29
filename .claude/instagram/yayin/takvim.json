@@ -1032,6 +1032,19 @@
       "durum": "bekliyor",
       "kanca": "Raflar kışa hazır (mevsim)",
       "jingle": 2
+    },
+    {
+      "id": "2026-12-07-reel-bursa-tahin",
+      "tur": "reel",
+      "zaman": "2026-12-07 20:00",
+      "medya": [
+        ".claude/instagram/medya/reel-bursa-tahin.mp4"
+      ],
+      "kapak": ".claude/instagram/gorseller/reel-2026-12-07-kapak.jpg",
+      "aciklama": "Bütün Bursa sabah kahvaltısında tahin yeseydi ne olurdu? 🤔\n\n3 milyondan fazla insan, kişi başı 2 yemek kaşığı: tek sabahta yaklaşık 95 ton tahin, yani 190 bin kavanoz! Üst üste dizseydik kule Uludağ'ın neredeyse 12 katına ulaşırdı.\n\nBu sabah sofranızda tahin var mı? Yoksa bize DM'den TAHİN yazın. Türkiye'nin her iline gönderiyoruz.\n\nMüzik: \"Investigations\" – Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#AzizTahin #bursa #tahin",
+      "durum": "taslak",
+      "kanca": "Bütün Bursa ... yeseydi ne olurdu? (Ya olsaydı, 2D animasyon)",
+      "jingle": 2
     }
   ]
 }

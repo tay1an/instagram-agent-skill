@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<title>Bütün Bursa tahin yeseydi</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Black.otf"); font-weight: 900; }
+@font-face { font-family: "AzizSans"; src: url("fonts/InterDisplay-Bold.otf"); font-weight: 700; }
+:root { --krem:#f6ecd9; --kahve:#4a2c17; --kirmizi:#b3202a; --altin:#d9a441; --sari:#ffd36b; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#1b2a4a; font-family:"AzizSans",sans-serif; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.scene { position:absolute; inset:0; overflow:hidden; }
+.cap { position:absolute; z-index:5; left:70px; right:110px; top:250px; font-weight:900; font-size:84px; line-height:1.03; color:#fff; letter-spacing:-2px; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+.cap .y { color:var(--sari); }
+.counter { position:absolute; z-index:5; left:70px; font-weight:900; font-size:170px; color:var(--sari); letter-spacing:-5px; text-shadow:0 8px 0 rgba(0,0,0,.3); white-space:nowrap; }
+.counter small { font-size:64px; color:#fff; margin-left:14px; letter-spacing:0; }
+.pill { display:inline-block; background:var(--kirmizi); color:#fff; font-weight:900; font-size:72px; line-height:1.1; padding:28px 40px; border-radius:26px; box-shadow:0 14px 30px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="bursa-tahin" data-width="1080" data-height="1920" data-start="0" data-duration="28">
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="jar" viewBox="0 0 120 160">
+      <rect x="22" y="0" width="76" height="26" rx="8" fill="#c8232c"/>
+      <rect x="22" y="18" width="76" height="8" fill="#9e1a22"/>
+      <path d="M14 34 Q14 26 24 26 H96 Q106 26 106 34 V146 Q106 160 92 160 H28 Q14 160 14 146 Z" fill="#e9d4a8"/>
+      <path d="M20 40 Q20 32 28 32 H40 V150 H30 Q20 150 20 140 Z" fill="#fff" opacity=".35"/>
+      <rect x="14" y="62" width="92" height="62" fill="#fbf3e2"/>
+      <rect x="14" y="62" width="92" height="10" fill="#c8232c"/>
+      <rect x="14" y="114" width="92" height="10" fill="#c8232c"/>
+      <text x="60" y="94" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="17" fill="#b3202a">AZİZ</text>
+      <text x="60" y="110" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="15" fill="#a77b2a">TAHİN</text>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 300 120">
+      <g fill="#fff"><circle cx="70" cy="80" r="40"/><circle cx="130" cy="55" r="55"/><circle cx="200" cy="70" r="45"/><circle cx="245" cy="88" r="30"/><rect x="40" y="80" width="230" height="40" rx="20"/></g>
+    </symbol>
+    <symbol id="spoon" viewBox="0 0 60 200">
+      <rect x="25" y="70" width="10" height="130" rx="5" fill="#c9ccd3"/>
+      <ellipse cx="30" cy="40" rx="26" ry="38" fill="#d9dce2"/>
+      <ellipse cx="30" cy="36" rx="20" ry="28" fill="#e2c38c"/>
+    </symbol>
+    <symbol id="kisi" viewBox="0 0 60 90">
+      <circle cx="30" cy="20" r="16" fill="#ffd9b0"/>
+      <path d="M8 90 Q8 44 30 44 Q52 44 52 90 Z" fill="currentColor"/>
+    </symbol>
+    <pattern id="jarpat" width="60" height="80" patternUnits="userSpaceOnUse">
+      <use href="#jar" x="4" y="2" width="52" height="70"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- 1: Bursa sabahı -->
+<div id="s1" class="scene clip" data-start="0" data-duration="4.6" data-track-index="1">
+  <div id="sky1" style="position:absolute;inset:0;background:linear-gradient(#2b3d6b 0%, #f08a5d 55%, #ffd39a 80%)"></div>
+  <div id="sun" style="position:absolute;left:600px;top:1010px;width:300px;height:300px;border-radius:50%;background:radial-gradient(#fff6c9,#ffc24a 55%,rgba(255,194,74,0) 70%)"></div>
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <path d="M-50 1400 L330 900 L430 980 L560 820 L760 1060 L1130 1400 Z" fill="#6c7fa6"/>
+    <path d="M330 900 L380 965 L330 950 L300 980 L265 960 Z M560 820 L620 900 L580 890 L545 915 L510 880 Z" fill="#f4f7ff"/>
+    <g fill="#3b2a4a">
+      <rect x="0" y="1380" width="1080" height="540"/>
+      <rect x="20" y="1300" width="120" height="120"/><rect x="150" y="1260" width="90" height="160"/><rect x="250" y="1320" width="140" height="100"/>
+      <ellipse cx="520" cy="1290" rx="110" ry="80"/><rect x="410" y="1290" width="220" height="130"/>
+      <ellipse cx="440" cy="1320" rx="40" ry="30"/><ellipse cx="600" cy="1320" rx="40" ry="30"/>
+      <rect x="370" y="1110" width="18" height="300"/><path d="M366 1112 L379 1060 L392 1112Z"/>
+      <rect x="652" y="1110" width="18" height="300"/><path d="M648 1112 L661 1060 L674 1112Z"/>
+      <rect x="700" y="1290" width="110" height="130"/><rect x="820" y="1250" width="100" height="170"/><rect x="930" y="1310" width="150" height="110"/>
+    </g>
+    <g fill="#ffd36b">
+      <rect class="w" x="45" y="1330" width="22" height="26"/><rect class="w" x="90" y="1330" width="22" height="26"/>
+      <rect class="w" x="175" y="1290" width="22" height="26"/><rect class="w" x="210" y="1340" width="22" height="26"/>
+      <rect class="w" x="280" y="1350" width="22" height="26"/><rect class="w" x="340" y="1350" width="22" height="26"/>
+      <rect class="w" x="730" y="1320" width="22" height="26"/><rect class="w" x="775" y="1360" width="22" height="26"/>
+      <rect class="w" x="850" y="1280" width="22" height="26"/><rect class="w" x="885" y="1330" width="22" height="26"/>
+      <rect class="w" x="960" y="1340" width="22" height="26"/><rect class="w" x="1020" y="1340" width="22" height="26"/>
+    </g>
+  </svg>
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <use class="sp" href="#spoon" x="80" y="1300" width="60" height="200"/><use class="sp" href="#spoon" x="230" y="1260" width="60" height="200"/>
+    <use class="sp" href="#spoon" x="470" y="1200" width="60" height="200"/><use class="sp" href="#spoon" x="760" y="1280" width="60" height="200"/>
+    <use class="sp" href="#spoon" x="900" y="1250" width="60" height="200"/><use class="sp" href="#spoon" x="990" y="1300" width="60" height="200"/>
+  </svg>
+  <div class="cap" id="c1">Bütün Bursa sabah<br/>kahvaltısında <span class="y">tahin</span><br/>yeseydi ne olurdu?</div>
+</div>
+
+<!-- 2: kalabalık -->
+<div id="s2" class="scene clip" data-start="4.6" data-duration="4.4" data-track-index="1" style="background:linear-gradient(#ffcf8a,#f6a35b)">
+  <svg id="crowd" style="position:absolute;left:0;top:0" width="1080" height="1920"></svg>
+  <div class="cap" id="c2" style="color:#4a2c17;text-shadow:none">3 milyondan fazla<br/>insan, kişi başı<br/><span style="color:#b3202a">2 yemek kaşığı…</span></div>
+  <div class="counter" id="n2" style="top:640px;color:#b3202a;text-shadow:none">0</div>
+</div>
+
+<!-- 3: 95 ton -->
+<div id="s3" class="scene clip" data-start="9" data-duration="4.4" data-track-index="1" style="background:#2e1a0d">
+  <div id="stream" style="position:absolute;left:470px;top:0;width:140px;height:0;background:linear-gradient(90deg,#c99a5b,#ecd1a0 45%,#c99a5b);border-radius:0 0 70px 70px"></div>
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <g id="pool"><path d="M0 60 Q135 0 270 60 T540 60 T810 60 T1080 60 V2000 H0 Z" fill="#dcb67c"/><path d="M0 60 Q135 0 270 60 T540 60 T810 60 T1080 60" fill="none" stroke="#f2dcb2" stroke-width="14"/></g>
+  </svg>
+  <div class="cap" id="c3">…tek sabahta<br/>yaklaşık <span class="y">95 ton</span><br/>tahin eder.</div>
+  <div class="counter" id="n3" style="top:640px">0<small>ton</small></div>
+</div>
+
+<!-- 4: 190 bin kavanoz -->
+<div id="s4" class="scene clip" data-start="13.4" data-duration="4.4" data-track-index="1" style="background:#f6ecd9">
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
+    <g id="grid" style="transform-origin:540px 1250px"><rect x="-1500" y="-1200" width="4080" height="4800" fill="url(#jarpat)"/></g>
+  </svg>
+  <div style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(#f6ecd9 70%,rgba(246,236,217,0))"></div>
+  <div class="cap" id="c4" style="color:#4a2c17;text-shadow:none">Bu da<br/><span style="color:#b3202a">190 bin kavanoz</span><br/>demek.</div>
+  <div class="counter" id="n4" style="top:600px;color:#b3202a;text-shadow:none">0</div>
+</div>
+
+<!-- 5: kule -->
+<div id="s5" class="scene clip" data-start="17.8" data-duration="5.4" data-track-index="1">
+  <div style="position:absolute;inset:0;background:linear-gradient(#0b1030 0%, #23336b 40%, #7fb2e5 100%)"></div>
+  <div id="world" style="position:absolute;left:0;top:0;width:1080px;height:6000px">
+    <svg width="1080" height="6000" style="position:absolute;left:0;top:0">
+      <g fill="#fff" opacity=".9"><circle cx="150" cy="400" r="3"/><circle cx="420" cy="250" r="2"/><circle cx="640" cy="520" r="3"/><circle cx="300" cy="800" r="2"/><circle cx="560" cy="1000" r="2"/><circle cx="90" cy="1150" r="3"/></g>
+      <use href="#cloud" x="700" y="4300" width="300" height="120" opacity=".9"/><use href="#cloud" x="640" y="3700" width="320" height="130" opacity=".9"/>
+      <use href="#cloud" x="740" y="2900" width="260" height="110" opacity=".85"/><use href="#cloud" x="660" y="2100" width="300" height="120" opacity=".8"/>
+      <use href="#cloud" x="720" y="1500" width="280" height="110" opacity=".7"/>
+      <path d="M120 6000 L360 5300 L430 5380 L520 5200 L720 6000 Z" fill="#6c7fa6"/>
+      <path d="M360 5300 L395 5345 L360 5340 L335 5360 L320 5340Z M520 5200 L560 5260 L530 5255 L505 5275 L485 5250Z" fill="#f4f7ff"/>
+      <text x="440" y="5560" text-anchor="middle" font-family="AzizSans" font-weight="900" font-size="34" fill="#fff">Uludağ</text>
+      <g id="tower"></g>
+    </svg>
+  </div>
+  <div class="cap" id="c5" style="font-size:72px;right:300px;text-shadow:0 0 18px rgba(10,16,48,.9),0 4px 0 rgba(10,16,48,.8)">Kavanozları üst üste<br/>dizseydik, kule<br/><span class="y">Uludağ'ın neredeyse<br/>12 katına</span> ulaşırdı.</div>
+  <div class="counter" id="n5" style="top:740px;text-shadow:0 0 22px rgba(10,16,48,.9),0 6px 0 rgba(10,16,48,.8)">0<small>km</small></div>
+</div>
+
+<!-- 6: dükkân -->
+<div id="s6" class="scene clip" data-start="23.2" data-duration="4.8" data-track-index="1" style="background:#1a0f08">
+  <div id="foto" style="position:absolute;inset:0;background:url('assets/cephe.jpg') center 45%/cover"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(20,10,4,.88) 0%,rgba(20,10,4,.35) 38%,rgba(20,10,4,0) 55%,rgba(20,10,4,.75) 100%)"></div>
+  <div class="cap" id="c6">Bu sabah sofranızda<br/><span class="y">tahin</span> var mı?</div>
+  <div id="cta" style="position:absolute;left:70px;top:1180px"><div class="pill">Yoksa DM'den<br/>TAHİN yazın</div>
+    <div style="margin-top:26px;font-weight:700;font-size:40px;color:#fff;line-height:1.3">Cumhuriyet Caddesi'nin girişi, Bursa<br/><span style="color:#ffd36b">@aziz.tahin</span></div></div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const fmt = (n) => Math.round(n).toLocaleString("tr-TR");
+  // kalabalık: 10 x 9 kişi
+  const crowd = document.getElementById("crowd"), renk = ["#b3202a","#4a2c17","#2f6f8f","#7a4fa0","#3f8f5a"];
+  let k = 0;
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 10; c++) {
+    const g = document.createElementNS(NS, "g"); g.setAttribute("class", "kp");
+    g.setAttribute("transform", `translate(${40 + c * 102 + (r % 2) * 40},${900 + r * 112})`);
+    const u = document.createElementNS(NS, "use"); u.setAttribute("href", "#kisi"); u.setAttribute("width", 60); u.setAttribute("height", 90);
+    u.setAttribute("style", "color:" + renk[(k++) % renk.length]); g.appendChild(u);
+    for (let s = 0; s < 2; s++) { const sp = document.createElementNS(NS, "use"); sp.setAttribute("href", "#spoon"); sp.setAttribute("class", "ks");
+      sp.setAttribute("x", 50 + s * 14); sp.setAttribute("y", 10 + s * 4); sp.setAttribute("width", 16); sp.setAttribute("height", 52); g.appendChild(sp); }
+    crowd.appendChild(g);
+  }
+  // kule: 36 kavanoz
+  const tw = document.getElementById("tower");
+  for (let i = 0; i < 36; i++) { const u = document.createElementNS(NS, "use"); u.setAttribute("href", "#jar"); u.setAttribute("x", 830);
+    u.setAttribute("y", 6000 - 160 * (i + 1)); u.setAttribute("width", 120); u.setAttribute("height", 160); u.setAttribute("class", "tj"); tw.appendChild(u); }
+
+  const tl = gsap.timeline({ paused: true });
+  const sc = [["#s1",0,4.6],["#s2",4.6,9],["#s3",9,13.4],["#s4",13.4,17.8],["#s5",17.8,23.2],["#s6",23.2,28]];
+  sc.forEach(([id,a,b]) => { if (a > 0) { tl.set(id, { autoAlpha: 0 }, 0); tl.set(id, { autoAlpha: 1 }, a); } if (b < 28) tl.set(id, { autoAlpha: 0 }, b); });
+  const sayac = (sel, to, a, d, birim) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out",
+      onUpdate: () => { document.querySelector(sel).firstChild.nodeValue = fmt(o.v) + (birim ? " " : ""); } }, a); };
+  const baslik = (sel, a) => tl.fromTo(sel, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, a);
+
+  // 1
+  tl.fromTo("#sun", { y: 220 }, { y: -60, duration: 4.6, ease: "sine.out" }, 0);
+  tl.fromTo("#sky1", { filter: "brightness(0.5)" }, { filter: "brightness(1)", duration: 3, ease: "sine.out" }, 0);
+  tl.fromTo(".w", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.11 }, 0.4);
+  baslik("#c1", 0.2);
+  tl.fromTo(".sp", { y: 300, opacity: 0, rotation: -20, transformOrigin: "50% 50%" }, { y: -260, opacity: 1, rotation: 20, duration: 1.1, ease: "power2.out", stagger: 0.14 }, 1.7);
+  tl.to(".sp", { y: -1500, duration: 0.9, ease: "power2.in", stagger: 0.08 }, 3.2);
+  // 2
+  baslik("#c2", 4.7);
+  tl.fromTo(".kp", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.25, ease: "back.out(2.5)", stagger: { each: 0.018, from: "random" } }, 4.8);
+  tl.fromTo(".ks", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, stagger: { each: 0.008, from: "random" } }, 6.9);
+  sayac("#n2", 3240000, 4.8, 2.6);
+  tl.fromTo("#n2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.8);
+  // 3
+  baslik("#c3", 9.1);
+  tl.fromTo("#stream", { height: 0 }, { height: 1920, duration: 0.8, ease: "power2.in" }, 9.2);
+  tl.fromTo("#pool", { y: 1900 }, { y: 1050, duration: 3.6, ease: "power1.out" }, 9.6);
+  tl.fromTo("#pool", { x: 0 }, { x: -270, duration: 1.2, ease: "none", repeat: 3 }, 9.6);
+  sayac("#n3", 95, 9.4, 3.2, true);
+  tl.fromTo("#n3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 9.4);
+  // 4
+  baslik("#c4", 13.5);
+  tl.fromTo("#grid", { scale: 2.4 }, { scale: 0.6, duration: 4.2, ease: "power2.inOut" }, 13.5);
+  sayac("#n4", 190000, 13.6, 3.4);
+  tl.fromTo("#n4", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.6);
+  // 5
+  baslik("#c5", 17.9);
+  tl.fromTo(".tj", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.12, stagger: 0.06, ease: "bounce.out" }, 18.0);
+  tl.fromTo("#world", { y: -4080 }, { y: 0, duration: 3.8, ease: "power1.inOut" }, 18.5);
+  sayac("#n5", 30, 18.5, 3.8, true);
+  tl.fromTo("#n5", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.5);
+  // 6
+  tl.fromTo("#foto", { scale: 1.2 }, { scale: 1.02, duration: 4.8, ease: "power1.out" }, 23.2);
+  baslik("#c6", 23.4);
+  tl.fromTo("#cta", { opacity: 0, scale: 0.8, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 24.2);
+  tl.to("#cta .pill", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 25.0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["bursa-tahin"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>
