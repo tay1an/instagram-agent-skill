@@ -305,3 +305,9 @@ satışa yönlendirmiyor, yeni bir şey sunmuyor. Her hikâye iki şeyi birden y
 1. Okura yeni bir bilgi, seçenek ya da sebep verir (hangi boy, birlikte sipariş,
    yeni kullanım, dükkâna gelme nedeni). Herkesin bildiği tarif tek başına yetmez.
 2. Net bir satış çağrısıyla biter: "Sipariş için bize DM'den TAHİN yazın."
+
+## Pekmez bilgisi (29 Kasım)
+
+Kullanıcıdan: pekmezimiz Bursa Orhaneli'de, Uludağ'ın eteklerinde yapılan doğal
+üzüm pekmezi. Pekmezden söz ederken bu bilgi kullanılabilir. Hediye/kargo
+içeriklerinde bal anılmaz (kullanıcı tercihi).
