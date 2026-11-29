@@ -131,13 +131,13 @@ html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#
   <div class="counter" id="n5" style="top:740px;text-shadow:0 0 22px rgba(10,16,48,.9),0 6px 0 rgba(10,16,48,.8)">0<small>km</small></div>
 </div>
 
-<!-- 6: dükkân -->
-<div id="s6" class="scene clip" data-start="23.2" data-duration="4.8" data-track-index="1" style="background:#1a0f08">
-  <div id="foto" style="position:absolute;inset:0;background:url('assets/cephe.jpg') center 45%/cover"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(rgba(20,10,4,.88) 0%,rgba(20,10,4,.35) 38%,rgba(20,10,4,0) 55%,rgba(20,10,4,.75) 100%)"></div>
-  <div class="cap" id="c6">Bu sabah sofranızda<br/><span class="y">tahin</span> var mı?</div>
-  <div id="cta" style="position:absolute;left:70px;top:1180px"><div class="pill">Yoksa DM'den<br/>TAHİN yazın</div>
-    <div style="margin-top:26px;font-weight:700;font-size:40px;color:#fff;line-height:1.3">Cumhuriyet Caddesi'nin girişi, Bursa<br/><span style="color:#ffd36b">@aziz.tahin</span></div></div>
+<!-- 6: logo ve çağrı -->
+<div id="s6" class="scene clip" data-start="23.2" data-duration="4.8" data-track-index="1" style="background:#f6ecd9">
+  <img id="logo" src="assets/logo.png" style="position:absolute;left:290px;top:250px;width:500px" />
+  <svg id="bigjar" style="position:absolute;left:420px;top:620px" width="240" height="320"><use href="#jar" width="240" height="320"/></svg>
+  <div id="c6" style="position:absolute;left:60px;right:60px;top:1000px;text-align:center;font-weight:900;font-size:76px;line-height:1.05;color:#4a2c17;letter-spacing:-2px">Bu sabah sofranızda<br/><span style="color:#b3202a">tahin</span> var mı?</div>
+  <div id="cta" style="position:absolute;left:0;right:0;top:1230px;text-align:center"><div class="pill">Yoksa DM'den<br/>TAHİN yazın</div>
+    <div style="margin-top:24px;font-weight:700;font-size:42px;color:#4a2c17">Türkiye'nin her iline gönderiyoruz<br/><span style="color:#b3202a">@aziz.tahin</span></div></div>
 </div>
 
 <script>
@@ -162,7 +162,7 @@ html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#
     u.setAttribute("y", 6000 - 160 * (i + 1)); u.setAttribute("width", 120); u.setAttribute("height", 160); u.setAttribute("class", "tj"); tw.appendChild(u); }
 
   const tl = gsap.timeline({ paused: true });
-  const sc = [["#s1",0,4.6],["#s2",4.6,9],["#s3",9,13.4],["#s4",13.4,17.8],["#s5",17.8,23.2],["#s6",23.2,28]];
+  const sc = [["#s1",0,4.6],["#s2",4.6,9],["#s3",9,13.4],["#s4",13.4,17.8],["#s5",17.8,23.9],["#s6",23.2,28]];
   sc.forEach(([id,a,b]) => { if (a > 0) { tl.set(id, { autoAlpha: 0 }, 0); tl.set(id, { autoAlpha: 1 }, a); } if (b < 28) tl.set(id, { autoAlpha: 0 }, b); });
   const sayac = (sel, to, a, d, birim) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out",
       onUpdate: () => { document.querySelector(sel).firstChild.nodeValue = fmt(o.v) + (birim ? " " : ""); } }, a); };
@@ -200,10 +200,12 @@ html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#
   sayac("#n5", 30, 18.5, 3.8, true);
   tl.fromTo("#n5", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.5);
   // 6
-  tl.fromTo("#foto", { scale: 1.2 }, { scale: 1.02, duration: 4.8, ease: "power1.out" }, 23.2);
-  baslik("#c6", 23.4);
-  tl.fromTo("#cta", { opacity: 0, scale: 0.8, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 24.2);
-  tl.to("#cta .pill", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 25.0);
+  tl.fromTo("#s6", { clipPath: "circle(0px at 890px 300px)" }, { clipPath: "circle(2300px at 890px 300px)", duration: 0.7, ease: "power2.in" }, 23.2);
+  tl.fromTo("#bigjar", { y: -900, rotation: -15, transformOrigin: "50% 100%" }, { y: 0, rotation: 0, duration: 0.7, ease: "bounce.out" }, 23.5);
+  tl.fromTo("#logo", { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 23.8);
+  tl.fromTo("#c6", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, 24.2);
+  tl.fromTo("#cta", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 24.7);
+  tl.to("#cta .pill", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 25.5);
   window.__timelines = window.__timelines || {};
   window.__timelines["bursa-tahin"] = tl;
 })();
