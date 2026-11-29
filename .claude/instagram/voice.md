@@ -311,3 +311,11 @@ satışa yönlendirmiyor, yeni bir şey sunmuyor. Her hikâye iki şeyi birden y
 Kullanıcıdan: pekmezimiz Bursa Orhaneli'de, Uludağ'ın eteklerinde yapılan doğal
 üzüm pekmezi. Pekmezden söz ederken bu bilgi kullanılabilir. Hediye/kargo
 içeriklerinde bal anılmaz (kullanıcı tercihi).
+
+## Reel onayı (29 Kasım)
+
+Kullanıcı: "Reel videolarını paylaşmadan önce bana sormayı unutma. Bir önceki
+akşam sorabilirsin." Takvimdeki reel'ler "onay-bekliyor" durumunda durur (yayın
+betiği yalnızca "bekliyor" olanları paylaşır). Her akşam 19:40'ta Claude ertesi
+günün reel'ini (video + açıklama) kullanıcıya gönderip sorar; onay gelince
+durumu "bekliyor" yapar. Onay gelmezse reel paylaşılmaz.
