@@ -160,15 +160,17 @@ def poz(t):
             hR = (CAM_X - 40, 960 + 140 * k); hL = (x - 20 + 60 * k, 1000 + 140 * k)
         o["kolR"] = ik(oR, hR, sag=True); o["kolL"] = ik(oL, hL, sag=True)
     # oturma: kalça alçalır
-    if t >= 24.2:
+    if t >= 24.2:   # cama sırtını verip yere oturur, dizler çekik, eller dizlerde
         k = ease((t - 24.2) / 2.2)
-        dk = k * 220
+        dk = k * 296
         for key in ("kalca", "boyun", "bas", "omuzL", "omuzR", "kalcaL", "kalcaR"):
-            o[key] = (o[key][0] + 90 * k, o[key][1] + dk)
-        for key in ("kolL", "kolR"):
-            a, b = o[key]; o[key] = ((a[0] + 90 * k, a[1] + dk * 0.6), b)
-        o["bacakL"] = bacak(o["kalcaL"], -70 * k, 110 * k)
-        o["bacakR"] = bacak(o["kalcaR"], -60 * k, 100 * k)
+            o[key] = (o[key][0] + 120 * k, o[key][1] + dk)
+        o["bacakL"] = bacak(o["kalcaL"], -130 * k, 120 * k)
+        o["bacakR"] = bacak(o["kalcaR"], -120 * k, 112 * k)
+        dizL, dizR = o["bacakL"][0], o["bacakR"][0]
+        hedefR = (o["kol" + "R"][1][0] * (1 - k) + (dizR[0] + 10) * k, o["kolR"][1][1] * (1 - k) + (dizR[1] - 6) * k)
+        hedefL = (o["kolL"][1][0] * (1 - k) + (dizL[0] - 4) * k, o["kolL"][1][1] * (1 - k) + (dizL[1] + 4) * k)
+        o["kolR"] = ik(o["omuzR"], hedefR, sag=True); o["kolL"] = ik(o["omuzL"], hedefL, sag=True)
     o["cizgi"] = cizgi; o["ucak"] = ucak
     return o
 
