@@ -126,18 +126,47 @@ html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#
 </div>
 
 <!-- 5: Bursa uyandı -->
-<div id="s5" class="scene clip" data-start="17.4" data-duration="5.2" data-track-index="1" style="background:linear-gradient(#8fd0f2,#ffe2a8)">
+<div id="s5" class="scene clip" data-start="17.4" data-duration="5.2" data-track-index="1" style="background:#f3e3c3">
   <svg style="position:absolute;left:0;top:0" width="1080" height="1920">
-    <circle id="gunes5" cx="820" cy="820" r="120" fill="#ffd34d"/>
-    <g id="eriyen"><g fill="#cfe9ff"><circle cx="230" cy="760" r="80"/><circle cx="330" cy="730" r="95"/><rect x="160" y="760" width="250" height="80" rx="40"/></g>
-      <ellipse cx="290" cy="790" rx="12" ry="16" fill="#16305e"/><ellipse cx="350" cy="790" rx="12" ry="16" fill="#16305e"/>
-      <path d="M290 830 Q320 812 350 830" stroke="#16305e" stroke-width="8" fill="none"/></g>
-    <g id="damla" fill="#a7d3f5"><path d="M250 860 q10 20 0 30 q-10 -10 0 -30Z"/><path d="M330 870 q10 20 0 30 q-10 -10 0 -30Z"/></g>
-    <rect x="0" y="1260" width="1080" height="660" fill="#c98a4f"/>
-    <ellipse cx="540" cy="1420" rx="300" ry="90" fill="#fff"/>
-    <ellipse cx="540" cy="1405" rx="240" ry="66" fill="#dcb67c"/>
-    <path id="girdap" d="M420 1400 Q480 1350 560 1390 Q640 1430 600 1440 Q520 1460 470 1420" stroke="#3a1608" stroke-width="22" fill="none" stroke-linecap="round"/>
-    <use href="#jar" x="150" y="1150" width="150" height="200"/><use href="#pekjar" x="780" y="1150" width="150" height="200"/>
+    <defs><clipPath id="cam"><rect x="560" y="620" width="420" height="480" rx="10"/></clipPath></defs>
+    <rect x="540" y="600" width="460" height="520" rx="18" fill="#8a5a2b"/>
+    <g clip-path="url(#cam)">
+      <rect x="560" y="620" width="420" height="480" fill="#9fd4f2"/><rect x="560" y="900" width="420" height="200" fill="#ffe2a8" opacity=".7"/>
+      <circle id="gunes5" cx="880" cy="760" r="70" fill="#ffd34d"/>
+      <g transform="translate(470,300) scale(0.6)">
+        <g id="eriyen"><g fill="#cfe9ff"><circle cx="230" cy="760" r="80"/><circle cx="330" cy="730" r="95"/><rect x="160" y="760" width="250" height="80" rx="40"/></g>
+          <ellipse cx="290" cy="790" rx="12" ry="16" fill="#16305e"/><ellipse cx="350" cy="790" rx="12" ry="16" fill="#16305e"/>
+          <path d="M290 830 Q320 812 350 830" stroke="#16305e" stroke-width="8" fill="none"/></g>
+        <g id="damla" fill="#a7d3f5"><path d="M250 860 q10 20 0 30 q-10 -10 0 -30Z"/><path d="M330 870 q10 20 0 30 q-10 -10 0 -30Z"/></g>
+      </g>
+      <g fill="#6b5a7a"><rect x="560" y="1020" width="420" height="80"/><rect x="580" y="990" width="60" height="40"/><ellipse cx="760" cy="1010" rx="50" ry="34"/><rect x="700" y="940" width="8" height="90"/><rect x="812" y="940" width="8" height="90"/><rect x="860" y="980" width="70" height="50"/></g>
+    </g>
+    <rect x="766" y="620" width="10" height="480" fill="#8a5a2b"/><rect x="560" y="855" width="420" height="10" fill="#8a5a2b"/>
+    <rect x="520" y="1110" width="500" height="26" rx="8" fill="#6e4520"/>
+    <rect x="0" y="1260" width="1080" height="660" fill="#a8693a"/>
+    <g stroke="#8a5428" stroke-width="6"><line x1="0" y1="1420" x2="1080" y2="1420"/><line x1="0" y1="1600" x2="1080" y2="1600"/><line x1="0" y1="1780" x2="1080" y2="1780"/></g>
+    <rect x="0" y="1260" width="1080" height="24" fill="#c98a4f"/>
+    <defs><pattern id="ortu5" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#fff"/><rect width="40" height="40" fill="#d9363e"/><rect x="40" y="40" width="40" height="40" fill="#d9363e"/></pattern></defs>
+    <rect x="160" y="1300" width="760" height="620" fill="url(#ortu5)" opacity=".95"/>
+    <defs>
+      <radialGradient id="thnG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f1d9a8"/><stop offset=".7" stop-color="#dcb67c"/><stop offset="1" stop-color="#c79a5c"/></radialGradient>
+      <radialGradient id="pekG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8a3a14"/><stop offset=".45" stop-color="#5a1f0a"/><stop offset="1" stop-color="#2e0d03"/></radialGradient>
+      <linearGradient id="kaseG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d4cc"/></linearGradient>
+    </defs>
+    <ellipse cx="540" cy="1700" rx="380" ry="50" fill="#000" opacity=".18"/>
+    <path d="M200 1440 Q220 1700 540 1710 Q860 1700 880 1440Z" fill="url(#kaseG)"/>
+    <path d="M250 1520 Q540 1600 830 1520" stroke="#b3202a" stroke-width="16" fill="none" opacity=".85"/>
+    <ellipse cx="540" cy="1440" rx="340" ry="110" fill="#f4f1ea"/>
+    <ellipse cx="540" cy="1446" rx="305" ry="92" fill="url(#thnG)"/>
+    <g id="pekmez" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="spr" d="M550 1446 C580 1430 610 1446 596 1466 C578 1490 512 1484 500 1452 C488 1418 548 1398 600 1404 C670 1412 702 1452 676 1482 C644 1516 540 1520 480 1500 C420 1478 404 1436 440 1410 C480 1382 560 1374 640 1384 C720 1396 770 1430 760 1470" stroke="#3a1206" stroke-width="22"/>
+      <path class="spr" d="M550 1446 C580 1430 610 1446 596 1466 C578 1490 512 1484 500 1452 C488 1418 548 1398 600 1404 C670 1412 702 1452 676 1482 C644 1516 540 1520 480 1500 C420 1478 404 1436 440 1410 C480 1382 560 1374 640 1384 C720 1396 770 1430 760 1470" stroke="#8a3a14" stroke-width="7" opacity=".8" transform="translate(-3,-5)"/>
+    </g>
+    <g id="parlak" fill="#fff" opacity="0"><ellipse cx="606" cy="1400" rx="14" ry="4"/><ellipse cx="470" cy="1494" rx="12" ry="4"/><ellipse cx="690" cy="1474" rx="10" ry="3"/></g>
+    <rect id="akis" x="548" y="1000" width="16" height="0" rx="8" fill="#4a1708"/>
+    <g id="ekmek5" transform="rotate(10 140 1600)"><rect x="40" y="1540" width="190" height="170" rx="46" fill="#c98636"/><rect x="56" y="1556" width="158" height="138" rx="36" fill="#f3d9a3"/>
+      <path d="M68 1590 Q140 1560 200 1590 Q170 1640 80 1630Z" fill="#d9b06c"/><path d="M90 1600 Q140 1588 180 1606" stroke="#4a1708" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+    <use href="#jar" x="70" y="1150" width="150" height="200"/><use href="#pekjar" x="860" y="1150" width="150" height="200"/>
   </svg>
   <div class="cap koyu" id="c5">Sofra kuruldu,<br/><span class="r">Bursa uyandı.</span></div>
 </div>
@@ -183,11 +212,17 @@ html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#
   tl.to("#e1, #e2", { y: -220, duration: 0.4, ease: "bounce.out" }, 15.6);
   baslik("#c4", 13.4);
   // 5
-  tl.fromTo("#gunes5", { y: 500 }, { y: 0, duration: 1.5, ease: "power2.out" }, 17.5);
+  tl.fromTo("#gunes5", { y: 260 }, { y: 0, duration: 1.5, ease: "power2.out" }, 17.5);
   tl.fromTo("#eriyen", { scale: 1, svgOrigin: "290 800" }, { scale: 0.2, svgOrigin: "290 800", duration: 2.2, ease: "power1.in" }, 17.8);
   tl.to("#eriyen", { opacity: 0, duration: 0.4 }, 19.8);
-  tl.fromTo("#damla", { y: 0, opacity: 1 }, { y: 400, opacity: 0, duration: 0.8, repeat: 2 }, 17.8);
-  tl.fromTo("#girdap", { strokeDasharray: 600, strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.2, ease: "power1.inOut" }, 18.4);
+  tl.fromTo("#damla", { y: 0, opacity: 1 }, { y: 200, opacity: 0, duration: 0.8, repeat: 2 }, 17.8);
+  tl.fromTo("#akis", { height: 0 }, { height: 430, duration: 0.5, ease: "power1.in" }, 18.2);
+  tl.to("#akis", { y: 430, height: 0, duration: 0.5, ease: "power1.in" }, 19.3);
+  tl.fromTo("#akis", { height: 0 }, { height: 446, duration: 0.4, ease: "power1.in" }, 18.2);
+  tl.to("#akis", { y: 446, height: 0, duration: 0.4, ease: "power1.in" }, 20.1);
+  tl.fromTo(".spr", { strokeDasharray: 1700, strokeDashoffset: 1700 }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut" }, 18.6);
+  tl.fromTo("#parlak", { opacity: 0 }, { opacity: 0.7, duration: 0.4 }, 20.1);
+  tl.fromTo("#ekmek5", { x: -400 }, { x: 0, duration: 0.6, ease: "back.out(1.5)" }, 20.2);
   baslik("#c5", 17.6);
 
 
