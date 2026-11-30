@@ -79,6 +79,27 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 30 Kasım 2026 (29 Kasım raporu)
+- 21 takipçi (+0, 28 Kasım'a göre; 25 Kasım'dan +2) · medyan 188 · haftalık izlenme 4980 (-1370), kaydetme 43,
+  paylaşma 32, paylaşma/erişim %0,7. 28-29 Kasım'da paylaşım yok: haftalık düşüş bundan (16 Kasım'daki gibi ara etkisi).
+- 26 ve 27 Kasım reel'leri (kullanıcı elle paylaştı; açıklamaları "şimdi spotify'da"; büyük ihtimalle mürekkep damla
+  ve mürekkebin suya yazdığı söz reel'leri, kullanıcıya teyit edilecek): 1633 (8,7x), 17 kaydetme, 11 paylaşma,
+  5,1 sn · 1338 (7,1x), 11 kaydetme, 8 paylaşma, 4,3 sn. Kaydetme+paylaşma/erişim %1,9 ve %1,6: hesabın en iyi
+  oranları arasında.
+- Yorum: 26 Kasım'daki "üretilmiş görsel dağıtım almıyor" eğilimi zayıfladı. Akış (1,0x) ve tel (0,8x) tutmadı ama
+  ikisi de 24 Kasım'ın kalabalık gününde ya da sözsüz/soyut açılışlıydı; mürekkep reel'leri ilk saniyede söz satırı
+  ve sürekli tek akış görsel taşıyor. Eğilim (2 reel): söz satırı ilk saniyede okunan, tek parça akan üretilmiş
+  görsel = fotoğraflı söz reel'leri kadar dağıtım alıyor. "Şimdi spotify'da" açıklaması bu iki reel'de engel olmadı;
+  26 Ekim kuralı açılış videosu söz değil duyuru olduğunda geçerli, açıklama tek başına belirleyici değil (eğilim).
+- En kötü (haftada): yok (iki paylaşım da 7x üstü). En kötü genel: 24 Kasım üçlüsü (0,7x), aynı gün 3 reel.
+- Takvim: otomatik paylaşım kapalı, her reel onayla ve elle. Hazır ve onaylı malzeme (1080×1920, kapaklı):
+  30-bugu (1-2. kıta, buğulu cama yazılan sözler), 27-cam (çizgi figür pandomim, çapa satırları), 31-nakis
+  (3. kıta + 2. nakarat, ketene işlenen sözler), 28-kendi-sekli (sözsüz soyut). Öneri sırası: 30 Kas Buğu,
+  1 Ara Nakış, 2 Ara Cam, 3 Ara Kendi şekli; her gün tek reel, 19:00-21:00. Söz satırı ilk saniyede okunanlar
+  öne alındı (yukarıdaki eğilim); Kendi şekli sözsüz olduğu için en sona, sonucu bu eğilimi sınar.
+- Kural yerine eğilim: tek deney değişkeni bu hafta "sözsüz soyut animasyon" (Kendi şekli) ile "sözlü üretilmiş
+  görsel" (Buğu/Nakış) farkı; diğer her şey aynı (saat 19-21, tek reel, aynı tür açıklama).
+
 ### 26 Kasım 2026 (25 Kasım raporu) — saat deneyi sonucu
 - 19 takipçi · medyan 178 · haftalık izlenme 7236, kaydetme 60, paylaşma 41.
 - Saat deneyi (aynı biçim söz reel'leri, rapor anındaki toplam): 21:00 köklerini 1897 (10,7x) · 11:00 kalbim 1810
