@@ -319,3 +319,7 @@ akşam sorabilirsin." Takvimdeki reel'ler "onay-bekliyor" durumunda durur (yayı
 betiği yalnızca "bekliyor" olanları paylaşır). Her akşam 19:40'ta Claude ertesi
 günün reel'ini (video + açıklama) kullanıcıya gönderip sorar; onay gelince
 durumu "bekliyor" yapar. Onay gelmezse reel paylaşılmaz.
+
+## Reel saati (30 Kasım)
+
+Kullanıcı: reel'ler sabah paylaşılsın ("Sabah daha iyi bence"). Yeni reel'ler 09:00'a konur; onay sorusu bir önceki akşam 19:40'ta sorulur.
