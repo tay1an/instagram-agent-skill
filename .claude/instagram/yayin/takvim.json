@@ -1005,9 +1005,10 @@
       ],
       "kapak": ".claude/instagram/gorseller/reel-2026-12-01-kapak.jpg",
       "aciklama": "Dükkânımıza hiç gelmediyseniz, buyurun içeri 🤎\n\nHer rafta ayrı bir lezzet: tahin, pekmez, bal, zeytinyağı ve susam yağı. Tahinimiz %100 susamdan, taş değirmende çekilir.\n\n📍 Cumhuriyet Caddesi'nin girişinde, tarihi Yiğit Köhne Camii'nin karşısındayız.\n\nGelemeyenlere kargo: sipariş için bize DM'den TAHİN yazın.\n\n#AzizTahin #bursa #tahin",
-      "durum": "onay-bekliyor",
+      "durum": "iptal",
       "kanca": "Dükkânımıza hiç gelmediyseniz, buyurun içeri (davet)",
-      "jingle": 2
+      "jingle": 2,
+      "notu": "Kullanıcı beğenmedi (30 Kasım)"
     },
     {
       "id": "2026-12-03-reel-kovaya-akis",
@@ -1096,15 +1097,15 @@
       "kanca": "İyi tahini ilk kaşıkta anlarsınız (kullanıcı seslendirmesi, gerçek görüntü)"
     },
     {
-      "id": "2026-12-11-reel-bursanin-tadi",
+      "id": "2026-12-01-reel-bursanin-tadi",
       "tur": "reel",
-      "zaman": "2026-12-11 20:00",
+      "zaman": "2026-12-01 20:00",
       "medya": [
         ".claude/instagram/medya/reel-bursanin-tadi.mp4"
       ],
-      "kapak": ".claude/instagram/gorseller/reel-2026-12-11-kapak.jpg",
+      "kapak": ".claude/instagram/gorseller/reel-2026-12-01-kapak-hediye.jpg",
       "aciklama": "Uzaktaki sevdiklerinize Bursa'nın tadını gönderin 🤎\n\nTaş değirmende çekilmiş hakiki tahin, yanında da Orhaneli'de, Uludağ'ın eteklerinde yapılan doğal üzüm pekmezi. Siz seçin, biz özenle paketleyip kapılarına kadar gönderelim.\n\nTürkiye'nin her iline kargo yapıyoruz. Sipariş için bize DM'den TAHİN yazın.\n\nMüzik: \"Life of Riley\" – Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#AzizTahin #bursa #tahinpekmez",
-      "durum": "onay-bekliyor",
+      "durum": "bekliyor",
       "kanca": "Uzaktaki sevdiklerinize Bursa'nın tadını gönderin (kullanıcı seslendirmesi, hediye/kargo)"
     }
   ]
