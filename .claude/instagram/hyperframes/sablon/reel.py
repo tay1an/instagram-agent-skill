@@ -42,7 +42,11 @@ for i, s in enumerate(spec["sahneler"], 1):
                  f'tl.fromTo("#l{i}", {{ opacity: 0, x: -60 }}, {{ opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }}, {a + 0.2});']
         if num: anim.append(f'tl.fromTo("#n{i}", {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }}, {a + 0.05});')
     else:
-        videos.append(f'<video id="vk" class="clip" src="assets/kavanoz.mp4" muted playsinline data-start="{a}" data-duration="{min(3.37, s["sure"])}" data-track-index="2" style="z-index: 6; position: absolute; left: 0; top: 590px; width: 1080px; height: 608px; object-fit: cover"></video>')
+        if s.get("sonfoto"):
+            shutil.copy(os.path.join(HF, "sablon", s["sonfoto"]), os.path.join(A, "sonfoto.jpg"))
+            videos.append(f'<img id="vk" class="clip" src="assets/sonfoto.jpg" data-start="{a}" data-duration="{s["sure"]}" data-track-index="2" style="z-index: 6; position: absolute; left: 0; top: 590px; width: 1080px; height: 608px; object-fit: cover" />')
+        else:
+            videos.append(f'<video id="vk" class="clip" src="assets/kavanoz.mp4" muted playsinline data-start="{a}" data-duration="{min(3.37, s["sure"])}" data-track-index="2" style="z-index: 6; position: absolute; left: 0; top: 590px; width: 1080px; height: 608px; object-fit: cover"></video>')
         scenes.append(f'''<div id="s{i}" class="scene clip" data-start="{a}" data-duration="{s["sure"]}" data-track-index="1" style="background: var(--krem); z-index: 5">
         <div class="safe" style="top: 250px"><div id="c1" style="font-weight: 900; font-size: {s.get("boy",92)}px; line-height: 0.95; color: var(--kirmizi); letter-spacing: -3px">{s["baslik"]}</div>
         <div id="c2" style="font-weight: 700; font-size: 42px; line-height: 1.3; margin-top: 18px; color: var(--kahve)">{s.get("alt","")}</div></div>
