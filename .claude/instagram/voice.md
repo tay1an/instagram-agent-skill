@@ -323,3 +323,11 @@ durumu "bekliyor" yapar. Onay gelmezse reel paylaşılmaz.
 ## Reel saati (30 Kasım)
 
 Kullanıcı: reel'ler sabah paylaşılsın ("Sabah daha iyi bence"). Yeni reel'ler 09:00'a konur; onay sorusu bir önceki akşam 19:40'ta sorulur.
+
+## Reel müziği (2 Aralık)
+
+Kullanıcı açıklamada şarkı bilgisi istemiyor; müziği Instagram'ın kendi
+kütüphanesinden kendisi ekleyecek. Bu yüzden reel'ler müziksiz hazırlanır,
+takvimde "elle" durumunda tutulur. Onay akşamı müziksiz video ve açıklama
+kullanıcıya gönderilir; kullanıcı sabah Instagram'dan müzik ekleyip paylaşır.
+Seslendirmeli reel'lerde yalnızca konuşma kalır.
