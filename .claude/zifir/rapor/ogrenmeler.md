@@ -79,6 +79,26 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 3 Aralık 2026 (3 Aralık raporu)
+- 22 takipçi (+1, 29 Kasım'a göre) · medyan 187 · haftalık izlenme 2066 (-1462), erişim 1779, kaydetme 15, paylaşma 16,
+  yorum 15 (+3).
+- 29 Kasım-2 Aralık arasında 5 reel, hepsi 0,7-1,0x (132-187 izlenme, erişim 114-127). Eşleştirme (açıklamadan, kullanıcıya
+  teyit): 29 Kas Kendi şekli 132 / 4,5 sn · 30 Kas Cam 135 / 7,8 sn · 1 Ara iki reel aynı gün: kintsugi tabak ve mozaik
+  (187 / 18,0 sn, 9 yorum, 8 paylaşma ve 136 / 11,9 sn; kullanıcı "tabak 130 civarı, mozaik düşük" dedi, hangisinin
+  hangisi olduğu kesin değil) · 2 Ara Nakış 133 / 4,2 sn. Buğu henüz paylaşılmamış görünüyor.
+- En iyi (haftada): 1 Aralık 187 izlenmelik reel; 23 sn'lik videoda ort. 18 sn izlenme (hesap rekoru oranında), 9 yorum,
+  8 paylaşma. Tamamlanma formatı izleyeni tutuyor ama dağıtım almadı.
+- En kötü: 2 Aralık Nakış 133 / 4,2 sn, 0 kaydetme 0 paylaşma (söz reel'i olmasına rağmen).
+- Yorum: erişim her reel'de ~115-127'de durdu, yani Instagram'ın ilk test kitlesinden öteye hiçbiri itilmedi. İzlenme
+  süresi yüksek olanlar (18 sn, 11,9 sn, 7,8 sn) bile itilmedi. Bu, içerikten çok hesap düzeyinde bir dağıtım sorununa
+  da işaret edebilir (26 Kasım'a kadar sıradan söz reel'leri bile 7-10x alıyordu). Hesabın geçmişi iki kutuplu:
+  ya ~130 ya da 1300-1900; ara değer yok. Aynı gün iki reel (1 Aralık) ve 6 günde 6 reel karıştırıcı.
+- Karar yok, test: (1) kullanıcı Ayarlar → Hesap durumu → "Önerilebilecek içerik" bölümünü kontrol eder.
+  (2) Kontrol reel'i: önceden 8-10x almış biçimde (gerçek görüntü/fotoğraf + ilk karede büyük söz satırı), tek başına,
+  19-21 arası, önceki reel'den en az 24 sa sonra. Bu da ~130'da kalırsa sorun hesap düzeyinde; 1000+ olursa biçim.
+  Bu test bitene kadar yeni deneysel üretilmiş görsel paylaşılmaz; günde en fazla 1 reel.
+- Bekleyen hazır malzeme: 30-bugu, 33-ip-sarma, 34-tek-cizgi (üretilmiş görsel; kontrol reel'inden sonra).
+
 ### 30 Kasım 2026 (29 Kasım raporu)
 - 21 takipçi (+0, 28 Kasım'a göre; 25 Kasım'dan +2) · medyan 188 · haftalık izlenme 4980 (-1370), kaydetme 43,
   paylaşma 32, paylaşma/erişim %0,7. 28-29 Kasım'da paylaşım yok: haftalık düşüş bundan (16 Kasım'daki gibi ara etkisi).
