@@ -1,5 +1,5 @@
-"""Zifir — Uzak: 'Gönderilmeyen mektup' — gece, masa lambası. Kalem mektubu yazar, katlanır, zarfa girer; adres ilk
-harfte kalır. Kamera çekmeceye iner: aynı ilk harfle kalmış, adressiz zarflarla dolu. Yeni zarf da oraya girer,
+"""Zifir — Uzak: 'Gönderilmeyen mektup' — gece, masa lambası. Kalem mektubu yazar, katlanır, zarfa girer; gönderen
+yazılır, alıcı boş kalır. Kamera çekmeceye iner: hepsi Zifir'den, hiçbirinde alıcı yok. Yeni zarf da oraya girer,
 çekmece kapanır; masada yalnız kalem ve ucunda bir damla kalır.
 Kullanım: mektup_gonderilmeyen.py out.mp4 [olcek] | mektup_gonderilmeyen.py x "t1,t2" sheet.jpg
 """
@@ -52,6 +52,10 @@ CEK = CEK * (1 - 0.6 * np.clip(1 - (CEK_ALT - YYw) / 60, 0, 1))[..., None]
 CEK = CEK * cek_m[..., None] + np.array([10, 9, 9], np.float32) * (1 - cek_m[..., None])
 
 
+ADRES = yollar("Zifir", 58, 500)
+GON = (30, 22)                                              # zarf içinde gönderen yazısının yeri
+
+
 def zarf(w, h, renk, arka, leke, harf, sd):
     """RGBA zarf parçası (1080 ölçeğinde w,h → S ölçeği)."""
     r = np.random.default_rng(sd)
@@ -77,12 +81,11 @@ def zarf(w, h, renk, arka, leke, harf, sd):
         hal = np.exp(-((d - lr) / 4.0) ** 2) * 0.5 + 0.12 * (d < lr)
         img = img * (1 - hal[..., None] * np.array([0.25, 0.4, 0.6], np.float32))
     if harf:
-        p, pw2, ph2 = yollar("S", 96, 500)
+        p, pw2, ph2 = ADRES                              # gönderen: sol üst köşede "Zifir"; alıcı yeri boş
         m = np.zeros((ph, pw), np.float32)
-        ox, oy = 20 + w * 0.36, 20 + h * 0.42
+        ox, oy = 20 + GON[0], 20 + GON[1]
         for q in p:
-            cv2.polylines(m, [np.round((q + np.array([ox, oy])) * S * 4).astype(np.int32)], False, 1.0, max(1, int(3.2 * S)), cv2.LINE_AA, 2)
-        cv2.circle(m, (int((ox + pw2 * 0.62) * S * 4), int((oy + ph2 * 0.5) * S * 4)), int(5 * S * 4), 1.0, -1, cv2.LINE_AA, 2)
+            cv2.polylines(m, [np.round((q + np.array([ox, oy])) * S * 4).astype(np.int32)], False, 1.0, max(1, int(3.0 * S)), cv2.LINE_AA, 2)
         m = cv2.GaussianBlur(m, (0, 0), 0.5 * S + 0.2)
         img = img * (1 - m[..., None] * 0.85) + m[..., None] * 0.85 * np.array([34, 38, 66], np.float32)
     return img, a
@@ -104,14 +107,14 @@ def yapistir(img, alf, parca, cx, cy, ang, golge=1.0, ox=0.0, oy=0.0, z=1.0, sol
         np.maximum(alf, pa, out=alf)
 
 
-# çekmecedeki eski zarflar (sararmış, adressiz, hepsi aynı ilk harfte kalmış)
+# çekmecedeki eski zarflar (sararmış; gönderen Zifir, alıcı boş)
 ESKI = []
 for i in range(16):
     yas = rng.uniform(0, 1)
     renk = np.array([238, 230, 212]) * (1 - yas) + np.array([212, 186, 140]) * yas
     on = rng.random() < 0.6
     cx = rng.uniform(250, 830); cy = KENAR + 150 + i * 82 + rng.uniform(-30, 30)
-    ESKI.append((cx, cy, rng.uniform(-14, 14), zarf(560, 330, renk, not on, rng.random() < 0.35, False, 100 + i)))
+    ESKI.append((cx, cy, rng.uniform(-14, 14), zarf(560, 330, renk, not on, rng.random() < 0.35, on, 100 + i)))
 ESKI.sort(key=lambda e: e[1])
 for cx, cy, ang, pr in ESKI:
     yapistir(CEK, None, pr, cx, cy, ang, golge=1.0)
@@ -151,7 +154,7 @@ def kagit_doku():
 KDOKU = kagit_doku()
 YENI = zarf(560, 330, (240, 233, 216), False, False, False, 300)
 ZARF_MASA = (540, 1240, -3.0)                                # masadaki yeni zarfın yeri
-ADRES = yollar("S", 96, 500)
+YENI_Z = zarf(560, 330, (240, 233, 216), False, False, True, 300)
 
 
 def kalem_ucu(t):
@@ -201,7 +204,7 @@ def kare(f):
         cy = ZARF_MASA[1] * (1 - u) + (KENAR + 760) * u + cek_dy
         ang = ZARF_MASA[2] * (1 - u) + 6 * u
         yuk = math.sin(math.pi * u) * 0.5
-        yapistir(fr, None, YENI, cx, cy, ang, golge=1 + 2 * yuk, ox=ox, oy=oy, z=z * (1 + 0.08 * yuk))
+        yapistir(fr, None, YENI_Z, cx, cy, ang, golge=1 + 2 * yuk, ox=ox, oy=oy, z=z * (1 + 0.08 * yuk))
     # ---- masa katmanı
     masa = kes(MASA); ma = kes(MASA_A)
     # masa kenarının çekmeceye düşen gölgesi
@@ -235,13 +238,13 @@ def kare(f):
     if 9.3 <= t < 19.6 or (t >= 19.6 and False):
         u = sm((t - 9.3) / 0.6)
         yapistir(masa, masa_al, YENI, ZARF_MASA[0], ZARF_MASA[1], ZARF_MASA[2], golge=0.8, ox=ox, oy=oy, z=z, sol=u)
-    # zarfa adres: yalnız ilk harf (10.0-10.8), sonra durur
+    # zarfa gönderen yazılır (10.0-10.8); alıcı boş kalır
     ux = None
     if 9.95 <= t < 19.6:
         p, w2, h2 = ADRES
-        ax, ay = ZARF_MASA[0] - 40, ZARF_MASA[1] - 30
+        ax, ay = ZARF_MASA[0] - 280 + GON[0], ZARF_MASA[1] - 165 + GON[1]
         top = sum(len(q) for q in p)
-        ilerle = 0.0                                     # hiç harf yok: kalem zarfın üstünde durur, yazamaz
+        ilerle = sm((t - 10.0) / 0.8)                    # gönderen yazılır; alıcı yerine kalem gider ama yazamaz
         m = np.zeros((H, W), np.float32); kalan = int(top * ilerle); son = None
         for q in p:
             n = min(len(q), kalan); kalan -= n
@@ -257,7 +260,9 @@ def kare(f):
     uc, kalk = kalem_ucu(t)
     if uc is None:
         if ux is not None and t < 11.2:
-            uc, kalk = ux, 0.0 if t < 10.85 else sm((t - 10.85) / 0.35)
+            u = sm((t - 10.85) / 0.3)
+            uc = np.array(ux) * (1 - u) + np.array([ZARF_MASA[0] + 10, ZARF_MASA[1] - 20]) * u
+            kalk = 0.8 * u
         else:
             uc, kalk = None, 0.0
     if t < 8.0 and uc is not None:
