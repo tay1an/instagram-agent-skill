@@ -111,7 +111,7 @@ for i in range(16):
     renk = np.array([238, 230, 212]) * (1 - yas) + np.array([212, 186, 140]) * yas
     on = rng.random() < 0.6
     cx = rng.uniform(250, 830); cy = KENAR + 150 + i * 82 + rng.uniform(-30, 30)
-    ESKI.append((cx, cy, rng.uniform(-14, 14), zarf(560, 330, renk, not on, rng.random() < 0.35, on, 100 + i)))
+    ESKI.append((cx, cy, rng.uniform(-14, 14), zarf(560, 330, renk, not on, rng.random() < 0.35, False, 100 + i)))
 ESKI.sort(key=lambda e: e[1])
 for cx, cy, ang, pr in ESKI:
     yapistir(CEK, None, pr, cx, cy, ang, golge=1.0)
@@ -241,7 +241,7 @@ def kare(f):
         p, w2, h2 = ADRES
         ax, ay = ZARF_MASA[0] - 40, ZARF_MASA[1] - 30
         top = sum(len(q) for q in p)
-        ilerle = sm((t - 10.05) / 0.75)
+        ilerle = 0.0                                     # hiç harf yok: kalem zarfın üstünde durur, yazamaz
         m = np.zeros((H, W), np.float32); kalan = int(top * ilerle); son = None
         for q in p:
             n = min(len(q), kalan); kalan -= n
