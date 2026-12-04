@@ -1,0 +1,110 @@
+"""Telifsiz gerçek görüntülerden (Mixkit vb.) şarkılı dikey reel: her söz satırında plan değişir, 10-sabah'taki
+gibi büyük serif söz ilk karede görünür, altında küçük künye.
+
+Kullanım: stok_video.py <tarif.json> <çıktı.mp4> [kucuk]
+tarif.json: {"t0": 43.3, "sure": 15.7, "planlar": [{"dosya": "...mp4", "bas": 2.0, "mx": 0.5, "ton": "dogal",
+             "sure": 4.25}, ...]}   (planların süreleri toplamı = sure)
+"""
+import json
+import os
+import subprocess
+import sys
+
+ARGS = sys.argv[1:]
+sys.argv = sys.argv[:1] + ["/dev/null"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np  # noqa: E402
+import reels as R  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+TONLAR = {
+    "dogal": None,
+    "gece": ((4, 8, 22), (190, 205, 255), 0.75),
+    "sicak": ((20, 10, 6), (255, 214, 170), 0.8),
+    "soguk": ((6, 10, 20), (200, 216, 236), 0.8),
+}
+
+
+def ton(o, ad):
+    """foto_video.py ile aynı mantık: karartma + renk eşleme + vinyet."""
+    if TONLAR[ad] is None:
+        a = o * 0.86
+    else:
+        g, i, k = TONLAR[ad]
+        L = (o @ np.array([0.299, 0.587, 0.114], np.float32))[..., None] / 255
+        L = np.clip((L - 0.5) * 1.15 + 0.5, 0, 1)
+        a = (np.array(g, np.float32) * (1 - L) + np.array(i, np.float32) * L) * k + o * (1 - k)
+        a *= 0.9
+    return a * VIN
+
+
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIN = (np.clip(1.2 - 0.8 * (((xx - W / 2) / (W * .72)) ** 2 + ((yy - H / 2) / (H * .64)) ** 2), 0.3, 1)
+       * np.clip(0.55 + (yy / H) / 0.55 * 0.45, 0.55, 1))[..., None]
+
+
+def plan_kareleri(p):
+    """Planı 9:16 kırpılmış, 30 fps kareler olarak verir; klip kısa kalırsa yavaşlatır."""
+    sure = p["sure"]
+    uz = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p["dosya"]],
+                              capture_output=True, text=True).stdout)
+    kalan = max(0.5, uz - p["bas"] - 0.1)
+    yavas = max(1.0, sure / kalan) * p.get("yavas", 1.0)
+    vf = (f"setpts={yavas:.4f}*PTS,fps={FPS},crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*{p.get('mx', 0.5)}':'(ih-oh)/2',"
+          f"scale={W}:{H}:flags=lanczos")
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(p["bas"]), "-i", p["dosya"], "-vf", vf, "-an",
+                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    n = round(sure * FPS); son = None
+    for _ in range(n):
+        b = pr.stdout.read(W * H * 3)
+        if len(b) == W * H * 3:
+            son = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
+        yield son
+    pr.kill()
+
+
+def uret(tarif, cikti, kucuk):
+    t0, sure = tarif["t0"], tarif["sure"]
+    t1 = t0 + sure
+    tag = R.text_layer("ZİFİR  —  UZAK", R.font(R.F_SANS, 30), 960, H * 0.715)
+    lyr = [(s - t0, e - t0, R.text_layer(txt, R.font(R.F_SERIF, 64, 500), 900, H * 0.6))
+           for s, e, txt in R.LYRICS if e > t0 and s < t1]
+    lyr = [x for x in lyr if x[1] > 0.6]
+    lyr = [(-1.0 if k == 0 and s < 1.2 else s, e, L) for k, (s, e, L) in enumerate(lyr)]
+    if lyr and sure - lyr[-1][1] < 4:
+        lyr[-1] = (lyr[-1][0], sure + 1, lyr[-1][2])
+    rng = np.random.default_rng(0)
+    grains = [rng.normal(0, 5, (H, W, 1)).astype(np.float32) for _ in range(6)]
+    ff = subprocess.Popen([
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+        "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", R.SONG, "-map", "0:v", "-map", "1:a",
+        "-af", f"afade=t=in:d=0.08,afade=t=out:st={sure - 0.9}:d=0.9",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "27" if kucuk else "21", "-maxrate", "3000k" if kucuk else "6000k",
+        "-bufsize", "8000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+        "-movflags", "+faststart", "-shortest", cikti], stdin=subprocess.PIPE)
+    j = 0; onceki = None
+    for p in tarif["planlar"]:
+        for k, fr in enumerate(plan_kareleri(p)):
+            t = j / FPS
+            fr = ton(fr, p.get("ton", "dogal")) * p.get("parlak", 1.0)
+            if onceki is not None and k < 6:                  # planlar arası kısa geçiş
+                a = (k + 1) / 7
+                fr = fr * a + onceki * (1 - a)
+            if t > sure - 0.9:
+                fr = fr * max(0, (sure - t) / 0.9)
+            out = np.clip(fr + grains[j % 6], 0, 255)
+            R.comp_text(out, tag, 0.8, (235, 225, 215))
+            for s, e, L in lyr:
+                if s - 0.05 <= t <= e:
+                    a = min(1, (t - s + 0.05) / 0.25, (e - t) / 0.2)
+                    R.comp_text(out, L, max(0, a), (255, 246, 235), int(12 * (1 - min(1, (t - s + 0.05) / 0.4))))
+            ff.stdin.write(out.astype(np.uint8).tobytes())
+            j += 1
+        onceki = fr
+    ff.stdin.close()
+    ff.wait()
+
+
+if __name__ == "__main__":
+    uret(json.load(open(ARGS[0], encoding="utf-8")), ARGS[1], len(ARGS) > 2 and ARGS[2] == "kucuk")
+    print("done", ARGS[1], flush=True)
