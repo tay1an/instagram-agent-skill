@@ -541,6 +541,18 @@
       "not": "3 Aralık kontrol reel'i (kullanıcı onayı: 'Tamam paylaş')",
       "medya_id": "18052636199631943",
       "yayin_zamani": "2026-12-03 19:32"
+    },
+    {
+      "id": "2026-12-04-reel-35-yolculuk",
+      "tur": "reel",
+      "zaman": "2026-12-04 20:21",
+      "medya": [
+        ".claude/zifir/medya/35-yolculuk.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/35-yolculuk-kapak.jpg",
+      "aciklama": "\"ufuk daldırır beni başka bir hayale\"\n\nzifir · uzak. spotify'da.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "telifsiz gerçek görüntü (Mixkit) · kullanıcı onayı 4 Aralık: 'şimdi birini paylaş'"
     }
   ]
 }
