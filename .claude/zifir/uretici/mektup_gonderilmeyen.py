@@ -17,11 +17,12 @@ YS = os.environ.get("ZIFIR_SARKI") == "ys"
 BUK_A, BUK_B = [0, 36.5], [0, 36.5]
 if YS:
     T0, SURE = 20.5, 38.6
-    BUK_A = [0, 0.48, 5.18, 9.8, 14.34, 19.36, 23.78, 28.56, 33.12, 38.6]
-    BUK_B = [0, 0.30, 4.05, 7.88, 11.0, 15.5, 19.4, 23.1, 26.2, 36.5]
+    # mektup uzun yazılır (4 satır), çekmeceye bakış kısa tutulur
+    BUK_A = [0, 0.48, 18.9, 19.36, 23.6, 26.6, 27.6, 29.8, 31.0, 33.12, 38.6]
+    BUK_B = [0, 0.35, 7.6, 7.88, 11.0, 14.3, 19.6, 22.4, 27.0, 30.0, 36.5]
 rng = np.random.default_rng(11)
 SOZ = Sozler(T0, SURE, y=1720, renk=(240, 228, 206), boy_max=66)
-SOZ.satir = [s for s in SOZ.satir if s[0] > (9.0 if os.environ.get("ZIFIR_SARKI") == "ys" else 7.0)]            # ilk iki satır kâğıda yazılıyor
+SOZ.satir = [s for s in SOZ.satir if s[0] > (18.5 if os.environ.get("ZIFIR_SARKI") == "ys" else 7.0)]            # ilk iki satır kâğıda yazılıyor
 
 WH = 3900                                                   # dünya yüksekliği (1080 ölçeğinde)
 KENAR = 1990                                                # masanın ön kenarı; altı çekmece
@@ -130,7 +131,8 @@ for cx, cy, ang, pr in ESKI:
 # ---------- mektup ----------
 KAGIT = (540, 820, 780, 1000)                                # merkez x,y; w,h
 KX0, KY0 = KAGIT[0] - KAGIT[2] / 2, KAGIT[1] - KAGIT[3] / 2
-SATIRLAR_YS = [("Diyemedim niye niye", 0.35, 3.85), ("Bilemedim yine yine", 4.15, 7.55)]
+SATIRLAR_YS = [("Diyemedim niye niye", 0.42, 2.0), ("Bilemedim yine yine", 2.25, 3.75),
+               ("Yolun sonunda kendimi bile", 4.0, 5.5), ("Görmem görmem niye", 5.75, 7.45)]
 SATIRLAR = [("Ufuk daldırır beni", 0.35, 1.95), ("başka bir hayale", 2.05, 3.85),
             ("Yük olur her yudum", 4.15, 5.85), ("içe işledikçe", 5.95, 7.55)]
 if YS:
