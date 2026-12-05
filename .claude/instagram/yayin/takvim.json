@@ -1124,6 +1124,69 @@
       "kanca": "Uzaktaki sevdiklerinize Bursa'nın tadını gönderin (kullanıcı seslendirmesi, hediye/kargo)",
       "medya_id": "18094764179222080",
       "yayin_zamani": "2026-12-01 09:42"
+    },
+    {
+      "id": "2026-12-08-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-08 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-08.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-09-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-09 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-09.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-10-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-10 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-10.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-11-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-11 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-11.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-12-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-12 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-12.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-13-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-13 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-13.jpg"
+      ],
+      "durum": "taslak"
+    },
+    {
+      "id": "2026-12-14-hikaye-sabah",
+      "tur": "hikaye",
+      "zaman": "2026-12-14 09:00",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-14.jpg"
+      ],
+      "durum": "taslak"
     }
   ]
 }
