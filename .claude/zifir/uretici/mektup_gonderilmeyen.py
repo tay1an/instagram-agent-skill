@@ -142,12 +142,13 @@ for i, (m, a, b) in enumerate(SATIRLAR):
     p, w, h = yollar(m, 74, 520)
     p = [q + np.array([KX0 + 90 + (i % 2) * 40, KY0 + 150 + i * 120 - h / 2], np.float32) for q in p]
     uz = [float(np.sum(np.linalg.norm(np.diff(q, axis=0), axis=1))) + 1 for q in p]
-    bosluk = 0.07 * (len(p) - 1)
+    ara = min(0.07, 0.3 * (b - a) / max(1, len(p)))           # çizgiler arası kalem kaldırma (satır süresini aşmasın)
+    bosluk = ara * (len(p) - 1)
     hiz = sum(uz) / max(0.3, (b - a) - bosluk)
     t = a
     for q, u in zip(p, uz):
         z = t + np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))] / hiz
-        YAZI.append((q, z)); t = z[-1] + 0.07
+        YAZI.append((q, z)); t = z[-1] + ara
 MUREKKEP = np.array([30, 34, 62], np.float32)
 
 
