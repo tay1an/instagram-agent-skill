@@ -72,7 +72,8 @@ dosyadaki genel tercihlerden önce gelir; "Deneyler" sürerken deney koşulu boz
 - 5 Aralık: ekrana şarkı sözü dışında yazı (kanca/merak cümlesi vb.) koymadan ÖNCE kullanıcıya sor.
   Varsayılan: ekstra yazı yok, yalnızca söz ve künye.
 - 5 Aralık: gerçek görüntü (telifsiz stok) reelleri sanatçı yüzü gibi algılanmayacaksa yüz içerebilir.
-  Gölge eller "oryantal gibi" bulundu, kullanılmasın. Çay dökme sahnesi beğenilmedi.
+  Gölge eller olabilir; ama Mixkit 40938 klibindeki kıvrımlı, dans eder gibi eller "oryantal gibi"
+  bulundu, o tarz kullanılmasın. Çay dökme sahnesi (100252) beğenilmedi.
 - Çizgi kanatlar (yelpaze gibi) beğenilmedi; kanat ya da benzeri büyük dönüşüm gerekiyorsa
   çok daha iyi çizilmeli ya da hiç kullanılmamalı.
 - Hareket istenir: her bölümde tek durağan görsel değil, sürekli akan bir hikâye.
