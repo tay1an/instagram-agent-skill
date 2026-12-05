@@ -14,6 +14,7 @@ ARGS = sys.argv[1:]
 sys.argv = sys.argv[:1] + ["/dev/null"]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
+import cv2  # noqa: E402
 import reels as R  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -69,6 +70,9 @@ def uret(tarif, cikti, kucuk):
     tag = R.text_layer("ZİFİR  —  UZAK", R.font(R.F_SANS, 30), 960, H * 0.715)
     lyr = [(s - t0, e - t0, R.text_layer(txt, R.font(R.F_SERIF, 64, 500), 900, H * 0.6))
            for s, e, txt in R.LYRICS if e > t0 and s < t1]
+    kanca = None
+    if tarif.get("kanca"):
+        kanca = (R.text_layer(tarif["kanca"], R.font(R.F_ITAL, 54, 400), 900, H * 0.16), tarif.get("kanca_sure", 2.4))
     lyr = [x for x in lyr if x[1] > 0.6]
     lyr = [(-1.0 if k == 0 and s < 1.2 else s, e, L) for k, (s, e, L) in enumerate(lyr)]
     if lyr and sure - lyr[-1][1] < 4:
@@ -78,7 +82,7 @@ def uret(tarif, cikti, kucuk):
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", R.SONG, "-map", "0:v", "-map", "1:a",
-        "-af", f"afade=t=in:d=0.08,afade=t=out:st={sure - 0.9}:d=0.9",
+        "-af", f"afade=t=in:d=0.03,afade=t=out:st={sure - tarif.get('ses_sonu', 0.9)}:d={tarif.get('ses_sonu', 0.9)}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "27" if kucuk else "21", "-maxrate", "3000k" if kucuk else "6000k",
         "-bufsize", "8000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         "-movflags", "+faststart", "-shortest", cikti], stdin=subprocess.PIPE)
@@ -87,13 +91,22 @@ def uret(tarif, cikti, kucuk):
         for k, fr in enumerate(plan_kareleri(p)):
             t = j / FPS
             fr = ton(fr, p.get("ton", "dogal")) * p.get("parlak", 1.0)
+            itme = p.get("itme", 0.0)                         # plan boyunca yavaş yakınlaşma (ilk karede hareket)
+            if itme:
+                z = 1 + itme * k / max(1, round(p["sure"] * FPS))
+                cw, ch = W / z, H / z
+                M = np.array([[z, 0, -(W - cw) / 2 * z], [0, z, -(H - ch) / 2 * z]], np.float32)
+                fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR)
             if onceki is not None and k < 6:                  # planlar arası kısa geçiş
                 a = (k + 1) / 7
                 fr = fr * a + onceki * (1 - a)
-            if t > sure - 0.9:
+            if not tarif.get("dongu") and t > sure - 0.9:
                 fr = fr * max(0, (sure - t) / 0.9)
             out = np.clip(fr + grains[j % 6], 0, 255)
             R.comp_text(out, tag, 0.8, (235, 225, 215))
+            if kanca is not None and t < kanca[1]:            # açılıştaki kısa merak cümlesi
+                a = min(1, (kanca[1] - t) / 0.4)
+                R.comp_text(out, kanca[0], a, (235, 228, 218))
             for s, e, L in lyr:
                 if s - 0.05 <= t <= e:
                     a = min(1, (t - s + 0.05) / 0.25, (e - t) / 0.2)
