@@ -28,3 +28,4 @@ gösterir: erişim (kaç kişi gördü) → paylaşma/kaydetme (içerik işe yar
 | 2-7 Kas | 6 (3 reel, 3 carousel) | 2040 (+2) | 615 | %0,2 | 3 | 0 | 0 | D1 | carousel erişimi 50-65; reel'ler ~145; hepsi grafik açılışlı. D1 bırakıldı |
 | 8-21 Kas | reel + hikâye, carousel azaltıldı | | Eyfel reel'i 1709 | Eyfel reel'i 82 paylaşma | | 0 | 0 | D2 | "Ya olsaydı?" animasyon reel'i en iyisi (1709 erişim, 14,8 sn izlenme); şablon yazılı reel'ler 3-4 sn'de kaldı |
 | 22-28 Kas | yalnız hikâye (reel yok) | 2042 (+2, 3 haftada) | 497 hesap | - | - | 1 | 0 | D6 | reel çıkmadı; hikâye erişimi 7-27; ilk DM geldi (D6 DM çağrısı başladı) |
+| 29 Kas - 4 Ara | 2 reel (1 seslendirmeli, 1 animasyon) + hikâyeler | 2042 (0) | 1043 hesap | - | - | 1 | 0 | D6 | seslendirmeli 'Bursa'dan bir hediye' 624 erişim, 5,0 sn; animasyon 393 erişim. DM fiyat sordu |

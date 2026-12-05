@@ -331,3 +331,8 @@ kütüphanesinden kendisi ekleyecek. Bu yüzden reel'ler müziksiz hazırlanır,
 takvimde "elle" durumunda tutulur. Onay akşamı müziksiz video ve açıklama
 kullanıcıya gönderilir; kullanıcı sabah Instagram'dan müzik ekleyip paylaşır.
 Seslendirmeli reel'lerde yalnızca konuşma kalır.
+
+## Hesabın kendi verisi (5 Aralık)
+
+- Kullanıcının kendi sesiyle konuştuğu reel ('Bursa'dan bir hediye') en yüksek erişimi aldı (624). Mümkün olan her reel'e kullanıcının seslendirmesi istenir.
+- Her hikâye ve reel "Sipariş için bize DM'den TAHİN yazın." ile biter (D6 sonrası kalıcı).
