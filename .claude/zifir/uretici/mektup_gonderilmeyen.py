@@ -3,7 +3,7 @@ yazılır, alıcı boş kalır. Kamera çekmeceye iner: hepsi Zifir'den, hiçbir
 çekmece kapanır; masada yalnız kalem ve ucunda bir damla kalır.
 Kullanım: mektup_gonderilmeyen.py out.mp4 [olcek] | mektup_gonderilmeyen.py x "t1,t2" sheet.jpg
 """
-import math
+import math, os
 import numpy as np, cv2
 from tatmin_ortak import olcek, sm, smm, geri_cik, Sozler, ana, FPS
 from yazi_yol import yollar
@@ -11,9 +11,17 @@ from yazi_yol import yollar
 S = olcek()
 W, H = int(1080 * S) // 2 * 2, int(1920 * S) // 2 * 2
 T0, SURE = 43.5, 36.5
+# Yolun Sonunda sürümü (ZIFIR_SARKI=ys): 1. nakarat. Sahne zamanları Uzak sürümü için yazıldı; YS'nin söz satırı
+# başlangıçları Uzak'taki karşılıklarına eşlenir (zaman bükme), sözler gerçek zamanda yazılır.
+YS = os.environ.get("ZIFIR_SARKI") == "ys"
+BUK_A, BUK_B = [0, 36.5], [0, 36.5]
+if YS:
+    T0, SURE = 20.5, 38.6
+    BUK_A = [0, 0.48, 5.18, 9.8, 14.34, 19.36, 23.78, 28.56, 33.12, 38.6]
+    BUK_B = [0, 0.30, 4.05, 7.88, 11.0, 15.5, 19.4, 23.1, 26.2, 36.5]
 rng = np.random.default_rng(11)
 SOZ = Sozler(T0, SURE, y=1720, renk=(240, 228, 206), boy_max=66)
-SOZ.satir = [s for s in SOZ.satir if s[0] > 7.0]            # ilk iki satır kâğıda yazılıyor
+SOZ.satir = [s for s in SOZ.satir if s[0] > (9.0 if os.environ.get("ZIFIR_SARKI") == "ys" else 7.0)]            # ilk iki satır kâğıda yazılıyor
 
 WH = 3900                                                   # dünya yüksekliği (1080 ölçeğinde)
 KENAR = 1990                                                # masanın ön kenarı; altı çekmece
@@ -122,8 +130,11 @@ for cx, cy, ang, pr in ESKI:
 # ---------- mektup ----------
 KAGIT = (540, 820, 780, 1000)                                # merkez x,y; w,h
 KX0, KY0 = KAGIT[0] - KAGIT[2] / 2, KAGIT[1] - KAGIT[3] / 2
+SATIRLAR_YS = [("Diyemedim niye niye", 0.35, 3.85), ("Bilemedim yine yine", 4.15, 7.55)]
 SATIRLAR = [("Ufuk daldırır beni", 0.35, 1.95), ("başka bir hayale", 2.05, 3.85),
             ("Yük olur her yudum", 4.15, 5.85), ("içe işledikçe", 5.95, 7.55)]
+if YS:
+    SATIRLAR = SATIRLAR_YS
 YAZI = []
 for i, (m, a, b) in enumerate(SATIRLAR):
     p, w, h = yollar(m, 74, 520)
@@ -177,7 +188,8 @@ def kalem_ucu(t):
 
 
 def kare(f):
-    t = f / FPS
+    tr = f / FPS
+    t = float(np.interp(tr, BUK_A, BUK_B))                  # sahne zamanı (YS'de bükülmüş)
     # kamera: kâğıda yakın başlar, geri çekilir; 11'de çekmeceye iner; 27'den kapanırken masaya döner
     z = 1.32 - 0.32 * smm(t / 4.5)
     oy = 960 - 960 / z
@@ -321,13 +333,13 @@ def kare(f):
     isik = 0.2 + 0.24 * np.clip((YY - KENAR + 200) / 400, 0, 1) + 1.05 * np.exp(-(((XX - 330) / 760) ** 2 + ((YY - 640) / 1250) ** 2))
     isik = isik * lamba
     fr = fr * isik[..., None] * np.array([1.06, 0.98, 0.86], np.float32)
-    fr = SOZ.ciz(fr, t, S)
+    fr = SOZ.ciz(fr, tr, S)
     vin = (1 - 0.55 * np.clip(((np.arange(W)[None, :] / S - 540) / 820) ** 2 + ((np.arange(H)[:, None] / S - 940) / 1200) ** 2, 0, 1))[..., None]
     fr = fr * vin
     if t < 0.2:
         fr *= t / 0.2
-    if t > SURE - 1.6:
-        fr *= max(0, (SURE - t) / 1.6)
+    if tr > SURE - 1.6:
+        fr *= max(0, (SURE - tr) / 1.6)
     return np.clip(fr + rng.normal(0, 2.2, (H, W, 1)), 0, 255).astype(np.uint8)
 
 

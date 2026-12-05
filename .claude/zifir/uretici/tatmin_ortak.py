@@ -4,7 +4,7 @@ import numpy as np, cv2
 from yazi_yol import yollar, maske
 
 BURA = os.path.dirname(os.path.abspath(__file__))
-SES = os.path.join(BURA, "uzak.m4a")
+SES = os.environ.get("ZIFIR_SES", os.path.join(BURA, "uzak.m4a"))          # başka şarkı için ortam değişkeni
 FPS = 30
 BEAT, CAPA = 0.957, 100.488
 
@@ -42,7 +42,7 @@ def enerji(t0, sure):
 
 def srt():
     out = []
-    for bl in open(os.path.join(BURA, "subs.srt"), encoding="utf-8").read().strip().split("\n\n"):
+    for bl in open(os.environ.get("ZIFIR_SRT", os.path.join(BURA, "subs.srt")), encoding="utf-8").read().strip().split("\n\n"):
         s = bl.strip().split("\n")
         if len(s) < 3 or s[2].startswith("["):
             continue
