@@ -69,6 +69,10 @@ dosyadaki genel tercihlerden önce gelir; "Deneyler" sürerken deney koşulu boz
   kapalı. Sözdeki nesneyi ekrana koyma: "Köklerini versene"de kök, "Ufuk"ta ufuk çizgisi, "kalp"te kalp,
   "alev"de ateş YOK. Üretmeden önce her sahneyi kontrol et: "Bu görüntü o anki sözün birebir resmi mi?"
   Evetse değiştir. (Cam videosunda figürün altından kök çıkması bu yüzden reddedildi.)
+- 5 Aralık: ekrana şarkı sözü dışında yazı (kanca/merak cümlesi vb.) koymadan ÖNCE kullanıcıya sor.
+  Varsayılan: ekstra yazı yok, yalnızca söz ve künye.
+- 5 Aralık: gerçek görüntü (telifsiz stok) reelleri sanatçı yüzü gibi algılanmayacaksa yüz içerebilir.
+  Gölge eller "oryantal gibi" bulundu, kullanılmasın. Çay dökme sahnesi beğenilmedi.
 - Çizgi kanatlar (yelpaze gibi) beğenilmedi; kanat ya da benzeri büyük dönüşüm gerekiyorsa
   çok daha iyi çizilmeli ya da hiç kullanılmamalı.
 - Hareket istenir: her bölümde tek durağan görsel değil, sürekli akan bir hikâye.
