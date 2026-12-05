@@ -569,6 +569,18 @@
       "not": "telifsiz gerçek görüntü (Mixkit) · kullanıcı onayı 5 Aralık: 'başka bir reel paylaş' · kullanıcı: 'şimdi paylaş'",
       "medya_id": "18118503317019669",
       "yayin_zamani": "2026-12-05 18:41"
+    },
+    {
+      "id": "2026-12-06-reel-37-yansima-kisa",
+      "tur": "reel",
+      "zaman": "2026-12-06 19:30",
+      "medya": [
+        ".claude/zifir/medya/37-yansima-kisa.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/37-yansima-kisa-kapak.jpg",
+      "aciklama": "\"oysa seni sana anlatan ben idim\"\n\nzifir · uzak. spotify'da.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "7,6 sn döngülü kısa reel deneyi (ortalama izleme süresi testi) · kullanıcı onayı 5 Aralık: 'Paylaş'"
     }
   ]
 }
