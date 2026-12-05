@@ -4,7 +4,10 @@ gibi büyük serif söz ilk karede görünür, altında küçük künye.
 Kullanım: stok_video.py <tarif.json> <çıktı.mp4> [kucuk]
 tarif.json: {"t0": 43.3, "sure": 15.7, "planlar": [{"dosya": "...mp4", "bas": 2.0, "mx": 0.5, "ton": "dogal",
              "sure": 4.25}, ...]}   (planların süreleri toplamı = sure)
+İsteğe bağlı: "ses"/"srt" (uretici/ klasörüne göre yol; varsayılan Uzak), "kunye" (varsayılan "ZİFİR  —  UZAK"),
+plan içinde "ters": true (klibi tersten oynatır, ör. yaklaşan tren uzaklaşır).
 """
+import re
 import json
 import os
 import subprocess
@@ -51,7 +54,8 @@ def plan_kareleri(p):
                               capture_output=True, text=True).stdout)
     kalan = max(0.5, uz - p["bas"] - 0.1)
     yavas = max(1.0, sure / kalan) * p.get("yavas", 1.0)
-    vf = (f"setpts={yavas:.4f}*PTS,fps={FPS},crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*{p.get('mx', 0.5)}':'(ih-oh)/2',"
+    ters = f"trim=duration={sure / yavas + 0.2:.3f},reverse," if p.get("ters") else ""
+    vf = (f"{ters}setpts={yavas:.4f}*PTS,fps={FPS},crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*{p.get('mx', 0.5)}':'(ih-oh)/2',"
           f"scale={W}:{H}:flags=lanczos")
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(p["bas"]), "-i", p["dosya"], "-vf", vf, "-an",
                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -64,12 +68,28 @@ def plan_kareleri(p):
     pr.kill()
 
 
+def srt_oku(yol):
+    """reels.load_lyrics ile aynı kural: satır bir sonrakine kadar sürer, en çok 4.5 sn."""
+    out = []
+    for blok in open(yol, encoding="utf-8").read().strip().split("\n\n"):
+        sat = blok.strip().split("\n")
+        if len(sat) < 3 or sat[2].startswith("["):
+            continue
+        ts = [int(h) * 3600 + int(m) * 60 + int(x) + int(ms) / 1000
+              for h, m, x, ms in re.findall(r"(\d+):(\d+):(\d+),(\d+)", sat[1])]
+        out.append((ts[0], ts[1], sat[2]))
+    return [(s, min((out[i + 1][0] if i + 1 < len(out) else e) - 0.25, s + 4.5), t) for i, (s, e, t) in enumerate(out)]
+
+
 def uret(tarif, cikti, kucuk):
     t0, sure = tarif["t0"], tarif["sure"]
     t1 = t0 + sure
-    tag = R.text_layer("ZİFİR  —  UZAK", R.font(R.F_SANS, 30), 960, H * 0.715)
+    bura = os.path.dirname(os.path.abspath(__file__))
+    sarki = os.path.join(bura, tarif["ses"]) if tarif.get("ses") else R.SONG
+    sozler = srt_oku(os.path.join(bura, tarif["srt"])) if tarif.get("srt") else R.LYRICS
+    tag = R.text_layer(tarif.get("kunye", "ZİFİR  —  UZAK"), R.font(R.F_SANS, 30), 960, H * 0.715)
     lyr = [(s - t0, e - t0, R.text_layer(txt, R.font(R.F_SERIF, 64, 500), 900, H * 0.6))
-           for s, e, txt in R.LYRICS if e > t0 and s < t1]
+           for s, e, txt in sozler if e > t0 and s < t1]
     kanca = None
     if tarif.get("kanca"):
         kanca = (R.text_layer(tarif["kanca"], R.font(R.F_ITAL, 54, 400), 900, H * 0.16), tarif.get("kanca_sure", 2.4))
@@ -81,7 +101,7 @@ def uret(tarif, cikti, kucuk):
     grains = [rng.normal(0, 5, (H, W, 1)).astype(np.float32) for _ in range(6)]
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-        "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", R.SONG, "-map", "0:v", "-map", "1:a",
+        "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", sarki, "-map", "0:v", "-map", "1:a",
         "-af", f"afade=t=in:d=0.03,afade=t=out:st={sure - tarif.get('ses_sonu', 0.9)}:d={tarif.get('ses_sonu', 0.9)}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "27" if kucuk else "21", "-maxrate", "3000k" if kucuk else "6000k",
         "-bufsize", "8000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",

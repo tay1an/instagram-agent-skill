@@ -1,0 +1,30 @@
+{
+ "t0": 9.1,
+ "sure": 7.6,
+ "dongu": true,
+ "ses_sonu": 0.25,
+ "planlar": [
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/23319.mp4",
+   "bas": 19.0,
+   "sure": 3.9,
+   "mx": 0.8,
+   "ton": "soguk",
+   "itme": 0.06
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/25106.mp4",
+   "bas": 4.0,
+   "sure": 3.1,
+   "ton": "soguk",
+   "parlak": 0.9
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/23319.mp4",
+   "bas": 18.4,
+   "sure": 0.6,
+   "mx": 0.8,
+   "ton": "soguk"
+  }
+ ]
+}
