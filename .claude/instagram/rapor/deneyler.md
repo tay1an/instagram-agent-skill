@@ -47,7 +47,7 @@ yaradığı anlaşılmaz. Cumartesi skor kartına bakılır, karar yazılır:
 - Uygulama: reel açıklaması ve son karesi aynı çağrıyla biter: "Sipariş için
   bize DM'den TAHİN yazın." Hikâyelerde DM sticker'ı.
 - Ölçüt: haftalık DM 3 ve üstü.
-- Sonuç: (6 Aralık'ta yazılacak)
+- Sonuç (5 Aralık): **SÜRDÜR.** DM çağrısından önce 4 hafta 0 DM; sonra 2 haftada 2 DM (biri fiyat sorusu), sipariş 0. Erişim iki katına çıktı (497 → 1043). Çağrı kalıcı kural oldu. Sıradaki deney: D7 seslendirme (kullanıcının sesi) her reel'de; ölçüt ortalama izlenme 5 sn+ ve erişim 500+.
 
 ## Sıradaki adaylar
 
