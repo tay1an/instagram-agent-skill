@@ -555,6 +555,18 @@
       "not": "telifsiz gerçek görüntü (Mixkit) · kullanıcı onayı 4 Aralık: 'şimdi birini paylaş'",
       "medya_id": "18076662311773954",
       "yayin_zamani": "2026-12-04 20:22"
+    },
+    {
+      "id": "2026-12-05-reel-36-yagmur",
+      "tur": "reel",
+      "zaman": "2026-12-05 19:15",
+      "medya": [
+        ".claude/zifir/medya/36-yagmur.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/36-yagmur-kapak.jpg",
+      "aciklama": "\"oysa seni sana anlatan ben idim\"\n\nzifir · uzak. spotify'da.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "telifsiz gerçek görüntü (Mixkit) · kullanıcı onayı 5 Aralık: 'başka bir reel paylaş'"
     }
   ]
 }
