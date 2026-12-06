@@ -96,4 +96,5 @@ Bu dosyaya yeni satırlar EKLENİR; dosyanın üzerine yeni bir tablo yazılmaz
 | stok-kar-dusme-dondur.jpg | Yukarıdaki stok videodan dondurulmuş kare (bacaklar havada) | Claude (6 Aralık) | fotoğraf | stok, kış | "DUR!" karesi |
 | video/stok-korku-kadin-01.mp4, -02.mp4 | STOK (Mixkit #100573, ücretsiz lisans): siyah-beyaz, pencereye bakıp korkan kadın, dikey kırpılmış | Claude (6 Aralık) | video | stok, korku | Jumpscare reel açılışı |
 | video/stok-korku-pencere-01.mp4 | STOK (Mixkit #100565, ücretsiz lisans): pencerede beliren korkunç yüz, dikey kırpılmış, aydınlatılmış | Claude (6 Aralık) | video | stok, korku | Jumpscare anı |
+| `video/stok-korku-kedi-01.mp4` | Mixkit #1546, siyah kedi sarı göz yakın plan (dikey, 1.6 sn). Gece-yarısı reel ani an; korkunç yüz yerine. Telifsiz, atıf gerekmez. |
 | tahin-1kg-tezgah-26li-02.jpg | Ahşap standda 1 kg Aziz Tahin kavanozları (üç sıra), daha yakın ve kare kadraj; etiketler net | Kullanıcı (6 Aralık): "Bu da sevdiğim bir foto" | fotoğraf | tahin, 1kg, ürün, çok kavanoz, favori | Kullanıcının favorisi: hikâye, carousel kapağı ve reel ürün sahnelerinde öncelikli |
