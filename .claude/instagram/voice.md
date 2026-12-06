@@ -346,7 +346,7 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 
 ## Fotoğraf seçimi ve reel temaları (6 Aralık)
 - Reel'e veya hikâyeye fotoğraf koymadan önce kullanıcıya sor, göster.
-- Son kart dükkân fotoğrafı: `sablon/son-dukkan-2.jpg` = dukkan-tabela-aksam-01 (tabela tam, vitrin en dolu; fiyat kâğıtları boş kâğıt gibi silindi). cephe-aksam-02 tabelayı kesik gösterir, kullanma. Fotoğrafta fiyat yazısı görünmemeli.
+- Son kart: fiyat kâğıdını silip beyaz bırakmak kötü duruyor (kullanıcı, 6 Ara), `son-dukkan-2.jpg` kullanma. Kar düşme reel'inde sonda tahin kavanozları (`sablon/son-26li-02.jpg`, 26li-02'den). Pekmez göründüğü yerde "Orhaneli'den, Uludağ'ın eteklerinden" vurgusu. DUR!'dan sonra Aziz Tahin jingle'ı girer.
 - Çok kavanozlu foto gerekirse yalnızca `tahin-1kg-tezgah-26li-02.jpg`. `26li-01` / `son-26li.jpg` kullanılmaz (solda tek kavanoz kötü duruyor).
 - Korkutma/jumpscare reel şimdilik yok. "Ani kesme" kalıbı (normal video → DUR! dondurma → ürün) beğenildi (kar düşme).
 - Yatakta uyuyan/yatan kişi görüntüsü kullanılmaz (dükkân hesabına yakışmıyor). Alarm reel iptal.
