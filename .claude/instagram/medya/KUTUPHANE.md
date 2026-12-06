@@ -99,3 +99,7 @@ Bu dosyaya yeni satırlar EKLENİR; dosyanın üzerine yeni bir tablo yazılmaz
 | `video/stok-korku-kedi-01.mp4` | Mixkit #1546, siyah kedi sarı göz yakın plan (dikey, 1.6 sn). Gece-yarısı reel ani an; korkunç yüz yerine. Telifsiz, atıf gerekmez. |
 | `video/stok-buzdolabi-01.mp4` | Mixkit #40525, buzdolabı içinden bakan adam (dikey, 3 sn). Gece-yarısı reel komik açıklama sahnesi. Telifsiz, atıf gerekmez. |
 | tahin-1kg-tezgah-26li-02.jpg | Ahşap standda 1 kg Aziz Tahin kavanozları (üç sıra), daha yakın ve kare kadraj; etiketler net | Kullanıcı (6 Aralık): "Bu da sevdiğim bir foto" | fotoğraf | tahin, 1kg, ürün, çok kavanoz, favori | Kullanıcının favorisi: hikâye, carousel kapağı ve reel ürün sahnelerinde öncelikli |
+| `video/stok-alarm-01.mp4` | Mixkit #50753, alarm saati kapatılıyor (dikey, 3 sn). Ani kesme reel'i. Telifsiz, atıf gerekmez. |
+| `video/stok-alarm-02.mp4` | Mixkit #50752, adam yeniden uyuyor (dikey, 1.4 sn) + `stok-alarm-02-dondur.jpg`. Ani kesme reel'i. Telifsiz, atıf gerekmez. |
+| `video/stok-firin-01.mp4` | Mixkit #11635, fırından duman (dikey, 2.3 sn) + `stok-firin-01-dondur.jpg`. Ani kesme reel'i. Telifsiz, atıf gerekmez. |
+| `video/stok-yagmur-01.mp4` | Mixkit #47252, yağmurda şemsiyeli çocuk (dikey, 3 sn) + `stok-yagmur-01-dondur.jpg`. Ani kesme reel'i. Telifsiz, atıf gerekmez. |
