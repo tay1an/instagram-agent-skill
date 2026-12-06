@@ -90,6 +90,9 @@ def uret(tarif, cikti, kucuk):
     tag = R.text_layer(tarif.get("kunye", "ZİFİR  —  UZAK"), R.font(R.F_SANS, 30), 960, H * 0.715)
     lyr = [(s - t0, e - t0, R.text_layer(txt, R.font(R.F_SERIF, 64, 500), 900, H * 0.6))
            for s, e, txt in sozler if e > t0 and s < t1]
+    son = None                                            # videonun sonunda künyenin altında küçük not
+    if tarif.get("son_yazi"):
+        son = (R.text_layer(tarif["son_yazi"], R.font(R.F_SANS, 34), 960, H * 0.755), tarif.get("son_sure", 2.2))
     kanca = None
     if tarif.get("kanca"):
         kanca = (R.text_layer(tarif["kanca"], R.font(R.F_ITAL, 54, 400), 900, H * 0.16), tarif.get("kanca_sure", 2.4))
@@ -127,6 +130,8 @@ def uret(tarif, cikti, kucuk):
             if kanca is not None and t < kanca[1]:            # açılıştaki kısa merak cümlesi
                 a = min(1, (kanca[1] - t) / 0.4)
                 R.comp_text(out, kanca[0], a, (235, 228, 218))
+            if son is not None and t > sure - son[1]:
+                R.comp_text(out, son[0], min(1, (t - sure + son[1]) / 0.35) * 0.9, (235, 225, 215))
             for s, e, L in lyr:
                 if s - 0.05 <= t <= e:
                     a = min(1, (t - s + 0.05) / 0.25, (e - t) / 0.2)
