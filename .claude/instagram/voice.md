@@ -349,3 +349,4 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 - Son kart dükkân fotoğrafı: `sablon/son-dukkan-2.jpg` (dukkan-cephe-aksam-02, fiyat kâğıdı kadraj dışı). Eski `son-dukkan.jpg` kullanılmaz.
 - Çok kavanozlu foto gerekirse yalnızca `tahin-1kg-tezgah-26li-02.jpg`. `26li-01` / `son-26li.jpg` kullanılmaz (solda tek kavanoz kötü duruyor).
 - Korkutma/jumpscare reel şimdilik yok. "Ani kesme" kalıbı (normal video → DUR! dondurma → ürün) beğenildi (kar düşme).
+- Yatakta uyuyan/yatan kişi görüntüsü kullanılmaz (dükkân hesabına yakışmıyor). Alarm reel iptal.
