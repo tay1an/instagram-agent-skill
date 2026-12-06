@@ -350,3 +350,7 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 - Çok kavanozlu foto gerekirse yalnızca `tahin-1kg-tezgah-26li-02.jpg`. `26li-01` / `son-26li.jpg` kullanılmaz (solda tek kavanoz kötü duruyor).
 - Korkutma/jumpscare reel şimdilik yok. "Ani kesme" kalıbı (normal video → DUR! dondurma → ürün) beğenildi (kar düşme).
 - Yatakta uyuyan/yatan kişi görüntüsü kullanılmaz (dükkân hesabına yakışmıyor). Alarm reel iptal.
+
+## Takipçiler ve deneme reel (6 Aralık)
+- Kullanıcı: takipçiler genelde tanıdık, online sipariş vermiyor. Satış için yeni kitleye (takip etmeyenler) ulaşmak önemli.
+- Kar düşme reel deneme (trial) olarak paylaşıldı. Deneme reel sonuçlarını haftalık döngüde ayrıca değerlendir; başarılıysa herkese açılması önerilir.
