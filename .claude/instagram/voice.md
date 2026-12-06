@@ -336,3 +336,21 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 
 - Kullanıcının kendi sesiyle konuştuğu reel ('Bursa'dan bir hediye') en yüksek erişimi aldı (624). Mümkün olan her reel'e kullanıcının seslendirmesi istenir.
 - Her hikâye ve reel "Sipariş için bize DM'den TAHİN yazın." ile biter (D6 sonrası kalıcı).
+
+## Reel açılışı ve müzik (6 Aralık)
+
+- Kullanıcı: "İlk karede hemen Aziz Tahin yazmasın; reklam gibi durursa izlenme düşer." Reel'ler normal bir video gibi açılır; marka, logo ve "AZİZ TAHİN · BURSA" üst yazısı açılışta kullanılmaz. Marka yalnızca ürün sahnesinde ve kapanışta görünür.
+- Kapanış kartında 26 kavanoz yerine dükkânın tabelalı cephe fotoğrafı (sablon/son-dukkan.jpg) tercih edilir.
+- Müzik videoya gömülür; kaynak gösterme gerektirmeyen Mixkit müzikleri kullanılır (açıklamaya şarkı bilgisi yazılmaz).
+- Telifsiz stok video: Mixkit (ücretsiz, ticari kullanım serbest, kaynak gerekmez). Ani kesme / jumpscare açılış + kendi ürün görüntümüz formatı kullanıcıya beğenildi.
+
+## Fotoğraf seçimi ve reel temaları (6 Aralık)
+- Reel'e veya hikâyeye fotoğraf koymadan önce kullanıcıya sor, göster.
+- Son kart: fiyat kâğıdını silip beyaz bırakmak kötü duruyor (kullanıcı, 6 Ara), `son-dukkan-2.jpg` kullanma. Kar düşme reel'inde sonda tahin kavanozları (`sablon/son-26li-02.jpg`, 26li-02'den). Pekmez göründüğü yerde "Orhaneli'den, Uludağ'ın eteklerinden" vurgusu. DUR!'dan sonra Aziz Tahin jingle'ı girer.
+- Çok kavanozlu foto gerekirse yalnızca `tahin-1kg-tezgah-26li-02.jpg`. `26li-01` / `son-26li.jpg` kullanılmaz (solda tek kavanoz kötü duruyor).
+- Korkutma/jumpscare reel şimdilik yok. "Ani kesme" kalıbı (normal video → DUR! dondurma → ürün) beğenildi (kar düşme).
+- Yatakta uyuyan/yatan kişi görüntüsü kullanılmaz (dükkân hesabına yakışmıyor). Alarm reel iptal.
+
+## Takipçiler ve deneme reel (6 Aralık)
+- Kullanıcı: takipçiler genelde tanıdık, online sipariş vermiyor. Satış için yeni kitleye (takip etmeyenler) ulaşmak önemli.
+- Kar düşme reel deneme (trial) olarak paylaşıldı. Deneme reel sonuçlarını haftalık döngüde ayrıca değerlendir; başarılıysa herkese açılması önerilir.
