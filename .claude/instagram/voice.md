@@ -336,3 +336,10 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 
 - Kullanıcının kendi sesiyle konuştuğu reel ('Bursa'dan bir hediye') en yüksek erişimi aldı (624). Mümkün olan her reel'e kullanıcının seslendirmesi istenir.
 - Her hikâye ve reel "Sipariş için bize DM'den TAHİN yazın." ile biter (D6 sonrası kalıcı).
+
+## Reel açılışı ve müzik (6 Aralık)
+
+- Kullanıcı: "İlk karede hemen Aziz Tahin yazmasın; reklam gibi durursa izlenme düşer." Reel'ler normal bir video gibi açılır; marka, logo ve "AZİZ TAHİN · BURSA" üst yazısı açılışta kullanılmaz. Marka yalnızca ürün sahnesinde ve kapanışta görünür.
+- Kapanış kartında 26 kavanoz yerine dükkânın tabelalı cephe fotoğrafı (sablon/son-dukkan.jpg) tercih edilir.
+- Müzik videoya gömülür; kaynak gösterme gerektirmeyen Mixkit müzikleri kullanılır (açıklamaya şarkı bilgisi yazılmaz).
+- Telifsiz stok video: Mixkit (ücretsiz, ticari kullanım serbest, kaynak gerekmez). Ani kesme / jumpscare açılış + kendi ürün görüntümüz formatı kullanıcıya beğenildi.
