@@ -343,3 +343,9 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 - Kapanış kartında 26 kavanoz yerine dükkânın tabelalı cephe fotoğrafı (sablon/son-dukkan.jpg) tercih edilir.
 - Müzik videoya gömülür; kaynak gösterme gerektirmeyen Mixkit müzikleri kullanılır (açıklamaya şarkı bilgisi yazılmaz).
 - Telifsiz stok video: Mixkit (ücretsiz, ticari kullanım serbest, kaynak gerekmez). Ani kesme / jumpscare açılış + kendi ürün görüntümüz formatı kullanıcıya beğenildi.
+
+## Fotoğraf seçimi ve reel temaları (6 Aralık)
+- Reel'e veya hikâyeye fotoğraf koymadan önce kullanıcıya sor, göster.
+- Son kart dükkân fotoğrafı: `sablon/son-dukkan-2.jpg` (dukkan-cephe-aksam-02, fiyat kâğıdı kadraj dışı). Eski `son-dukkan.jpg` kullanılmaz.
+- Çok kavanozlu foto gerekirse yalnızca `tahin-1kg-tezgah-26li-02.jpg`. `26li-01` / `son-26li.jpg` kullanılmaz (solda tek kavanoz kötü duruyor).
+- Korkutma/jumpscare reel şimdilik yok. "Ani kesme" kalıbı (normal video → DUR! dondurma → ürün) beğenildi (kar düşme).
