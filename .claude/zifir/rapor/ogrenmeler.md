@@ -79,6 +79,28 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 7 Aralık 2026 (6 Aralık raporu)
+- 25 takipçi (+2) · medyan 1230 · haftalık izlenme 6045 (+2652), erişim 5065, kaydetme 40, paylaşma 24, paylaşma/erişim %0,5.
+- **3 Aralık kontrol testinin sonucu:** hesap düzeyinde kısıtlama yok. Gerçek görüntü (telifsiz stok) reel'leri yeniden
+  1000+ aldı: 3 Ara Sabah 1491 / 6,1 sn · 4 Ara Yolculuk 1303 / 5,8 sn · 5 Ara Yağmur 1325 / 4,9 sn · 6 Ara Yansıma
+  1267 / 3,8 sn. 29 Kas-2 Ara üretilmiş görseller (~130) ile fark 10 kat: eğilim güçlü, **gerçek görüntü > üretilmiş animasyon**.
+- **Tavan:** son 30 gönderinin tutanları 1190-1915 izlenmede (erişim 1040-1710) duruyor. Uzunluk (7,6 sn - 16 sn), API ya da
+  elle paylaşım, müzik kütüphanesinden şarkı eklemek bunu değiştirmedi. Kullanıcı gözlemi (6 Ara): izlenme ilk 2 saatte
+  ~1200'e dik çıkıp yataylaşıyor, yani ilk test kitlesinden sonraki dağıtıma geçilmiyor.
+- En iyi: 20 Kas "köklerini versene" 1915, **17 paylaşma** (paylaşma/erişim %1,0; hesabın en yükseği) · 21 Kas "kalbim yerinde"
+  1835, 23 kaydetme. En zayıf (tutan grupta): 6 Ara Yansıma 1267, 0 yorum, 4 paylaşma.
+  Eğilim (kesin değil): en çok izlenen reel'lerde paylaşma da yüksek (17, 12, 11); kaydetme değil paylaşma kapıyı açıyor olabilir.
+- **Kısa döngü deneyi (Yansıma, 7,6 sn, 1 gönderi):** ort. 3,8 sn = %50 (16 sn'liklerde %30-38). Oran iyileşti ama erişim aynı;
+  izleyicilerin çoğu ilk 2-3 sn'de geçiyor. Sorun süre değil açılış karesi (Yansıma karanlık, yavaş açılıyordu).
+- **Müzik kütüphanesi (6 Ara):** Yansıma uygulamadan, Uzak müzik kütüphanesinden eklenerek paylaşıldı; altında "Uzak · Zifir"
+  görünüyor (kullanıcı teyidi). Erişime ilk gönderide etkisi yok; şarkı sayfasında reel birikmesi uzun vadeli kazanç.
+  Bundan sonra reel'ler elle, müzik kütüphanesiyle paylaşılır (sessiz video + başlangıç saniyesi hazırlanır).
+- Deneme (Trial) reel'leri kullanıcının hesabında yok (6 Ara). Sonraki deney önerisi (onay bekliyor): 3 gün, aynı saat, Uzak
+  kısa döngü; değişen tek şey açılış: aydınlık/hareketli · sadece büyük söz · karanlık/sakin (kontrol).
+- Kullanıcı isteği (6 Ara): video sonunda künye altında küçük "Spotify'da ve YouTube Music'te" notu (stok_video.py `son_yazi`).
+- Takvimde bekleyen paylaşım yok; hazır önizlemeler (onay bekliyor): kisa-cam (Uzak), ys-bugu, ys-diyemedim, ys-donemedim
+  (Yolun Sonunda, 11 Aralık sonrası), mektup YS.
+
 ### 3 Aralık 2026 (3 Aralık raporu)
 - 22 takipçi (+1, 29 Kasım'a göre) · medyan 187 · haftalık izlenme 2066 (-1462), erişim 1779, kaydetme 15, paylaşma 16,
   yorum 15 (+3).
