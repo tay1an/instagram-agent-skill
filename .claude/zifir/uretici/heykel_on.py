@@ -154,12 +154,12 @@ def uret(tarif, cikti, kucuk):
     if lyr and sure - lyr[-1][1] < 4:
         lyr[-1] = (lyr[-1][0], sure + 1, lyr[-1][2])
     tag = R.text_layer(tarif.get("kunye", "ZİFİR"), R.font(R.F_SANS, 30), 960, H * 0.805)
-    son = R.text_layer(tarif["son_yazi"], R.font(R.F_SANS, 34), 960, H * 0.835) if tarif.get("son_yazi") else None
+    son = R.text_layer(tarif["son_yazi"], R.font(R.F_SANS, 34), 900, H * 0.84) if tarif.get("son_yazi") else None
 
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", ses, "-map", "0:v", "-map", "1:a",
-        "-af", f"afade=t=in:d=0.03,afade=t=out:st={sure - 0.25}:d=0.25",
+        "-af", f"afade=t=in:d=0.03,afade=t=out:st={sure - tarif.get('ses_sonu', 0.25)}:d={tarif.get('ses_sonu', 0.25)}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "27" if kucuk else "19", "-maxrate", "3500k" if kucuk else "9000k",
         "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         "-movflags", "+faststart", "-shortest", cikti], stdin=subprocess.PIPE)
@@ -167,7 +167,7 @@ def uret(tarif, cikti, kucuk):
     for f in range(n):
         t = f / FPS
         # yavaş, ağır baş hareketi: döngü boyunca çapraz sekiz çizen tek bir salınım
-        ff_ = 2 * np.pi * t / sure
+        ff_ = 2 * np.pi * t / sure * tarif.get("salinim", 1)
         yaw = np.radians(tarif.get("sapma", 13)) * np.sin(ff_)
         pitch = np.radians(tarif.get("egim", 6)) * np.sin(2 * ff_ + 0.5) + np.radians(0.6) * puls[f]
         c = netlik(t)
