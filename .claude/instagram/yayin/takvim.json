@@ -984,7 +984,9 @@
       "medya": [
         ".claude/instagram/gorseller/hikaye-2026-12-07.jpg"
       ],
-      "durum": "bekliyor"
+      "durum": "yayinlandi",
+      "medya_id": "18610418824065860",
+      "yayin_zamani": "2026-12-07 09:41"
     },
     {
       "id": "2026-12-01-hikaye-sabah-yeni",
@@ -1059,10 +1061,12 @@
       ],
       "kapak": ".claude/instagram/gorseller/reel-2026-12-07-kapak.jpg",
       "aciklama": "Hakiki Bursa tahini kapınıza gelsin. İçinde sadece susam var. 🥄\n\nHemen sipariş verin: DM'den TAHİN yazın, Türkiye'nin her iline gönderiyoruz.\n\n#AzizTahin #bursa #tahin",
-      "durum": "bekliyor",
+      "durum": "yayinlandi",
       "kanca": "Bütün Bursa ... yeseydi ne olurdu? (Ya olsaydı, 2D animasyon)",
       "jingle": 2,
-      "notu": "Kullanıcı 6 Aralık akşamı onayladı (normal paylaşım, kısa satış odaklı açıklama). Müzik: Aziz Tahin jingle-2 gömülü."
+      "notu": "Kullanıcı 6 Aralık akşamı onayladı (normal paylaşım, kısa satış odaklı açıklama). Müzik: Aziz Tahin jingle-2 gömülü.",
+      "medya_id": "18136215040690408",
+      "yayin_zamani": "2026-12-07 09:42"
     },
     {
       "id": "2026-12-03-reel-susam-yolculuk",
