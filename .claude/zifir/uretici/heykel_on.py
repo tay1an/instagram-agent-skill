@@ -1,5 +1,5 @@
-"""Karşıdan bakan antik heykel başı, noktalardan (3B nokta bulutu). Baş vuruşlara oturan çapraz yönlerde
-(sol-yukarı, sağ-aşağı ...) döner; noktalar müzikle nabız gibi büyüyüp küçülür, merkezden dışa dalga yayılır.
+"""Karşıdan bakan antik heykel başı, noktalardan (3B nokta bulutu). Baş yavaş ve ağır, çapraz bir
+sekiz çizerek döner; noktalar vuruşlarla dağılıp yüz kaybolur, belli anlarda toparlanınca yüz belirir.
 
 Kaynak görsel: gorsel/heykel-on.jpg = Wikimedia Commons "British Museum Roman Empire 18022019 Marble bust of
 Antinous 5863.jpg" (CC0). Derinlik: baş elipsoidi + burun/göz/çene biçimleri + yüzey ayrıntısı (parlaklıktan).
@@ -119,6 +119,22 @@ def uret(tarif, cikti, kucuk):
     renk = renk_a[None] * (1 - koy[:, None]) + renk_k[None] * koy[:, None]
     taban = 1.5 + 3.9 * koy ** 1.2
     merkez_uz = np.hypot(x0 - MERKEZ[0], y0 - MERKEZ[1])
+    rg = np.random.default_rng(11)
+    dag_aci = rg.uniform(0, 2 * np.pi, len(x0)); dag_hiz = rg.uniform(-1, 1, len(x0))
+    dag_uz = rg.uniform(10, 70, len(x0)) * (0.6 + merkez_uz / 600)
+    rast_w = rg.uniform(4, 11, len(x0)); rast_f = rg.uniform(0, 2 * np.pi, len(x0))
+    ort_r = float(np.mean(1.5 + 3.9 * koy ** 1.2))
+    # yüzün belirdiği anlar (vuruş numarası, netlik): vuruşa oturan dağılma ve toparlanma
+    nk = np.array(tarif.get("netlik", [(0, 1), (2, 1), (4, 0), (5.5, 0), (7, 1), (10, 1), (12, 0), (13, 0), (15, 1)]), float)
+    nk[:, 0] = nk[:, 0] * 0 + nk[:, 0]
+    zt = [0.0] + [ilk + b * aralik for b in nk[1:-1, 0]] + [sure]
+    zt = np.array(zt); nv = nk[:, 1]
+
+    def netlik(t):
+        k = min(max(np.searchsorted(zt, t, side="right") - 1, 0), len(zt) - 2)
+        u = np.clip((t - zt[k]) / max(1e-6, zt[k + 1] - zt[k]), 0, 1)
+        u = u * u * (3 - 2 * u)
+        return nv[k] + (nv[k + 1] - nv[k]) * u
 
     pz = [(ilk + b * aralik, np.radians(s), np.radians(e)) for b, s, e in tarif.get("pozlar", POZLAR)]
     pz = [(0.0, pz[0][1], pz[0][2])] + [p for p in pz if 0 < p[0] < sure - 0.3] + [(sure, pz[0][1], pz[0][2])]
@@ -150,8 +166,11 @@ def uret(tarif, cikti, kucuk):
     n = round(sure * FPS)
     for f in range(n):
         t = f / FPS
-        yaw, pitch = poz(t)
-        pitch += np.radians(2.2) * puls[f]                                   # her vuruşta küçük baş sallama
+        # yavaş, ağır baş hareketi: döngü boyunca çapraz sekiz çizen tek bir salınım
+        ff_ = 2 * np.pi * t / sure
+        yaw = np.radians(tarif.get("sapma", 13)) * np.sin(ff_)
+        pitch = np.radians(tarif.get("egim", 6)) * np.sin(2 * ff_ + 0.5) + np.radians(0.6) * puls[f]
+        c = netlik(t)
         X, Y, Z = x0 - MERKEZ[0], y0 - MERKEZ[1], z0
         cyw, syw, cp, sp = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch)
         X2 = X * cyw + Z * syw; Z2 = -X * syw + Z * cyw
@@ -160,11 +179,17 @@ def uret(tarif, cikti, kucuk):
         nz3 = N[:, 1] * sp + nz2 * cp
         per = 1400 / (1400 - Z3)
         px = cx + X2 * olc * per; py = cy + Y2 * olc * per
+        # dağılma: yüz netliği düşünce noktalar yerinden kayar, boyutları kendi kafasına göre titreşir
+        dag = (1 - c) ** 1.3
+        aci = dag_aci + 0.35 * t * dag_hiz
+        px = px + np.cos(aci) * dag_uz * dag; py = py + np.sin(aci) * dag_uz * dag
         gor = np.clip(nz3 * 2.5 + 0.2, 0, 1) * sol
         # ritim: nabız + merkezden dışa yayılan dalga (vuruş aralığında bir tur)
         faz = 2 * np.pi * (t - ilk) / aralik
         dalga = 1 + (0.18 + 0.22 * puls[f]) * np.sin(merkez_uz / 55 - faz)
-        r = taban * (0.88 + 0.28 * puls[f]) * dalga * per * olc / 1.15
+        r_dogru = taban * (0.92 + 0.18 * puls[f]) * (1 + 0.08 * np.sin(merkez_uz / 55 - faz)) * per * olc / 1.15
+        r_rast = ort_r * (0.15 + 1.7 * (0.5 + 0.5 * np.sin(rast_w * t + rast_f))) * (0.8 + 0.6 * puls[f]) * per * olc / 1.15
+        r = r_dogru * c + r_rast * (1 - c)
         acik = 1 + 0.08 * puls[f]
         fr = np.empty((H, W, 3), np.float32); fr[:] = ZEMIN
         for i in np.argsort(Z3):
