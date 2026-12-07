@@ -1,4 +1,4 @@
-"""Antik heykel profilinden noktalı (halftone) şarkı söyleyen baş: alt çene vokal enerjisine göre açılır.
+"""Antik heykel profilinden noktalı (halftone) baş: şarkı boyunca belli açılarda başını eğip kaldırır.
 
 Kaynak görsel: gorsel/heykel-profil.jpg = Wikimedia Commons "Antinous Mandragone profil.jpg" (kamu malı).
 Noktalar heykelin yüzeyine bağlıdır; çene bölgesindeki noktalar kulak altındaki menteşe etrafında döner,
@@ -25,6 +25,9 @@ W, H, FPS = 1080, 1920, 30
 ZEMIN = np.array([243, 239, 234], np.float32)
 MENTESE = np.array([560.0, 770.0])           # kaynak görselde çene menteşesi (kulak altı)
 AGIZ = np.array([248.0, 930.0])              # dudakların birleştiği ön nokta
+BOYUN = np.array([700.0, 1150.0])            # başın eğildiği eksen (boyun)
+# (saniye, eğim derece: + yukarı bakış / - öne eğilme, dönüş -1..1: + izleyiciye doğru)
+POZLAR = [(0.0, 4.0, 0.2), (1.8, -2.0, 0.6), (3.6, 1.0, 0.0), (4.8, 7.0, -0.4), (6.6, -4.0, 0.3), (8.2, 2.0, 0.5)]
 KES_Y = 1290                                 # boyun altı kesilir
 ADIM = 10.0                                  # kaynakta nokta aralığı (piksel)
 
@@ -77,7 +80,17 @@ def uret(tarif, cikti, kucuk):
     agiz = vokal_zarfi(ses, t0, sure, satirlar)
 
     x0, y0, koy, der = noktalar()
-    wj = cene_agirligi(x0, y0)
+    wb = np.clip((1250 - y0) / 220, 0, 1)                                       # boyun dibi sabit
+    pz = np.array(tarif.get("pozlar", POZLAR), np.float64)
+    if pz[-1, 0] < sure:
+        pz = np.vstack([pz, [sure, pz[0, 1], pz[0, 2]]])                       # döngü: başa dön
+
+    def poz(t):
+        k = np.searchsorted(pz[:, 0], t, side="right") - 1
+        k = min(max(k, 0), len(pz) - 2)
+        u = (t - pz[k, 0]) / max(1e-6, pz[k + 1, 0] - pz[k, 0])
+        u = 0.5 - 0.5 * np.cos(np.pi * np.clip(u, 0, 1))
+        return pz[k, 1] + (pz[k + 1, 1] - pz[k, 1]) * u, pz[k, 2] + (pz[k + 1, 2] - pz[k, 2]) * u
     renk_a = np.array([222, 150, 150], np.float32)       # açık gül
     renk_k = np.array([150, 52, 66], np.float32)         # şarap
     renk = renk_a[None] * (1 - koy[:, None]) + renk_k[None] * koy[:, None]
@@ -107,15 +120,16 @@ def uret(tarif, cikti, kucuk):
         t = f / FPS
         faz = 2 * np.pi * t / sure
         # çene: menteşe etrafında dönüş (görüntü koordinatında negatif açı = çene aşağı)
-        a = -0.11 * agiz[f] * wj
-        dx, dy = x0 - MENTESE[0], y0 - MENTESE[1]
+        # baş hareketi: anahtar pozlar arasında yumuşak geçiş (boyun eksenli eğilme + hafif dönüş paralaksı)
+        egim, donus = poz(t)
+        egim += 0.6 * agiz[f]                                                   # vokalle küçük kalkış
+        a = np.radians(egim) * wb
+        dx, dy = x0 - BOYUN[0], y0 - BOYUN[1]
         ca, sa = np.cos(a), np.sin(a)
-        x = MENTESE[0] + dx * ca - dy * sa
-        y = MENTESE[1] + dx * sa + dy * ca
-        # baş salınımı: hafif dönüş + derinliğe göre paralaks + nefes gibi büyüme
-        yaw = 0.05 * np.sin(faz)
-        x = x + der * 38 * np.sin(faz) + (y - 800) * 0.02 * np.sin(faz + 0.6)
-        y = y + 6 * np.sin(2 * faz)
+        x = BOYUN[0] + dx * ca - dy * sa
+        y = BOYUN[1] + dx * sa + dy * ca
+        x = x + der * 45 * donus * wb
+        yaw = 0.05 * donus
         z = 1 + 0.015 * np.sin(faz + 1.3)
         px = ox + (x - 640) * olc * z + 640 * olc
         py = oy + y * olc * z
