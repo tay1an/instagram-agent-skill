@@ -93,6 +93,9 @@ def uret(tarif, cikti, kucuk):
     son = None                                            # videonun sonunda künyenin altında küçük not
     if tarif.get("son_yazi"):
         son = (R.text_layer(tarif["son_yazi"], R.font(R.F_SANS, 34), 960, H * 0.755), tarif.get("son_sure", 2.2))
+    kapanis = None                                        # son saniyelerde üstte kullanıcının istediği soru
+    if tarif.get("kapanis"):
+        kapanis = (R.text_layer(tarif["kapanis"], R.font(R.F_ITAL, 54, 400), 900, H * 0.16), tarif.get("kapanis_sure", 3.0))
     kanca = None
     if tarif.get("kanca"):
         kanca = (R.text_layer(tarif["kanca"], R.font(R.F_ITAL, 54, 400), 900, H * 0.16), tarif.get("kanca_sure", 2.4))
@@ -130,6 +133,8 @@ def uret(tarif, cikti, kucuk):
             if kanca is not None and t < kanca[1]:            # açılıştaki kısa merak cümlesi
                 a = min(1, (kanca[1] - t) / 0.4)
                 R.comp_text(out, kanca[0], a, (235, 228, 218))
+            if kapanis is not None and t > sure - kapanis[1]:
+                R.comp_text(out, kapanis[0], min(1, (t - sure + kapanis[1]) / 0.4), (240, 232, 222))
             if son is not None and t > sure - son[1]:
                 R.comp_text(out, son[0], min(1, (t - sure + son[1]) / 0.35) * 0.9, (235, 225, 215))
             for s, e, L in lyr:
