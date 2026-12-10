@@ -101,3 +101,5 @@ Bu dosyaya yeni satırlar EKLENİR; dosyanın üzerine yeni bir tablo yazılmaz
 | tahin-1kg-tezgah-26li-02.jpg | Ahşap standda 1 kg Aziz Tahin kavanozları (üç sıra), daha yakın ve kare kadraj; etiketler net | Kullanıcı (6 Aralık): "Bu da sevdiğim bir foto" | fotoğraf | tahin, 1kg, ürün, çok kavanoz, favori | Kullanıcının favorisi: hikâye, carousel kapağı ve reel ürün sahnelerinde öncelikli |
 | `video/stok-firin-01.mp4` | Mixkit #11635, fırından duman (dikey, 2.3 sn) + `stok-firin-01-dondur.jpg`. Ani kesme reel'i. Telifsiz, atıf gerekmez. |
 | `video/stok-yagmur-01.mp4` | Mixkit #47252, yağmurda şemsiyeli çocuk (dikey, 3 sn) + `stok-yagmur-01-dondur.jpg`. Ani kesme reel'i. Telifsiz, atıf gerekmez. |
+| `video/stok-saskin-cift-01.mp4` | Mixkit #9228, ekrana bakıp şaşıran çift (dikey kırpım, kadın). Merak kancası. Telifsiz, atıf gerekmez. |
+| `video/stok-saskin-kadin-01.mp4` | Mixkit #43832, çok şaşkın kadın yüzü (dikey, 1.6 sn). Telifsiz, atıf gerekmez. |
