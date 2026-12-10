@@ -79,6 +79,20 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 10 Aralık 2026 (9 Aralık raporu)
+- 27 takipçi (+2) · medyan 1236 · haftalık izlenme 7786 (+1072), erişim 6607, kaydetme 44, paylaşma 30, paylaşma/erişim %0,4.
+- 7 Ara (kullanıcı elle, Yolun Sonunda ön tanıtımı; büyük ihtimalle noktalı heykel reel'i, 19 sn, teyit edilecek): 974 izlenme
+  (0,8x), **12 paylaşma = paylaşma/erişim %1,5 (hesap rekoru)**, 6 kaydetme, ort. 7,7 sn (~%40). Henüz çıkmamış şarkı
+  olmasına rağmen en çok gönderilen reel. Eğilim: ilgi çekici/farklı görsel + yeni şarkı haberi paylaşmayı artırıyor.
+- 8 Ara (kullanıcı elle, Uzak; hangi video olduğu teyit edilecek): 1278 (1,0x), **ort. 11,7 sn** (hesabın söz reel'leri
+  içinde en uzun), 31 beğeni, ama 4 kaydetme 3 paylaşma. Uzun izlenme bu sefer de tavanı aşmadı.
+- 6 Ara Yansıma (elle, müzik kütüphanesiyle) son hali 1329 / 4,2 sn.
+- Tavan sürüyor (~1000-1900). İzlenme süresi tek başına kapıyı açmıyor (11,7 sn → 1278); paylaşma oranı en yüksek reel
+  (7 Ara) erişimde en düşük kaldı. Eğilim (kesin değil): ilk test kitlesi ~1000-1200 erişim ve bir sonraki dağıtım için
+  sinyallerin birlikte (paylaşma + izlenme süresi + kaydetme) yükselmesi gerekiyor.
+- Yolun Sonunda 11 Aralık'ta çıkıyor. Hazır, onay bekleyen malzeme: heykel (19 sn, tam nakarat ilk bölüm), mektup YS,
+  kisa-cam (Uzak), ys-bugu, ys-diyemedim, ys-donemedim. Takvimde bekleyen paylaşım yok.
+
 ### 7 Aralık 2026 (6 Aralık raporu)
 - 25 takipçi (+2) · medyan 1230 · haftalık izlenme 6045 (+2652), erişim 5065, kaydetme 40, paylaşma 24, paylaşma/erişim %0,5.
 - **3 Aralık kontrol testinin sonucu:** hesap düzeyinde kısıtlama yok. Gerçek görüntü (telifsiz stok) reel'leri yeniden
