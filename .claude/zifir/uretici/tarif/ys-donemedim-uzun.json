@@ -1,0 +1,40 @@
+{
+ "ses": "../yolun-sonunda/yolun-sonunda.wav",
+ "srt": "../yolun-sonunda/sozler.srt",
+ "kunye": "ZİFİR  —  YOLUN SONUNDA",
+ "t0": 39.75,
+ "sure": 18.9,
+ "ses_sonu": 1.0,
+ "son_yazi": "Spotify, YouTube Music ve tüm müzik platformlarında",
+ "son_sure": 2.6,
+ "planlar": [
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/15994.mp4",
+   "bas": 8.0,
+   "sure": 4.55,
+   "mx": 0.35,
+   "itme": 0.05
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/24363.mp4",
+   "bas": 2.0,
+   "sure": 4.75,
+   "ton": "sicak",
+   "itme": 0.06
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/28131.mp4",
+   "bas": 6.0,
+   "sure": 4.55,
+   "mx": 0.78,
+   "itme": 0.05
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/stok/35040.mp4",
+   "bas": 8.0,
+   "sure": 5.05,
+   "ton": "soguk",
+   "itme": 0.04
+  }
+ ]
+}
