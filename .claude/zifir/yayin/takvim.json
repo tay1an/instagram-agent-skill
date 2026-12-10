@@ -596,6 +596,78 @@
       "not": "Yolun Sonunda nakaratın 2. yarısı (39,75-58,65 sn), telifsiz gerçek görüntü (tren, fincan, buğulu cam, karlı orman); kullanıcı onayı 10 Aralık: 'Şimdi bunu Instagram'da paylaş'",
       "medya_id": "18105417416444490",
       "yayin_zamani": "2026-12-10 17:52"
+    },
+    {
+      "id": "2026-12-11-reel-39-mektup-ys",
+      "tur": "reel",
+      "zaman": "2026-12-11 19:30",
+      "medya": [
+        ".claude/zifir/medya/39-mektup-ys.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/39-mektup-ys-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "Yolun Sonunda çıkış günü: gönderilmeyen mektup (38,6 sn, nakaratın tamamı) · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+    },
+    {
+      "id": "2026-12-12-reel-40-hizli",
+      "tur": "reel",
+      "zaman": "2026-12-12 19:30",
+      "medya": [
+        ".claude/zifir/medya/40-hizli.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/40-hizli-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "hızlı kurgu, 8 telifsiz sahne, 2,3 sn'de bir geçiş, ilk nakarat ilk yarısı · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+    },
+    {
+      "id": "2026-12-13-reel-41-uzak-paylas",
+      "tur": "reel",
+      "zaman": "2026-12-13 19:30",
+      "medya": [
+        ".claude/zifir/medya/41-uzak-paylas.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/41-uzak-paylas-kapak.jpg",
+      "aciklama": "zifir · uzak. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "Uzak çapa satırları; üstte kullanıcının istediği 'şarkımı dinliyorsunuz / paylaşır mısınız?' yazısı · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+    },
+    {
+      "id": "2026-12-14-reel-42-diyemedim",
+      "tur": "reel",
+      "zaman": "2026-12-14 19:30",
+      "medya": [
+        ".claude/zifir/medya/42-diyemedim.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/42-diyemedim-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "9 sn döngü: mesaj yazan eller, gün batımı silueti · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+    },
+    {
+      "id": "2026-12-15-reel-43-bugu",
+      "tur": "reel",
+      "zaman": "2026-12-15 19:30",
+      "medya": [
+        ".claude/zifir/medya/43-bugu.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/43-bugu-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "9 sn döngü: buğulu cam, sisli orman · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+    },
+    {
+      "id": "2026-12-16-reel-44-cam",
+      "tur": "reel",
+      "zaman": "2026-12-16 19:30",
+      "medya": [
+        ".claude/zifir/medya/44-cam.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/44-cam-kapak.jpg",
+      "aciklama": "zifir · uzak. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "7,6 sn döngü: karlı cama dayanan el, kar yağan çam dalları · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
     }
   ]
 }
