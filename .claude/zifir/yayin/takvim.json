@@ -582,6 +582,18 @@
       "durum": "yayinlandi",
       "yayin_zamani": "2026-12-06 ~14:00 (elle, uygulamadan)",
       "not": "6 Aralık: API yerine kullanıcı uygulamadan elle paylaşacak (Instagram müzik kütüphanesinden Uzak eklenerek, başlangıç 0:59) · 7,6 sn döngülü kısa reel deneyi (ortalama izleme süresi testi) · kullanıcı onayı 5 Aralık: 'Paylaş'"
+    },
+    {
+      "id": "2026-12-10-reel-38-donemedim",
+      "tur": "reel",
+      "zaman": "2026-12-10 17:50",
+      "medya": [
+        ".claude/zifir/medya/38-donemedim.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/38-donemedim-kapak.jpg",
+      "aciklama": "\"dönemedim bile bile\"\n\nzifir · yolun sonunda. 11 aralık'ta spotify'da.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "Yolun Sonunda nakaratın 2. yarısı (39,75-58,65 sn), telifsiz gerçek görüntü (tren, fincan, buğulu cam, karlı orman); kullanıcı onayı 10 Aralık: 'Şimdi bunu Instagram'da paylaş'"
     }
   ]
 }
