@@ -670,6 +670,18 @@
       "aciklama": "zifir · uzak. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
       "durum": "bekliyor",
       "not": "7,6 sn döngü: karlı cama dayanan el, kar yağan çam dalları · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+    },
+    {
+      "id": "2026-12-17-reel-45-marti",
+      "tur": "reel",
+      "zaman": "2026-12-17 19:30",
+      "medya": [
+        ".claude/zifir/medya/45-marti.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/45-marti-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "18,9 sn: kullanıcının kendi vapur-martı videosu, nakarat (Dönemedim… Görmem yine) · kullanıcı onayı 11 Aralık: 'Tamam ekle bunu da takvime'"
     }
   ]
 }
