@@ -15,7 +15,8 @@ W, H, FPS = 1080, 1920, 30
 A_SON = 10.8     # gerçek hızın bittiği kaynak saniyesi
 KAPIS = 11.30    # gagası simitte (kaynak saniyesi)
 RAMPA = 1.5      # yavaşlama süresi (çıktı)
-DONMA = 3.6      # donuk kare + yazı süresi
+DONMA = 4.0      # donuk kare süresi
+YAZI = 1.6       # donmadan kaç sn sonra şarkı yazısı gelir (son 2,4 sn)
 VURUS = 39.86    # şarkıda nakaratın girdiği an: donma buna denk gelir
 SURE = A_SON + RAMPA + DONMA
 T0 = VURUS - (A_SON + RAMPA)
@@ -28,6 +29,13 @@ def kaynak_saniye(u):
         p = (u - A_SON) / RAMPA
         return A_SON + (KAPIS - A_SON) * (1 - (1 - p) ** 3)   # başta hız 1, sonda 0
     return KAPIS
+
+
+def canli(o):
+    """Renkleri koru, canlandır: doygunluk + hafif kontrast (soluk filtre yok)."""
+    L = o.mean(2, keepdims=True)
+    o = L + (o - L) * 1.22
+    return np.clip((o - 128) * 1.06 + 128, 0, 255)
 
 
 def takip(kareler):
@@ -59,15 +67,27 @@ def main(src, cikti, kucuk):
             break
         kareler.append(f)
     xs = takip(kareler)
-    cw = 608
+    cw = 810                       # daha geniş kadraj (az zoom): 810x1080 -> 1080x1440, üst/alt bulanık dolgu
+    ih = round(1080 * W / cw); ust = (H - ih) // 2
 
     def kirp(i):
+        f = kareler[i]
         x0 = int(np.clip(xs[i] * 1920 - cw / 2, 0, 1920 - cw))
-        return cv2.resize(kareler[i][:, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+        x1 = int(np.clip(xs[i] * 1920 - 608 / 2, 0, 1920 - 608))
+        bg = cv2.resize(f[:, x1:x1 + 608], (W // 8, H // 8), interpolation=cv2.INTER_AREA)
+        bg = cv2.resize(cv2.GaussianBlur(bg, (0, 0), 6), (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) * 0.8
+        on = cv2.resize(f[:, x0:x0 + cw], (W, ih), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+        out = bg.copy(); out[ust:ust + ih] = on
+        yum = 28                                   # keskin kenar yerine yumuşak geçiş
+        for k in range(yum):
+            a = (k + 1) / (yum + 1)
+            out[ust + k] = on[k] * a + bg[ust + k] * (1 - a)
+            out[ust + ih - 1 - k] = on[ih - 1 - k] * a + bg[ust + ih - 1 - k] * (1 - a)
+        return canli(out)
 
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    vin = np.clip(1.15 - 0.7 * (((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .66)) ** 2), 0.4, 1)[..., None]
-    alt = np.clip((yy - H * 0.62) / (H * 0.3), 0, 1)[..., None] * 0.55          # yazı için alt karartma
+    vin = np.clip(1.08 - 0.35 * (((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .66)) ** 2), 0.75, 1)[..., None]
+    alt = np.clip((yy - H * 0.62) / (H * 0.3), 0, 1)[..., None] * 0.45          # yazı için alt karartma
     isim = R.text_layer("ZİFİR", R.font(R.F_SANS, 30), 960, H * 0.765)
     baslik = R.text_layer("Yolun Sonunda", R.font(R.F_SERIF, 92, 500), 960, H * 0.805)
     alt_yazi = R.text_layer("Spotify, YouTube Music ve tüm platformlarda", R.font(R.F_SANS, 36), 960, H * 0.865)
@@ -93,25 +113,22 @@ def main(src, cikti, kucuk):
         for q in [q for q in onbellek if q < i - 1]:
             del onbellek[q]
         fr = onbellek[i] * (1 - f) + onbellek[i2] * f if f > 0.02 else onbellek[i]
-        fr = fr[..., ::-1] * 0.95
+        fr = fr[..., ::-1]
         d = u - (A_SON + RAMPA)                         # donmadan sonra geçen süre
         if d > 0:
-            z = 1 + 0.07 * (1 - np.exp(-d / 1.6))        # ağır yakınlaşma (gagaya doğru)
-            cx, cy = W * 0.30, H * 0.50
-            M = np.array([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]], np.float32)
-            fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            fr = fr + 40 * np.exp(-d / 0.25)            # kapış anında hafif parlama
-            fr = fr * (1 - alt * min(1, d / 0.6))
+            fr = fr + 25 * np.exp(-d / 0.25)            # kapış anında hafif parlama
+            fr = fr * (1 - alt * float(np.clip((d - YAZI + 0.3) / 0.6, 0, 1)))
         fr = fr * vin
         if u > SURE - 0.5:
             fr = fr * max(0, (SURE - u) / 0.5)
         out = np.clip(fr + grains[j % 6], 0, 255)
-        if d > 0.35:
-            R.comp_text(out, baslik, min(1, (d - 0.35) / 0.5), (255, 246, 235), int(14 * max(0, 1 - (d - 0.35) / 0.6)))
-        if d > 0.15:
-            R.comp_text(out, isim, min(1, (d - 0.15) / 0.5) * 0.85, (235, 225, 215))
-        if d > 0.9:
-            R.comp_text(out, alt_yazi, min(1, (d - 0.9) / 0.5) * 0.92, (240, 232, 222))
+        e = d - YAZI                                    # şarkı yazısı yalnızca en sonda
+        if e > 0.1:
+            R.comp_text(out, baslik, min(1, (e - 0.1) / 0.45), (255, 246, 235), int(14 * max(0, 1 - (e - 0.1) / 0.5)))
+        if e > 0:
+            R.comp_text(out, isim, min(1, e / 0.45) * 0.9, (240, 232, 222))
+        if e > 0.5:
+            R.comp_text(out, alt_yazi, min(1, (e - 0.5) / 0.45), (245, 238, 228))
         ff.stdin.write(out.astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait()
 
