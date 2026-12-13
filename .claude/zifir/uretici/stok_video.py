@@ -116,7 +116,8 @@ def uret(tarif, cikti, kucuk):
     for p in tarif["planlar"]:
         for k, fr in enumerate(plan_kareleri(p)):
             t = j / FPS
-            fr = ton(fr, p.get("ton", "dogal")) * p.get("parlak", 1.0)
+            if not tarif.get("filtresiz"):                  # filtresiz: renk/karartma/vinyet/kumlanma yok
+                fr = ton(fr, p.get("ton", "dogal")) * p.get("parlak", 1.0)
             itme = p.get("itme", 0.0)                         # plan boyunca yavaş yakınlaşma (ilk karede hareket)
             if itme:
                 z = 1 + itme * k / max(1, round(p["sure"] * FPS))
@@ -128,7 +129,7 @@ def uret(tarif, cikti, kucuk):
                 fr = fr * a + onceki * (1 - a)
             if not tarif.get("dongu") and t > sure - 0.9:
                 fr = fr * max(0, (sure - t) / 0.9)
-            out = np.clip(fr + grains[j % 6], 0, 255)
+            out = np.clip(fr if tarif.get("filtresiz") else fr + grains[j % 6], 0, 255)
             R.comp_text(out, tag, 0.8, (235, 225, 215))
             if kanca is not None and t < kanca[1]:            # açılıştaki kısa merak cümlesi
                 a = min(1, (kanca[1] - t) / 0.4)
