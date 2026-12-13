@@ -72,7 +72,7 @@ def main(tarif, cikti, kucuk):
     t0 = tarif["t0"]; sure = sum(p["sure"] for p in tarif["planlar"])
     sozler = [(s - t0, e - t0, R.text_layer(m, R.font(R.F_SERIF, 66, 500), 900, H * 0.74))
               for s, e, m in srt_oku(os.path.join(bura, tarif["srt"])) if e > t0 and s < t0 + sure]
-    sozler = [(max(-1, s), (sure + 1 if k == len(sozler) - 1 else e), L) for k, (s, e, L) in enumerate(sozler)]
+    sozler = [(max(-1, s), (sure + 1 if k == len(sozler) - 1 and sure - e < 1.0 else e), L) for k, (s, e, L) in enumerate(sozler)]
     kanca = kutu(tarif["kanca"], 58, H * 0.19) if tarif.get("kanca") else None
     cagri = kutu_emoji(tarif["cagri"], tarif.get("cagri_boy", 58), H * tarif.get("cagri_y", 0.19))
     kunye = R.text_layer(tarif["kunye"], R.font(R.F_SANS, 30), 960, H * 0.805)

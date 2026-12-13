@@ -54,9 +54,14 @@
    "mx": 0.3
   },
   {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/hq/100951.mp4",
+   "bas": 5.0,
+   "sure": 1.45
+  },
+  {
    "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/hq/100943.mp4",
    "bas": 6.4,
-   "sure": 2.25,
+   "sure": 3.5,
    "mx": 0.3
   }
  ],
