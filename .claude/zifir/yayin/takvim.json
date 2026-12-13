@@ -634,8 +634,20 @@
       ],
       "kapak": ".claude/zifir/medya/41-uzak-paylas-kapak.jpg",
       "aciklama": "zifir · uzak. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "ertelendi",
+      "not": "Uzak çapa satırları; üstte kullanıcının istediği 'şarkımı dinliyorsunuz / paylaşır mısınız?' yazısı · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği) · 13 Aralık: kullanıcı 'Uzak için ara verelim, YS'ye odaklanalım' dedi"
+    },
+    {
+      "id": "2026-12-13-reel-46-gonder",
+      "tur": "reel",
+      "zaman": "2026-12-13 19:30",
+      "medya": [
+        ".claude/zifir/medya/46-gonder.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/46-gonder-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
       "durum": "bekliyor",
-      "not": "Uzak çapa satırları; üstte kullanıcının istediği 'şarkımı dinliyorsunuz / paylaşır mısınız?' yazısı · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+      "not": "18,9 sn, 4K Mixkit: telefon kulübesi, şehir ışıkları, sarılma; başta 'Bu şarkıyı ben yazdım, ben besteledim', sonda 'Beğendiysen bir kişiye göndermen bana çok yardımcı olur' · kullanıcı onayı 13 Aralık: 'Paylaş bu haliyle İnstagramda'"
     },
     {
       "id": "2026-12-14-reel-42-diyemedim",
@@ -670,8 +682,8 @@
       ],
       "kapak": ".claude/zifir/medya/44-cam-kapak.jpg",
       "aciklama": "zifir · uzak. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
-      "durum": "bekliyor",
-      "not": "7,6 sn döngü: karlı cama dayanan el, kar yağan çam dalları · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
+      "durum": "ertelendi",
+      "not": "7,6 sn döngü: karlı cama dayanan el, kar yağan çam dalları · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği) · 13 Aralık: kullanıcı 'Uzak için ara verelim, YS'ye odaklanalım' dedi"
     },
     {
       "id": "2026-12-17-reel-45-marti",
