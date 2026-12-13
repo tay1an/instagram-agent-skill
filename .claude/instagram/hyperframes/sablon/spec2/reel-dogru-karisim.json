@@ -1,0 +1,80 @@
+{
+ "id": "dogru-karisim",
+ "baslik": "dogru-karisim",
+ "muzik": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/muzik/mk989.mp3",
+ "muzik_bas": 3,
+ "sfx": [
+  {
+   "t": 0.05,
+   "tur": "pop"
+  },
+  {
+   "t": 1.6,
+   "tur": "whoosh"
+  },
+  {
+   "t": 3.2,
+   "tur": "whoosh"
+  },
+  {
+   "t": 4.8,
+   "tur": "whoosh"
+  },
+  {
+   "t": 6.4,
+   "tur": "whoosh"
+  },
+  {
+   "t": 8.1,
+   "tur": "whoosh"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/46379.mp4",
+   "bas": 4.0,
+   "sure": 1.8,
+   "x": 0.5,
+   "yazi": "Tahin-pekmezi yanlış karıştırıyor olabilirsiniz 😱",
+   "sabit": 1
+  },
+  {
+   "tip": "foto",
+   "src": "medya/tahin-1kg-04.jpg",
+   "sure": 1.6,
+   "yazi": "Önce tahini kavanozda iyice karıştırın.",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/pekmez-02.jpg",
+   "sure": 1.6,
+   "yazi": "Sonra 2 ölçü tahine 1 ölçü pekmez.",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/43903.mp4",
+   "bas": 2,
+   "sure": 1.6,
+   "x": 0.45,
+   "yazi": "Ekmeğe kalın kalın sürün 😋"
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/41215.mp4",
+   "bas": 5.8,
+   "sure": 1.7,
+   "x": 0.38,
+   "yazi": "Sizin oranınız kaç? Yorumlara yazın 👇"
+  },
+  {
+   "tip": "son",
+   "baslik": "SİPARİŞ İÇİN",
+   "alt": "",
+   "pill": "DM'DEN<br />TAHİN YAZIN",
+   "sure": 2.6
+  }
+ ]
+}

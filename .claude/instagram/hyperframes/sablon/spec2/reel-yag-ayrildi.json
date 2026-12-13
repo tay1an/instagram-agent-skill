@@ -1,0 +1,68 @@
+{
+ "id": "yag-ayrildi",
+ "baslik": "yag-ayrildi",
+ "muzik": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/muzik/mk1077.mp3",
+ "muzik_bas": 0,
+ "sfx": [
+  {
+   "t": 0.05,
+   "tur": "pop"
+  },
+  {
+   "t": 1.8,
+   "tur": "whoosh"
+  },
+  {
+   "t": 3.2,
+   "tur": "whoosh"
+  },
+  {
+   "t": 5.5,
+   "tur": "whoosh"
+  },
+  {
+   "t": 7.4,
+   "tur": "whoosh"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/45505.mp4",
+   "bas": 2,
+   "sure": 2.0,
+   "x": 0.5,
+   "yazi": "Tahinin üstünde yağ birikmiş… bozuk mu? 🤔",
+   "sabit": 1
+  },
+  {
+   "tip": "foto",
+   "src": "medya/tahin-500g-03.jpg",
+   "sure": 1.4,
+   "yazi": "Hayır! Tam tersi 👇",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/tahin-1kg-04.jpg",
+   "sure": 2.3,
+   "yazi": "Katkısız tahinde susamın yağı doğal olarak üste çıkar.",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/41215.mp4",
+   "bas": 5.8,
+   "sure": 1.9,
+   "x": 0.38,
+   "yazi": "Kaşıkla iyice karıştırın, ipek gibi olur 🥄"
+  },
+  {
+   "tip": "son",
+   "baslik": "SİPARİŞ İÇİN",
+   "alt": "",
+   "pill": "DM'DEN<br />TAHİN YAZIN",
+   "sure": 2.6
+  }
+ ]
+}

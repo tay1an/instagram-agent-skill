@@ -1,0 +1,92 @@
+{
+ "id": "kayinvalide",
+ "baslik": "kayinvalide",
+ "muzik": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/muzik/mk780.mp3",
+ "muzik_bas": 6,
+ "sfx": [
+  {
+   "t": 0.05,
+   "tur": "pop"
+  },
+  {
+   "t": 1.6,
+   "tur": "whoosh"
+  },
+  {
+   "t": 3.1,
+   "tur": "whoosh"
+  },
+  {
+   "t": 4.6,
+   "tur": "whoosh"
+  },
+  {
+   "t": 5.9,
+   "tur": "whoosh"
+  },
+  {
+   "t": 8.1,
+   "tur": "whoosh"
+  },
+  {
+   "t": 9.7,
+   "tur": "whoosh"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/32844.mp4",
+   "bas": 0,
+   "sure": 1.8,
+   "x": 0.6,
+   "yazi": "Kayınvalide 10 dakikaya geliyor 😳",
+   "sabit": 1
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/43903.mp4",
+   "bas": 1,
+   "sure": 1.5,
+   "x": 0.45,
+   "yazi": "Panik yok."
+  },
+  {
+   "tip": "foto",
+   "src": "medya/pekmez-01.jpg",
+   "pos": "50% 40%",
+   "yazi": "Tahin-pekmez ✔️",
+   "sure": 1.5
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/13198.mp4",
+   "bas": 2,
+   "sure": 1.3,
+   "x": 0.5,
+   "yazi": "Sıcak çay ✔️"
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/43831.mp4",
+   "bas": 1.2,
+   "sure": 2.2,
+   "x": 0.5,
+   "yazi": "Kayınvalide: \"Bu tahini nereden aldın?\" 😍"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/dukkan-vitrin-tahin-pekmez-01-ust.jpg",
+   "sure": 1.6,
+   "yazi": "Bursa'dan, Aziz Tahin'den 😉",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "son",
+   "baslik": "SİPARİŞ İÇİN",
+   "alt": "",
+   "pill": "DM'DEN<br />TAHİN YAZIN",
+   "sure": 2.6
+  }
+ ]
+}

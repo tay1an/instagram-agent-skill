@@ -1,0 +1,69 @@
+{
+ "id": "annemin-sirri",
+ "baslik": "annemin-sirri",
+ "muzik": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/muzik/mk1076.mp3",
+ "muzik_bas": 2,
+ "sfx": [
+  {
+   "t": 0.05,
+   "tur": "pop"
+  },
+  {
+   "t": 1.8,
+   "tur": "whoosh"
+  },
+  {
+   "t": 3.6,
+   "tur": "whoosh"
+  },
+  {
+   "t": 5.2,
+   "tur": "whoosh"
+  },
+  {
+   "t": 6.9,
+   "tur": "whoosh"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/15846.mp4",
+   "bas": 3,
+   "sure": 2.0,
+   "x": 0.5,
+   "yazi": "Annemin kurabiyeleri neden bu kadar güzel?",
+   "sabit": 1
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/36818.mp4",
+   "bas": 2,
+   "sure": 1.8,
+   "x": 0.4,
+   "yazi": "Sırrı: hamurdaki 2 kaşık tahin 🤫"
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/50031.mp4",
+   "bas": 1,
+   "sure": 1.6,
+   "x": 0.25,
+   "yazi": "Fırına verin, gerisini kokusu anlatır…"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/tahin-500g-01.jpg",
+   "sure": 1.7,
+   "yazi": "Tek şart: tahin hakiki olsun.",
+   "pos": "50% 55%"
+  },
+  {
+   "tip": "son",
+   "baslik": "TARİFİ İSTER<br>MİSİNİZ?",
+   "alt": "Açıklamada 👇",
+   "pill": "DM'DEN<br />TAHİN YAZIN",
+   "sure": 2.6
+  }
+ ]
+}

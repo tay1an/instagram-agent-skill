@@ -1,0 +1,80 @@
+{
+ "id": "hangisi",
+ "baslik": "hangisi",
+ "muzik": "jingle-2",
+ "muzik_bas": 0,
+ "sfx": [
+  {
+   "t": 0.05,
+   "tur": "pop"
+  },
+  {
+   "t": 1.3,
+   "tur": "whoosh"
+  },
+  {
+   "t": 2.7,
+   "tur": "whoosh"
+  },
+  {
+   "t": 4.1,
+   "tur": "whoosh"
+  },
+  {
+   "t": 5.9,
+   "tur": "whoosh"
+  },
+  {
+   "t": 7.4,
+   "tur": "whoosh"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/9369.mp4",
+   "bas": 1,
+   "sure": 1.5,
+   "x": 0.5,
+   "yazi": "Sabah çayının yanına hangisi?",
+   "sabit": 1
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/2802.mp4",
+   "bas": 1,
+   "sure": 1.4,
+   "x": 0.5,
+   "yazi": "A) Bal 🍯"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/pekmez-01.jpg",
+   "pos": "50% 40%",
+   "yazi": "B) Tahin-pekmez",
+   "sure": 1.4
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/43247.mp4",
+   "bas": 5.5,
+   "sure": 1.8,
+   "x": 0.3,
+   "yazi": "Yorumlara yazın: A mı, B mi? 👇"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/dukkan-vitrin-tahin-pekmez-01-ust.jpg",
+   "sure": 1.5,
+   "yazi": "(İkisi de bizde 😉)",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "son",
+   "baslik": "SİPARİŞ İÇİN",
+   "alt": "",
+   "pill": "DM'DEN<br />TAHİN YAZIN",
+   "sure": 2.6
+  }
+ ]
+}

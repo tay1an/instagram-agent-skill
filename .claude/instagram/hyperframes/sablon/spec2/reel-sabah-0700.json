@@ -1,0 +1,80 @@
+{
+ "id": "sabah-0700",
+ "baslik": "sabah-0700",
+ "muzik": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/muzik/mk1142.mp3",
+ "muzik_bas": 0,
+ "sfx": [
+  {
+   "t": 0.05,
+   "tur": "pop"
+  },
+  {
+   "t": 1.6,
+   "tur": "whoosh"
+  },
+  {
+   "t": 3.0,
+   "tur": "whoosh"
+  },
+  {
+   "t": 4.8,
+   "tur": "whoosh"
+  },
+  {
+   "t": 6.8,
+   "tur": "whoosh"
+  },
+  {
+   "t": 8.6,
+   "tur": "whoosh"
+  }
+ ],
+ "sahneler": [
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/25575.mp4",
+   "bas": 1.5,
+   "sure": 1.8,
+   "x": 0.35,
+   "yazi": "Pazartesi sabahı, 07:00 😩",
+   "sabit": 1
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/9369.mp4",
+   "bas": 2,
+   "sure": 1.4,
+   "x": 0.5,
+   "yazi": "07:02 ☕"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/pekmez-01.jpg",
+   "pos": "50% 40%",
+   "yazi": "07:03<br>Ekmeğe tahin-pekmez",
+   "sure": 1.8
+  },
+  {
+   "tip": "video",
+   "src": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/stok/hd/41215.mp4",
+   "bas": 5.8,
+   "sure": 2.0,
+   "x": 0.38,
+   "yazi": "07:05<br>Pazartesi kimmiş? 😌"
+  },
+  {
+   "tip": "foto",
+   "src": "medya/tahin-500g-02.jpg",
+   "sure": 1.8,
+   "yazi": "Hakiki Bursa tahini.<br>İçinde sadece susam var.",
+   "pos": "50% 50%"
+  },
+  {
+   "tip": "son",
+   "baslik": "SİPARİŞ İÇİN",
+   "alt": "",
+   "pill": "DM'DEN<br />TAHİN YAZIN",
+   "sure": 2.6
+  }
+ ]
+}
