@@ -650,9 +650,21 @@
       "not": "18,9 sn, 4K Mixkit: telefon kulübesi, şehir ışıkları, sarılma; başta 'Bu şarkıyı ben yazdım, ben besteledim', sonda 'Beğendiysen bir kişiye göndermen bana çok yardımcı olur' · kullanıcı onayı 13 Aralık: 'Paylaş bu haliyle İnstagramda' · kullanıcı müziği kendisi ekleyip elle paylaşıyor (IG+TikTok); otomatik yayın yok"
     },
     {
-      "id": "2026-12-14-reel-42-diyemedim",
+      "id": "2026-12-14-reel-47-gonder2",
       "tur": "reel",
       "zaman": "2026-12-14 19:30",
+      "medya": [
+        ".claude/zifir/medya/47-gonder2.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/47-gonder2-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "21,35 sn, 4K Mixkit, yazısız açılış (ağlayan sarılma), sonda kullanıcının yazısı 'Bu şarkının sözü ve bestesi bana ait… Şimdiden teşekkürler 🙏' · kullanıcı onayı 13 Aralık: 'Takvime ekle bu reelsi'; yayından önce yine sorulacak"
+    },
+    {
+      "id": "2026-12-15-reel-42-diyemedim",
+      "tur": "reel",
+      "zaman": "2026-12-15 19:30",
       "medya": [
         ".claude/zifir/medya/42-diyemedim.mp4"
       ],
@@ -662,9 +674,9 @@
       "not": "9 sn döngü: mesaj yazan eller, gün batımı silueti · kullanıcı onayı 10 Aralık: 'takvime al ve her gün birini paylaş'; açıklamada söz yok (kullanıcı isteği)"
     },
     {
-      "id": "2026-12-15-reel-43-bugu",
+      "id": "2026-12-16-reel-43-bugu",
       "tur": "reel",
-      "zaman": "2026-12-15 19:30",
+      "zaman": "2026-12-16 19:30",
       "medya": [
         ".claude/zifir/medya/43-bugu.mp4"
       ],
