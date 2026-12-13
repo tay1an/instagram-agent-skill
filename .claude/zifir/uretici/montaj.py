@@ -39,13 +39,13 @@ def main(tarif, cikti, kucuk):
     sozler = [(s - t0, e - t0, R.text_layer(m, R.font(R.F_SERIF, 66, 500), 900, H * 0.74))
               for s, e, m in srt_oku(os.path.join(bura, tarif["srt"])) if e > t0 and s < t0 + sure]
     sozler = [(max(-1, s), (sure + 1 if k == len(sozler) - 1 else e), L) for k, (s, e, L) in enumerate(sozler)]
-    kanca = kutu(tarif["kanca"], 58, H * 0.19)
+    kanca = kutu(tarif["kanca"], 58, H * 0.19) if tarif.get("kanca") else None
     cagri = kutu(tarif["cagri"], 58, H * 0.19)
     kunye = R.text_layer(tarif["kunye"], R.font(R.F_SANS, 30), 960, H * 0.805)
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", os.path.join(bura, tarif["ses"]),
-        "-map", "0:v", "-map", "1:a", "-af", f"afade=t=in:d=0.02,afade=t=out:st={sure - 0.06}:d=0.06",
+        "-map", "0:v", "-map", "1:a", "-af", f"afade=t=in:d=0.02,afade=t=out:st={sure - tarif.get('ses_sonu', 0.06)}:d={tarif.get('ses_sonu', 0.06)}",
         "-c:v", "libx264", "-preset", "slow", "-crf", "20" if kucuk else "16", "-maxrate", "9000k" if kucuk else "14000k",
         "-bufsize", "16000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-movflags", "+faststart", "-shortest", cikti], stdin=subprocess.PIPE)
@@ -55,7 +55,7 @@ def main(tarif, cikti, kucuk):
         for fr in kareler(p):
             u = j / FPS
             out = fr.copy()
-            if u < ks:
+            if kanca is not None and u < ks:
                 kutu_bas(out, kanca, min(1, (ks - u) / 0.2), 1.0 + 0.06 * max(0, 1 - u / 0.15))
             if u >= sure - cs:
                 e = u - (sure - cs)
