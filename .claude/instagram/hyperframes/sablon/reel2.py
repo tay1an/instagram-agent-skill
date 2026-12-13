@@ -49,7 +49,7 @@ for i, s in enumerate(spec["sahneler"], 1):
     elif s["tip"] == "foto":
         ext = os.path.splitext(s["src"])[1]; shutil.copy(yol(s["src"]), os.path.join(A, f"p{i}{ext}"))
         scenes.append(f'''<div id="s{i}" class="scene clip" data-start="{a}" data-duration="{s["sure"]}" data-track-index="1" style="z-index:3">
-        <div class="photo" id="m{i}" style="inset:0;background-image:url('assets/p{i}{ext}');background-position:{s.get("pos","50% 50%")}"></div>{'<div class="golge"></div>' if s.get("yazi") else ''}{yazi_html(i, s)}</div>''')
+        {f'<div class="photo" style="inset:-40px;background-image:url(assets/p{i}{ext});filter:blur(28px) brightness(0.7)"></div>' if s.get("sigdir") else ''}<div class="photo" id="m{i}" style="inset:0;background-image:url('assets/p{i}{ext}');background-position:{s.get("pos","50% 50%")};{'background-size:contain;background-repeat:no-repeat' if s.get("sigdir") else ''}"></div>{'<div class="golge"></div>' if s.get("yazi") else ''}{yazi_html(i, s)}</div>''')
         anim.append(f'tl.fromTo("#m{i}", {{ scale: {s.get("z0",1.15)} }}, {{ scale: {s.get("z1",1.02)}, duration: {s["sure"]}, ease: "power1.out" }}, {a});')
     else:
         shutil.copy(os.path.join(HF, "sablon", s.get("sonfoto", "son-26li-02.jpg")), os.path.join(A, "sonfoto.jpg"))
