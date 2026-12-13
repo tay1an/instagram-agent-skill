@@ -3,8 +3,8 @@
  "srt": "../yolun-sonunda/sozler.srt",
  "t0": 39.75,
  "kanca_sure": 2.6,
- "cagri": "Sözü de müziği de bana ait.\nBağımsız bir müzisyenim;\nbeğendiysen paylaşarak\nbana destek olur musun?",
- "cagri_sure": 4.0,
+ "cagri": "Bu şarkıyı ben yazdım,\nben besteledim.\nBeğendiysen paylaşarak\ndestek olur musun?",
+ "cagri_sure": 3.6,
  "kunye": "ZİFİR  —  YOLUN SONUNDA  ·  SPOTIFY'DA",
  "planlar": [
   {
@@ -61,6 +61,6 @@
   }
  ],
  "ses_sonu": 0.35,
- "cagri_boy": 50,
+ "cagri_boy": 54,
  "cagri_y": 0.21
 }
