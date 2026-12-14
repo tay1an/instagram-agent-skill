@@ -1,112 +1,151 @@
 {
  "ses": "../yolun-sonunda/yolun-sonunda.wav",
- "t0": 39.75,
+ "t0": 20.8,
+ "sakin": true,
+ "yazi_boy": 74,
  "kunye": "ZİFİR  —  YOLUN SONUNDA",
  "planlar": [
   {
    "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/50756.mp4",
-   "bas": 0.5,
-   "sure": 2.3,
-   "mx": 0.72
-  },
-  {
-   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/34526.mp4",
-   "bas": 3.0,
-   "sure": 2.2,
-   "mx": 0.85
-  },
-  {
-   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/4573.mp4",
-   "bas": 3.0,
-   "sure": 2.3,
-   "mx": 0.75
-  },
-  {
-   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/4401.mp4",
-   "bas": 12.0,
-   "sure": 1.3,
-   "mx": 0.5,
-   "duz": 2
-  },
-  {
-   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/100926.mp4",
-   "bas": 2.0,
-   "sure": 1.2,
-   "mx": 0.5
-  },
-  {
-   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/50756.mp4",
-   "bas": 2.8,
-   "sure": 4.57,
+   "bas": 0.3,
+   "sure": 7.0,
    "mx": 0.72,
    "ayna": true
   },
   {
    "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/50756.mp4",
-   "bas": 2.8,
-   "sure": 2.93,
+   "bas": 2.5,
+   "sure": 4.5,
    "mx": 0.72,
    "ayna": true,
+   "kayip": [
+    0.0,
+    0.14
+   ]
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/100926.mp4",
+   "bas": 0.5,
+   "sure": 4.0,
+   "mx": 0.5,
+   "duz": 2
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/101482.mp4",
+   "bas": 1.0,
+   "sure": 3.56,
+   "duz": 2
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/hq/100935.mp4",
+   "bas": 1.0,
+   "sure": 4.94,
+   "mx": 0.5
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/50756.mp4",
+   "bas": 1.5,
+   "sure": 4.8,
+   "mx": 0.72,
+   "ayna": true,
+   "kayip": [
+    0.3,
+    0.36
+   ]
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/50756.mp4",
+   "bas": 1.5,
+   "sure": 4.0,
+   "mx": 0.72,
+   "ayna": true,
+   "kayip": [
+    0.42,
+    0.5
+   ]
+  },
+  {
+   "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/50756.mp4",
+   "bas": 1.5,
+   "sure": 3.2,
+   "mx": 0.72,
+   "ayna": true,
+   "kayip": [
+    0.55,
+    0.55
+   ],
    "kaybol": [
-    0.1,
-    1.4
+    0.0,
+    0.9
    ]
   },
   {
    "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/cb/ay/101468.mp4",
-   "bas": 3.0,
-   "sure": 4.55,
+   "bas": 2.0,
+   "sure": 4.3,
    "mx": 0.6
   }
  ],
  "yazilar": [
   [
-   0.0,
-   2.3,
-   "Bir adam,",
-   "herkesi memnun\netmek için"
-  ],
-  [
-   2.3,
-   4.5,
-   "her gün",
-   "biraz değişti."
-  ],
-  [
-   4.5,
-   6.8,
-   "Annesine göre,",
+   0.4,
+   3.5,
+   "Bir adam vardı.",
    ""
   ],
   [
-   6.8,
-   8.1,
-   "arkadaşına göre,",
+   3.6,
+   7.0,
+   "Her sabah",
+   "aynaya bakardı."
+  ],
+  [
+   7.1,
+   11.5,
+   "Ve her sabah,",
+   "kendinden bir parçanın\neksildiğini görürdü."
+  ],
+  [
+   11.6,
+   15.5,
+   "Birinin gülüşüne uysun diye",
+   "sesini kıstı."
+  ],
+  [
+   15.6,
+   19.0,
+   "Birinin gölgesine sığsın diye",
+   "adımlarını küçülttü."
+  ],
+  [
+   19.1,
+   24.0,
+   "Sevilmek için",
+   "her seferinde\nbiraz daha vazgeçti."
+  ],
+  [
+   24.1,
+   28.8,
+   "Bir gün aynaya baktı…",
+   "karşısındakini\ntanıyamadı."
+  ],
+  [
+   28.9,
+   32.7,
+   "Bir sonraki bakışında…",
    ""
   ],
   [
-   8.1,
-   9.3,
-   "sevdiğine göre…",
-   ""
-  ],
-  [
-   9.3,
-   13.87,
-   "Yıllar sonra",
-   "aynaya baktı."
-  ],
-  [
-   13.87,
-   16.8,
-   "Ayna",
+   32.8,
+   35.9,
+   "ayna",
    "boştu."
   ],
   [
-   16.8,
-   21.35,
-   "Herkese benzemeye\nçalışan,",
-   "en sonunda\nkendini kaybeder."
+   36.0,
+   40.3,
+   "Herkes için biraz değişen,",
+   "sonunda\nhiç kimse olur."
   ]
  ]
 }

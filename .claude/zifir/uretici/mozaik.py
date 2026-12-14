@@ -110,9 +110,9 @@ def ayna_kare(fr, sahne, kaybolan):
     return o
 
 
-def altyazi(sari, beyaz):
+def altyazi(sari, beyaz, boy=84):
     img = Image.new("L", (W, H), 0); sh = Image.new("L", (W, H), 0); yl = Image.new("L", (W, H), 0)
-    f = ImageFont.truetype(SIYAH, 84)
+    f = ImageFont.truetype(SIYAH, boy)
     satir = [(s, True) for s in sari.split("\n") if s] + [(s, False) for s in beyaz.split("\n") if s]
     y = H * 0.78 - 50 * (len(satir) - 1)
     for s, sar in satir:
@@ -120,7 +120,7 @@ def altyazi(sari, beyaz):
             ImageDraw.Draw(hedef).text((W / 2, y), s, font=f, fill=255, anchor="mm", stroke_width=kalin, stroke_fill=255)
         if sar:
             ImageDraw.Draw(yl).text((W / 2, y), s, font=f, fill=255, anchor="mm")
-        y += 100
+        y += boy * 1.2
     return (np.asarray(img, np.float32) / 255, np.asarray(sh, np.float32) / 255, np.asarray(yl, np.float32) / 255)
 
 
@@ -139,7 +139,7 @@ def main(tarif, cikti, kucuk):
     bura = os.path.dirname(os.path.abspath(__file__))
     t0 = tarif["t0"]; sure = sum(p["sure"] for p in tarif["planlar"])
     lbl, sinir, sap = hucreler()
-    yazilar = [(b, e, altyazi(s, w)) for b, e, s, w in tarif["yazilar"]]
+    yazilar = [(b, e, altyazi(s, w, tarif.get("yazi_boy", 84))) for b, e, s, w in tarif["yazilar"]]
     kunye = R.text_layer(tarif.get("kunye", "ZİFİR  —  YOLUN SONUNDA"), R.font(R.F_SANS, 30), 960, H * 0.93)
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -156,17 +156,26 @@ def main(tarif, cikti, kucuk):
         for fr in (kareler_sigdir(p) if p.get("olcek") else kareler(p)):
             u = j / FPS
             if p.get("ayna"):
-                kb = None
+                kb = None; oran = 0.0
+                if p.get("kayip"):                                        # plan boyunca yavaş eksilme
+                    f0, f1 = p["kayip"]
+                    oran = f0 + (f1 - f0) * pj / max(1, round(p["sure"] * FPS))
                 if p.get("kaybol"):                                       # yansıma hücre hücre silinir
                     a0, a1 = p["kaybol"]
-                    oran = np.clip((pj / FPS - a0) / (a1 - a0), 0, 1)
-                    kb = sira[lbl] < oran * len(sira) if oran > 0 else None
+                    oran = max(oran, float(np.clip((pj / FPS - a0) / (a1 - a0), 0, 1)))
+                if oran > 0:
+                    kb = sira[lbl] < oran * len(sira)
                 fr = ayna_kare(fr, sahne, kb)
             out = mozaik(fr, lbl, sinir, sap, p.get("duz", 1))
+            if tarif.get("sakin") and pj < 12:                            # planlar karanlıktan yavaşça açılır
+                out *= 0.25 + 0.75 * (pj + 1) / 12
             for b, e, L in yazilar:
                 if b <= u < e:
-                    a = min(1, (u - b) / 0.12, (e - u) / 0.12)
-                    yaz(out, L, a, 1.0 + 0.08 * max(0, 1 - (u - b) / 0.15))
+                    if tarif.get("sakin"):
+                        yaz(out, L, max(0, min(1, (u - b) / 0.45, (e - u) / 0.35)), 1.0)
+                    else:
+                        a = min(1, (u - b) / 0.12, (e - u) / 0.12)
+                        yaz(out, L, a, 1.0 + 0.08 * max(0, 1 - (u - b) / 0.15))
             if u > sure - 3:
                 R.comp_text(out, kunye, min(1, (u - sure + 3) / 0.4) * 0.9, (250, 240, 225))
             ff.stdin.write(np.clip(out, 0, 255).astype(np.uint8).tobytes())
