@@ -1,162 +1,179 @@
-"""Zifir — Uzak: 'Mozaik' — cam taşlar merkezden dışa sarmal çizerek yukarıdan düşüp yerine oturur; ne olduğu
-sonda anlaşılan soyut ebru deseni tamamlanır. Son taş 2. nakaratın ilk vuruşunda oturur.
-Kullanım: mozaik.py out.mp4 [olcek] | mozaik.py x "t1,t2" sheet.jpg
+"""Vitray/mozaik masal reeli: gerçek görüntüler sıcak toprak paletine indirgenir, sabit Voronoi hücreleri ve kalın
+konturla vitray gibi görünür; altta kalın, iki renkli (sarı/beyaz) anlatı altyazısı; arkada şarkı.
+Tarif: {"ses","t0","planlar":[{"dosya","bas","sure","mx"}],"yazilar":[[bas, bit, "sarı satır", "beyaz satır"]],"kunye"}
+Kullanım: mozaik.py tarif.json çıktı.mp4 [kucuk]
 """
-import math
-import numpy as np, cv2
-from tatmin_ortak import olcek, sm, smm, geri_cik, vuruslar, enerji, Sozler, ana, FPS
+import json, os, subprocess, sys
+ARGS = sys.argv[1:]
+sys.argv = sys.argv[:1] + ["/dev/null"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np  # noqa: E402
+import cv2  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+import reels as R  # noqa: E402
+from montaj import kareler  # noqa: E402
 
-S = olcek()
-W, H = int(1080 * S) // 2 * 2, int(1920 * S) // 2 * 2
-T0 = 102.9
-KAPAN = min(vuruslar(123.0, 124.0), key=lambda v: abs(v - 123.59)) - T0
-SURE = KAPAN + 2.9
-NF = int(SURE * FPS)
-rng = np.random.default_rng(23)
-E = enerji(T0, SURE)
-SOZ = Sozler(T0, SURE, y=1700, renk=(236, 226, 206))
-
-# ızgara
-TS = 30                     # taş + derz (1080 ölçeğinde)
-NX, NY = 34, 46
-X0 = 540 - NX * TS / 2; Y0 = 900 - NY * TS / 2 - 40
-# soyut ebru deseni (alan-bükülmüş gürültü)
-def ebru(n):
-    yy, xx = np.mgrid[0:n[1], 0:n[0]].astype(np.float32)
-    u, v = xx / n[0], yy / n[1]
-    def gur(s, sd):
-        r = np.random.default_rng(sd)
-        g = cv2.resize(cv2.GaussianBlur(r.normal(0, 1, (s, s)).astype(np.float32), (0, 0), 1.2), (n[0], n[1]), interpolation=cv2.INTER_CUBIC)
-        return g
-    a = gur(6, 1); b = gur(6, 2)
-    wu = u + 0.28 * a; wv = v + 0.28 * b
-    px, py = (wu - 0.5) * n[0] / n[1], wv - 0.5
-    r = np.sqrt(px * px + py * py); th = np.arctan2(py, px)
-    f = np.sin(3 * th + r * 16 + 1.2 * gur(5, 3)) * 0.5 + 0.5          # üç kollu sarmal
-    g2 = np.clip(1 - r * 1.6, 0, 1)
-    pal = [np.array(c, np.float32) for c in ([18, 36, 78], [40, 96, 140], [214, 196, 160], [196, 112, 52], [96, 34, 40])]
-    x = np.clip(f * 0.75 + g2 * 0.25, 0, 0.999) * (len(pal) - 1)
-    i = x.astype(int); fr = (x - i)[..., None]
-    P = np.stack(pal)
-    return P[i] * (1 - fr) + P[np.minimum(i + 1, len(pal) - 1)] * fr
+W, H, FPS = 1080, 1920, 30
+SIYAH = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
+PAL = np.array([[48, 30, 20], [86, 54, 32], [132, 88, 52], [178, 128, 74], [214, 170, 110], [236, 208, 160],
+                [246, 232, 200]], np.float32)          # RGB: koyu kahve -> krem
 
 
-RENK = ebru((NX, NY))
-# taşların yerleşme sırası: merkezden dışa sarmal
-cy_, cx_ = (NY - 1) / 2, (NX - 1) / 2
-jj, ii = np.mgrid[0:NY, 0:NX]
-rn = np.hypot((ii - cx_) / NX, (jj - cy_) / NY)
-an = (np.arctan2(jj - cy_, ii - cx_) / (2 * math.pi)) % 1
-anahtar = rn * 9 + an * 1.0 + rng.uniform(0, 0.35, rn.shape)
-sira = np.argsort(anahtar.ravel())
-N = NX * NY
-BAS = 0.35
-ZAMAN = np.zeros(N)
-for k, idx in enumerate(sira):
-    ZAMAN[idx] = BAS + (KAPAN - BAS) * (k / (N - 1)) ** 0.82
-TASLAR = []
-for idx in range(N):
-    j, i = divmod(idx, NX)
-    cx = X0 + (i + 0.5) * TS + rng.uniform(-1.2, 1.2); cy = Y0 + (j + 0.5) * TS + rng.uniform(-1.2, 1.2)
-    TASLAR.append((ZAMAN[idx], cx, cy, rng.uniform(-3, 3), RENK[j, i] * rng.uniform(0.9, 1.1), rng.uniform(-30, 30)))
-TASLAR.sort(key=lambda a: a[0])
-ZSIRA = np.array([a[0] for a in TASLAR])
-
-YY = np.arange(H, dtype=np.float32)[:, None] / S; XX = np.arange(W, dtype=np.float32)[None, :] / S
-DERZ = np.array([34, 32, 30], np.float32)
-zem = cv2.resize(cv2.GaussianBlur(rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32), (0, 0), 0.7), (W, H))
-ZEMIN = (np.array([22, 21, 22], np.float32) * (1 + 0.1 * zem[..., None])
-         * (0.6 + 0.6 * np.exp(-(((XX - 540) / 760) ** 2 + ((YY - 860) / 1000) ** 2)))[..., None])
-# yuva: taşların oturacağı alan biraz daha koyu derz
-yuva = ((XX > X0 - 4) & (XX < X0 + NX * TS + 4) & (YY > Y0 - 4) & (YY < Y0 + NY * TS + 4)).astype(np.float32)
-ZEMIN = ZEMIN * (1 - yuva[..., None] * 0.25)
+def hucreler(n=8500, tohum=3):
+    rng = np.random.default_rng(tohum)
+    pts = (rng.random((n, 2)) * [W, H]).astype(int)
+    m = np.ones((H, W), np.uint8) * 255
+    m[pts[:, 1], pts[:, 0]] = 0
+    _, lbl = cv2.distanceTransformWithLabels(m, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    s = np.zeros((H, W), bool)
+    s[:-1] |= lbl[:-1] != lbl[1:]; s[:, :-1] |= lbl[:, :-1] != lbl[:, 1:]
+    s = cv2.dilate(s.astype(np.uint8), np.ones((2, 2), np.uint8)) > 0
+    sap = rng.normal(0, 0.075, lbl.max() + 1).astype(np.float32)
+    return lbl, s, sap
 
 
-def tas_ciz(img, cx, cy, boy, rot, renk, alfa):
-    """Cam taş: gövde, sol üst parlaklık, alt sağ koyu kenar."""
-    k = S * 16
-    r = math.radians(rot)
-    def kose(h):
-        pts = []
-        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            x, y = sx * h, sy * h
-            pts.append((cx + x * math.cos(r) - y * math.sin(r), cy + x * math.sin(r) + y * math.cos(r)))
-        return np.round(np.array(pts) * k).astype(np.int32)
-    h = boy / 2
-    c = renk * alfa
-    cv2.fillConvexPoly(img, kose(h), tuple(float(v) for v in renk * 0.62), cv2.LINE_AA, 4)
-    cv2.fillConvexPoly(img, kose(h * 0.84), tuple(float(v) for v in renk), cv2.LINE_AA, 4)
-    # parlaklık
-    pts = kose(h * 0.84)
-    tri = np.array([pts[0], pts[1], pts[3]])
-    hl = np.minimum(255, renk * 1.25 + 22)
-    cv2.fillConvexPoly(img, np.array([pts[0], (pts[0] * 0.55 + pts[1] * 0.45).astype(np.int32), (pts[0] * 0.55 + pts[3] * 0.45).astype(np.int32)]),
-                       tuple(float(v) for v in hl), cv2.LINE_AA, 4)
+def mozaik(fr, lbl, sinir, sap, duz=1):
+    k = cv2.resize(fr.astype(np.uint8), (W // 3, H // 3), interpolation=cv2.INTER_AREA)
+    k = cv2.medianBlur(k, 3 + 2 * duz)
+    for _ in range(2 + duz):
+        k = cv2.bilateralFilter(k, 9, 60, 7)
+    g = cv2.cvtColor(k, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
+    g = np.clip((g - g.mean()) * 1.25 + 0.55, 0, 1)
+    kenar = cv2.Canny(k, 50 + 25 * duz, 140 + 40 * duz)
+    n, cc, st, _ = cv2.connectedComponentsWithStats(kenar, 8)
+    kenar[np.isin(cc, np.nonzero(st[:, cv2.CC_STAT_AREA] < 25)[0])] = 0     # kırıntı çizgileri at
+    g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
+    kenar = cv2.dilate(cv2.resize(kenar, (W, H), interpolation=cv2.INTER_NEAREST), np.ones((3, 3), np.uint8)) > 0
+    q = np.clip(g + sap[lbl] * 0.5, 0, 0.999) * len(PAL)
+    o = PAL[q.astype(int)] * (1 + sap[lbl][..., None] * 0.6)
+    o[sinir] *= 0.6
+    o[kenar] = (30, 20, 14)
+    return o
 
 
-TUVAL = {"f": -1, "img": None}
+def kareler_sigdir(p):
+    """Görüntüyü kırpmadan küçültüp (ör. yuvarlak ayna bütün görünsün) ortalar; üst/alt koyu dolgu."""
+    n = round(p["sure"] * FPS); yuk = int(H * p["olcek"]) // 2 * 2
+    vf = (f"fps={FPS},scale=-2:{yuk}:flags=lanczos,crop='min(iw,{W})':ih:'(iw-ow)*{p.get('mx', 0.5)}':0,"
+          f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x2a1a10")
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(p["bas"]), "-i", p["dosya"], "-vf", vf, "-an",
+                           "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    son = None; k = 0
+    while k < n:
+        b = pr.stdout.read(W * H * 3)
+        if len(b) < W * H * 3:
+            break
+        son = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32); k += 1
+        yield son
+    pr.wait()
+    for _ in range(n - k):
+        yield son
 
 
-def tuval(f):
-    """Yerine oturmuş taşlar birikimli çizilir."""
-    if TUVAL["img"] is None:
-        TUVAL["img"] = ZEMIN.copy(); TUVAL["n"] = 0
-    t = f / FPS
-    n = int(np.searchsorted(ZSIRA, t, side="right"))
-    if n < TUVAL["n"]:
-        TUVAL["img"] = ZEMIN.copy(); TUVAL["n"] = 0
-    for k in range(TUVAL["n"], n):
-        z, cx, cy, rot, renk, _ = TASLAR[k]
-        tas_ciz(TUVAL["img"], cx, cy, TS - 3.2, rot, renk, 1.0)
-    TUVAL["n"] = n
-    return TUVAL["img"]
+AY_C, AY_R = (W / 2, H * 0.40), (330, 470)          # çizilmiş aynanın merkezi ve yarıçapları
 
 
-def kare(f):
-    t = f / FPS
-    e = float(E[min(f, NF - 1)])
-    fr = tuval(f).copy()
-    # düşen taşlar (son 0.45 sn'deki)
-    DUS = 0.45
-    a0 = int(np.searchsorted(ZSIRA, t, side="right")); a1 = int(np.searchsorted(ZSIRA, t + DUS, side="right"))
-    golge = np.zeros((H, W), np.float32)
-    ust = np.zeros((H, W, 3), np.float32); ust_a = np.zeros((H, W), np.float32)
-    for k in range(a0, a1):
-        z, cx, cy, rot, renk, rot0 = TASLAR[k]
-        q = 1 - (z - t) / DUS            # 0 → 1
-        g = smm(q)
-        boy = (TS - 3.2) * (1.9 - 0.9 * g)
-        al = sm(q / 0.35)
-        oy = -90 * (1 - g) ** 2
-        r = rot + rot0 * (1 - g)
-        m = np.zeros((H, W), np.float32)
-        tas_ciz(ust, cx, cy + oy, boy, r, renk, 1.0)
-        cv2.fillConvexPoly(m, np.round(np.array([(cx - boy / 2, cy + oy - boy / 2), (cx + boy / 2, cy + oy - boy / 2),
-                                                 (cx + boy / 2, cy + oy + boy / 2), (cx - boy / 2, cy + oy + boy / 2)]) * S * 16).astype(np.int32), al, cv2.LINE_AA, 4)
-        ust_a = np.maximum(ust_a, m)
-        sh = (1 - g) * 26 + 3
-        cv2.circle(golge, (int((cx + sh * 0.4) * S * 16), int((cy + sh) * S * 16)), int(boy * 0.6 * S * 16), 0.5 * al, -1, cv2.LINE_AA, 4)
-    if a1 > a0:
-        golge = cv2.GaussianBlur(golge, (0, 0), 6 * S + 0.5)
-        fr = fr * (1 - golge[..., None] * 0.6)
-        fr = fr * (1 - ust_a[..., None]) + ust * ust_a[..., None]
-    # son anda tamamlanma: desenin üstünden ışık geçer
-    sonra = t - KAPAN
-    if sonra >= 0:
-        bant = (XX - 540) * 0.6 + (YY - 900) * 0.8
-        konum = -1000 + 2000 * smm(sonra / 1.6)
-        isik = np.exp(-((bant - konum) / 120) ** 2) * 0.28 * yuva
-        fr = fr + isik[..., None] * np.array([255, 244, 220], np.float32)
-        fr = fr * (1 + 0.06 * math.exp(-sonra * 2.5))
-    fr = SOZ.ciz(fr, t, S)
-    vin = (1 - 0.45 * np.clip(((XX - 540) / 860) ** 2 + ((YY - 900) / 1250) ** 2, 0, 1))[..., None]
-    fr = fr * vin
-    if t < 0.25:
-        fr *= t / 0.25
-    if t > SURE - 1.0:
-        fr *= max(0, (SURE - t) / 1.0)
-    return np.clip(fr + rng.normal(0, 1.6, (H, W, 1)), 0, 255).astype(np.uint8)
+def ayna_sahnesi():
+    """Tuğla duvar + oval ayna çerçevesi (çizim) ve aynanın camı. (duvar_rgb, cam_rgb, ic_maske, cerceve_maske)"""
+    img = Image.new("RGB", (W, H), (150, 100, 60)); d = ImageDraw.Draw(img)
+    bh, bw = 92, 210
+    for r in range(H // bh + 1):
+        off = (r % 2) * bw // 2
+        for c in range(-1, W // bw + 2):
+            x0, y0 = c * bw - off, r * bh
+            ton = 135 + (r * 7 + c * 13) % 40
+            d.rectangle([x0 + 6, y0 + 6, x0 + bw - 6, y0 + bh - 6], fill=(ton + 40, ton - 5, ton - 50))
+    d.rectangle([0, int(H * 0.76), W, H], fill=(120, 80, 48))               # zemin
+    duvar = np.asarray(img, np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    e = ((xx - AY_C[0]) / AY_R[0]) ** 2 + ((yy - AY_C[1]) / AY_R[1]) ** 2
+    ic = e < 1.0
+    cer = (e >= 1.0) & (((xx - AY_C[0]) / (AY_R[0] + 34)) ** 2 + ((yy - AY_C[1]) / (AY_R[1] + 34)) ** 2 < 1.0)
+    cam = np.zeros((H, W, 3), np.float32) + np.array([238, 222, 190], np.float32)
+    serit = (np.sin((xx + yy * 0.6) / 38) > 0.82)                           # camda çapraz parlama
+    cam[serit] = (252, 244, 226)
+    cam *= (1 - 0.25 * np.clip((e - 0.6) / 0.4, 0, 1))[..., None]
+    return duvar, cam, ic, cer
+
+
+def ayna_kare(fr, sahne, kaybolan):
+    duvar, cam, ic, cer = sahne
+    o = duvar.copy()
+    x0, y0 = int(AY_C[0] - AY_R[0]), int(AY_C[1] - AY_R[1])
+    yan = cv2.resize(fr, (2 * AY_R[0], 2 * AY_R[1]), interpolation=cv2.INTER_AREA)
+    tam = np.zeros_like(o); tam[y0:y0 + 2 * AY_R[1], x0:x0 + 2 * AY_R[0]] = yan
+    o[ic] = tam[ic] * 0.85 + cam[ic] * 0.15
+    if kaybolan is not None:
+        k = ic & kaybolan
+        o[k] = cam[k]
+    o[cer] = (70, 42, 24)
+    return o
+
+
+def altyazi(sari, beyaz):
+    img = Image.new("L", (W, H), 0); sh = Image.new("L", (W, H), 0); yl = Image.new("L", (W, H), 0)
+    f = ImageFont.truetype(SIYAH, 84)
+    satir = [(s, True) for s in sari.split("\n") if s] + [(s, False) for s in beyaz.split("\n") if s]
+    y = H * 0.78 - 50 * (len(satir) - 1)
+    for s, sar in satir:
+        for hedef, kalin in ((sh, 9), (img, 0)):
+            ImageDraw.Draw(hedef).text((W / 2, y), s, font=f, fill=255, anchor="mm", stroke_width=kalin, stroke_fill=255)
+        if sar:
+            ImageDraw.Draw(yl).text((W / 2, y), s, font=f, fill=255, anchor="mm")
+        y += 100
+    return (np.asarray(img, np.float32) / 255, np.asarray(sh, np.float32) / 255, np.asarray(yl, np.float32) / 255)
+
+
+def yaz(out, L, a, olcek):
+    t, sh, yl = L
+    if olcek != 1.0:
+        M = cv2.getRotationMatrix2D((W / 2, H * 0.78), 0, olcek)
+        t, sh, yl = (cv2.warpAffine(x, M, (W, H)) for x in (t, sh, yl))
+    out *= 1 - (sh * a)[..., None]
+    out += (sh * a)[..., None] * np.array([22, 16, 12], np.float32)
+    renk = np.array([255, 255, 255], np.float32) * (1 - yl[..., None]) + np.array([250, 205, 60], np.float32) * yl[..., None]
+    out[:] = out * (1 - (t * a)[..., None]) + renk * (t * a)[..., None]
+
+
+def main(tarif, cikti, kucuk):
+    bura = os.path.dirname(os.path.abspath(__file__))
+    t0 = tarif["t0"]; sure = sum(p["sure"] for p in tarif["planlar"])
+    lbl, sinir, sap = hucreler()
+    yazilar = [(b, e, altyazi(s, w)) for b, e, s, w in tarif["yazilar"]]
+    kunye = R.text_layer(tarif.get("kunye", "ZİFİR  —  YOLUN SONUNDA"), R.font(R.F_SANS, 30), 960, H * 0.93)
+    ff = subprocess.Popen([
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+        "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", os.path.join(bura, tarif["ses"]), "-map", "0:v", "-map", "1:a",
+        "-af", f"afade=t=in:d=0.02,afade=t=out:st={sure - 0.35}:d=0.35",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "21" if kucuk else "17", "-maxrate", "9000k" if kucuk else "14000k",
+        "-bufsize", "16000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-movflags", "+faststart", "-shortest", cikti], stdin=subprocess.PIPE)
+    sahne = ayna_sahnesi() if any(p.get("ayna") for p in tarif["planlar"]) else None
+    sira = np.random.default_rng(7).permutation(lbl.max() + 1)          # hücrelerin kaybolma sırası
+    j = 0
+    for p in tarif["planlar"]:
+        pj = 0
+        for fr in (kareler_sigdir(p) if p.get("olcek") else kareler(p)):
+            u = j / FPS
+            if p.get("ayna"):
+                kb = None
+                if p.get("kaybol"):                                       # yansıma hücre hücre silinir
+                    a0, a1 = p["kaybol"]
+                    oran = np.clip((pj / FPS - a0) / (a1 - a0), 0, 1)
+                    kb = sira[lbl] < oran * len(sira) if oran > 0 else None
+                fr = ayna_kare(fr, sahne, kb)
+            out = mozaik(fr, lbl, sinir, sap, p.get("duz", 1))
+            for b, e, L in yazilar:
+                if b <= u < e:
+                    a = min(1, (u - b) / 0.12, (e - u) / 0.12)
+                    yaz(out, L, a, 1.0 + 0.08 * max(0, 1 - (u - b) / 0.15))
+            if u > sure - 3:
+                R.comp_text(out, kunye, min(1, (u - sure + 3) / 0.4) * 0.9, (250, 240, 225))
+            ff.stdin.write(np.clip(out, 0, 255).astype(np.uint8).tobytes())
+            j += 1; pj += 1
+    ff.stdin.close(); ff.wait()
 
 
 if __name__ == "__main__":
-    ana(T0, SURE, kare, W, H)
+    main(json.load(open(ARGS[0], encoding="utf-8")), ARGS[1], len(ARGS) > 2 and ARGS[2] == "kucuk")
+    print("done", ARGS[1], flush=True)
