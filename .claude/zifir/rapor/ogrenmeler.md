@@ -79,6 +79,20 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 14 Aralık 2026
+- 33 takipçi (+0) · medyan 1158 · haftalık erişim 7164 (-105), kaydetme 49, paylaşma 41, yorum 7
+- **En iyi YS reel'i: 12 Aralık hızlı kesmeli kurgu** (8 plan, ~2,3 sn'de bir kesme). İki kopya da
+  iyi gitti: kullanıcının elle paylaştığı 1881 (1,6x, 48 beğeni = hesap rekoru) ve takvimden giden
+  40-hizli 1648 (1,4x). Aynı gün iki kopya birbirini öldürmedi (tek örnek, kural değil).
+- **En zayıf: 11 Aralık (çıkış günü) iki reel ~150-160 (0,1x).** 39-mektup ve kullanıcının
+  "şimdi spotify'da" reel'i. Çıkış günü duyuru dili + iki paylaşım dağıtılmadı.
+- 13 Aralık: 46-gonder (4K Mixkit, "Bu şarkıyı ben yazdım" kancası) <1 günde 445, 5,0 sn; kullanıcı
+  "beklediğimden zayıf" dedi. Aynı gün ikinci reel 164, 2,1 sn. Erken; 2 gün sonra tekrar bak.
+- Eğilim (kesin değil): YS'de hızlı kesme + gerçek görüntü > tek plan; açılışta sahiplik cümlesi
+  kullanıcıya göre zayıf, 47-gonder2'de yazısız açılış + sonda destek isteği deneniyor (tek değişiken:
+  açılış yazısı).
+- Takvim değişmedi (14 gonder2, 15 diyemedim, 16 buğu, 17 martı; her gün kullanıcıya sorulacak).
+
 ### 10 Aralık 2026 (9 Aralık raporu)
 - 27 takipçi (+2) · medyan 1236 · haftalık izlenme 7786 (+1072), erişim 6607, kaydetme 44, paylaşma 30, paylaşma/erişim %0,4.
 - 7 Ara (kullanıcı elle, Yolun Sonunda ön tanıtımı; büyük ihtimalle noktalı heykel reel'i, 19 sn, teyit edilecek): 974 izlenme
