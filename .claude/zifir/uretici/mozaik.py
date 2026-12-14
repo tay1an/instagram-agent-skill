@@ -144,7 +144,7 @@ def main(tarif, cikti, kucuk):
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-", "-ss", f"{t0}", "-t", f"{sure}", "-i", os.path.join(bura, tarif["ses"]), "-map", "0:v", "-map", "1:a",
-        "-af", f"afade=t=in:d=0.02,afade=t=out:st={sure - 0.35}:d=0.35",
+        "-af", f"afade=t=in:d=0.02,afade=t=out:st={sure - tarif.get('ses_sonu', 0.35)}:d={tarif.get('ses_sonu', 0.35)}",
         "-c:v", "libx264", "-preset", "slow", "-crf", "21" if kucuk else "17", "-maxrate", "9000k" if kucuk else "14000k",
         "-bufsize", "16000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-movflags", "+faststart", "-shortest", cikti], stdin=subprocess.PIPE)
@@ -152,7 +152,7 @@ def main(tarif, cikti, kucuk):
     sira = np.random.default_rng(7).permutation(lbl.max() + 1)          # hücrelerin kaybolma sırası
     j = 0
     for p in tarif["planlar"]:
-        pj = 0
+        pj = 0; taban = None
         for fr in (kareler_sigdir(p) if p.get("olcek") else kareler(p)):
             u = j / FPS
             if p.get("ayna"):
@@ -166,7 +166,10 @@ def main(tarif, cikti, kucuk):
                 if oran > 0:
                     kb = sira[lbl] < oran * len(sira)
                 fr = ayna_kare(fr, sahne, kb)
-            out = mozaik(fr, lbl, sinir, sap, p.get("duz", 1))
+            adim = max(1, round(FPS / tarif.get("animasyon_fps", FPS)))   # animasyon filmi gibi kare tutma
+            if pj % adim == 0 or taban is None:
+                taban = mozaik(fr, lbl, sinir, sap, p.get("duz", 1))
+            out = taban.copy()
             if tarif.get("sakin") and pj < 12:                            # planlar karanlıktan yavaşça açılır
                 out *= 0.25 + 0.75 * (pj + 1) / 12
             for b, e, L in yazilar:
