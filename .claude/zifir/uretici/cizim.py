@@ -110,9 +110,7 @@ def yuz_bas(p):
         d.arc(sk([(ex - 14, 392), (ex + 14, 468)]), 100 if ex < 300 else -80, 260 if ex < 300 else 80,
               fill=TEN_G, width=5 * S)
     d.polygon(sk(elips(330, 430, 170, 225)), fill=TEN, outline=KONTUR, width=kw)
-    sakal = elips(330, 430, 170, 225, 40, 8, 172) + [(170, 455), (212, 498), (268, 516), (330, 522), (392, 516),
-                                                     (448, 498), (490, 455)]
-    d.polygon(sk(sakal), fill=(86, 54, 32), outline=KONTUR, width=5 * S)       # kısa sakal
+    d.arc(sk([(210, 470), (450, 660)]), 30, 150, fill=TEN_G, width=4 * S)          # çene gölgesi (sakalsız)
     sac = [(160, 410), (154, 320), (172, 248), (218, 202), (282, 178), (352, 176), (422, 190), (472, 226),
            (502, 290), (502, 410), (486, 332), (468, 292), (430, 266), (380, 258), (330, 268), (280, 258),
            (234, 270), (196, 300), (176, 340)]
@@ -139,10 +137,8 @@ def yuz_bas(p):
     d.line(sk([(334, 425), (350, 496)]), fill=TEN_G, width=6 * S)                         # burun
     d.arc(sk([(300, 488), (332, 520)]), 60, 200, fill=KONTUR, width=5 * S)
     d.arc(sk([(328, 488), (360, 520)]), -20, 120, fill=KONTUR, width=5 * S)
-    d.polygon(sk([(282, 552), (304, 534), (330, 540), (356, 534), (378, 552), (356, 547), (330, 552), (304, 547)]),
-              fill=SAC)
     ag = p.get("agiz", 0)
-    d.ellipse(sk([(304, 556), (356, 584)]), fill=(120, 70, 46))
+    d.ellipse(sk([(306, 562), (354, 584)]), fill=(176, 108, 78))
     d.line(sk([(300, 566 - ag * 4), (330, 568 + ag * 5), (360, 566 - ag * 4)]), fill=KONTUR, width=5 * S,
            joint="curve")
     return img
