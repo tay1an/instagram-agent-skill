@@ -160,6 +160,11 @@ def el_ciz(d, t):
     d.arc(sk([(cx - 50, cy - 20), (cx + 50, cy + 60)]), 20, 160, fill=TEN_G, width=4 * S)
 
 
+CERCEVE = (70, 42, 24)
+PALET = {"gulus_bg": ((236, 208, 160), (226, 160, 96), 1150, (110, 70, 42), (70, 44, 28)), "gunes": (246, 226, 186),
+         "golge_bg": ((214, 170, 110), (240, 196, 130), 860, (214, 172, 116), (190, 140, 86)), "golge": (132, 90, 56),
+         "kucuk_adam": (40, 24, 16), "vazgec_bg": ((240, 214, 170), (214, 160, 100), 1360, (150, 100, 62), (96, 62, 38)),
+         "parca_son": (190, 130, 70)}
 GOVDE = None
 
 
@@ -254,17 +259,17 @@ def tuval_cik(img):
 # ----------------------------------------------------------------- sahneler
 def sahne_gulus(p, t):
     T = p["sure"]
-    bg = gradyan((236, 208, 160), (226, 160, 96), 1150, (110, 70, 42), (70, 44, 28))
-    cv2.circle(bg, (540, 1090), 190, (246, 226, 186), -1, cv2.LINE_AA)
+    bg = gradyan(*PALET['gulus_bg'])
+    cv2.circle(bg, (540, 1090), 190, PALET['gunes'], -1, cv2.LINE_AA)
     img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).resize((W * S, H * S)); d = ImageDraw.Draw(img)
     gul = math.sin(t * 7) * 3 + 8                                          # kadının gülerken başı geriye
-    profil(d, 300, 880, +1, 1.0, -gul, SAC, sac_uzun=True)
+    profil(d, 300, 880, +1, 1.0, -gul, PALET.get('kadin', SAC), sac_uzun=True)
     for i in range(3):                                                     # kahkaha çizgileri
         a = math.radians(-60 + i * 30); r0 = 150 + 12 * math.sin(t * 7 + i)
         d.line(sk([(300 + 40 + r0 * math.cos(a), 840 + r0 * math.sin(a)),
                    (300 + 40 + (r0 + 45) * math.cos(a), 840 + (r0 + 45) * math.sin(a))]), fill=KREM, width=7 * S)
     sus = yumusak(t / (T * 0.75))
-    profil(d, 780, 900, -1, 1.0, 10 * sus, SAC)                            # adam başını eğer
+    profil(d, 780, 900, -1, 1.0, 10 * sus, PALET.get('adam', SAC))                            # adam başını eğer
     for i in range(3):                                                     # sesi: dalgalar küçülür, söner
         r = (40 + 34 * i) * (1 - sus)
         if r > 6 and i < 3 - int(sus * 3.2):
@@ -274,16 +279,16 @@ def sahne_gulus(p, t):
 
 def sahne_golge(p, t):
     T = p["sure"]
-    bg = gradyan((214, 170, 110), (240, 196, 130), 860, (214, 172, 116), (190, 140, 86))
-    cv2.circle(bg, (930, 820), 95, (250, 236, 206), -1, cv2.LINE_AA)
+    bg = gradyan(*PALET['golge_bg'])
+    cv2.circle(bg, (930, 820), 95, PALET['gunes'], -1, cv2.LINE_AA)
     img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).resize((W * S, H * S)); d = ImageDraw.Draw(img)
     fx = 640 + 22 * t
-    d.polygon(sk([(fx - 50, 1060), (fx + 40, 1060), (fx - 620, 1560), (fx - 980, 1500)]), fill=(132, 90, 56))
+    d.polygon(sk([(fx - 50, 1060), (fx + 40, 1060), (fx - 620, 1560), (fx - 980, 1500)]), fill=PALET['golge'])
     yuruyen(d, fx, 1060, 820, t * 3.0, 24, SAC)
     oran = yumusak(t / T)
     boy = 330 - 110 * oran
     x = fx - 520 + 40 * t - 30 * oran
-    yuruyen(d, x, 1330 - 40 * oran, boy, t * 3.0, 24 - 16 * oran, (40, 24, 16))
+    yuruyen(d, x, 1330 - 40 * oran, boy, t * 3.0, 24 - 16 * oran, PALET['kucuk_adam'])
     return tuval_cik(img)
 
 
@@ -294,7 +299,7 @@ def sahne_vazgec(p, t, lbl):
     global VAZ
     T = p["sure"]
     if VAZ is None:
-        bg = gradyan((240, 214, 170), (214, 160, 100), 1360, (150, 100, 62), (96, 62, 38))
+        bg = gradyan(*PALET['vazgec_bg'])
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         bg += (np.exp(-(((xx - 1000) / 380) ** 2 + ((yy - 700) / 520) ** 2)) * 30)[..., None] * np.array([1, 0.9, 0.6])
         im = Image.new("L", (W * S, H * S), 0); d = ImageDraw.Draw(im)
@@ -321,7 +326,7 @@ def sahne_vazgec(p, t, lbl):
     oran = 0.55 * yumusak(t / (T * 0.95))
     n = int(oran * len(hs))
     m = maske * (sira[lbl] >= n)
-    o = bg * (1 - m[..., None]) + np.array(SAC, np.float32) * m[..., None]
+    o = bg * (1 - m[..., None]) + np.array(PALET.get('vazgec_adam', SAC), np.float32) * m[..., None]
     im = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
     for i in range(n):                                                     # kopan parçalar ışığa uçar
         td = (i / max(1, len(hs))) / 0.55 * T * 0.95
@@ -332,7 +337,7 @@ def sahne_vazgec(p, t, lbl):
         r = 9 - min(6, u * 3); a = faz[i] + u * 3
         tri = [(x + r * math.cos(a + k * 2.1), y + r * math.sin(a + k * 2.1)) for k in range(3)]
         sol = min(1.0, u / 2.5)
-        renk = tuple(int(c * (1 - sol) + kc * sol) for c, kc in zip(SAC, (190, 130, 70)))
+        renk = tuple(int(c * (1 - sol) + kc * sol) for c, kc in zip(SAC, PALET['parca_son']))
         d.polygon(tri, fill=renk)
     return np.asarray(im, np.float32)
 
@@ -389,7 +394,7 @@ def sahne_ayna(p, t, pj, lbl, sira):
                           fill=TEN if c % 3 else SAC)
             img = np.asarray(im, np.float32)
     o[ic] = img[ic] * 0.88 + cam[ic] * 0.12
-    o[cer] = (70, 42, 24)
+    o[cer] = CERCEVE
     z = kf(p.get("zoom"), t, 1.0)
     if z != 1.0:
         A = cv2.getRotationMatrix2D(M.AY_C, 0, z)
@@ -398,6 +403,9 @@ def sahne_ayna(p, t, pj, lbl, sira):
 
 
 def main(tarif, cikti, kucuk):
+    if tarif.get("renkli"):
+        import renkli
+        renkli.uygula(sys.modules[__name__])
     bura = os.path.dirname(os.path.abspath(__file__))
     t0 = tarif["t0"]; sure = sum(p["sure"] for p in tarif["planlar"])
     lbl, sinir, sap = M.hucreler(tarif.get("hucre", 8500))
@@ -430,7 +438,19 @@ def main(tarif, cikti, kucuk):
                     fr = sahne_golge(p, tt)
                 elif s == "vazgec":
                     fr = sahne_vazgec(p, tt, lbl)
-                taban = fr * doku
+                if tarif.get("tessera"):
+                    import tessera
+                    kaba = tessera.tesseralize(fr, tarif["tessera"], tohum=11)
+                    if s == "ayna":
+                        if not hasattr(main, "ince_m"):
+                            ic = AYNA[2]
+                            main.ince_m = cv2.GaussianBlur(cv2.erode(ic.astype(np.uint8), np.ones((15, 15))) * 1.0,
+                                                           (0, 0), 2)[..., None]
+                        ince = tessera.tesseralize(fr, tarif.get("tessera_ince", 10), tohum=13)
+                        kaba = kaba * (1 - main.ince_m) + ince * main.ince_m
+                    taban = kaba
+                else:
+                    taban = fr * doku
             out = taban.copy()
             if pj < 12:
                 out *= 0.25 + 0.75 * (pj + 1) / 12
