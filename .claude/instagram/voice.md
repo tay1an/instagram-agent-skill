@@ -354,3 +354,5 @@ Seslendirmeli reel'lerde yalnızca konuşma kalır.
 ## Takipçiler ve deneme reel (6 Aralık)
 - Kullanıcı: takipçiler genelde tanıdık, online sipariş vermiyor. Satış için yeni kitleye (takip etmeyenler) ulaşmak önemli.
 - Kar düşme reel deneme (trial) olarak paylaşıldı. Deneme reel sonuçlarını haftalık döngüde ayrıca değerlendir; başarılıysa herkese açılması önerilir.
+- "Kara pekmez" deme; ürünün adı **üzüm pekmezi** (kullanıcı, 14 Ara). Popüler Instagram sesi istenirse API ekleyemez: müziksiz dosya verilir, kullanıcı uygulamadan ses seçip elle paylaşır.
+- Videolarda insanlar çoğunlukla yerli görünümlü kadınlar olsun; belli ki stok olan kişiler kullanılmasın. Kova (tahin dolum) videosu kullanılmasın. API izni/anahtar isteme (kullanıcı, 13 Ara).
