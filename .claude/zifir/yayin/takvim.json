@@ -658,8 +658,8 @@
       ],
       "kapak": ".claude/zifir/medya/47-gonder2-kapak.jpg",
       "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
-      "durum": "bekliyor",
-      "not": "21,35 sn, 4K Mixkit, yazısız açılış (ağlayan sarılma), sonda kullanıcının yazısı 'Bu şarkının sözü ve bestesi bana ait… Şimdiden teşekkürler 🙏' · kullanıcı onayı 13 Aralık: 'Takvime ekle bu reelsi'; yayından önce yine sorulacak"
+      "durum": "ertelendi",
+      "not": "21,35 sn, 4K Mixkit, yazısız açılış (ağlayan sarılma), sonda kullanıcının yazısı 'Bu şarkının sözü ve bestesi bana ait… Şimdiden teşekkürler 🙏' · kullanıcı onayı 13 Aralık: 'Takvime ekle bu reelsi'; yayından önce yine sorulacak · 14 Aralık: kullanıcı bugün ayna reelini paylaştırdı, bu reel için cevap bekleniyor (aynı gün iki reel olmasın)"
     },
     {
       "id": "2026-12-15-reel-42-diyemedim",
@@ -708,6 +708,18 @@
       "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
       "durum": "bekliyor",
       "not": "18,9 sn: kullanıcının kendi vapur-martı videosu, nakarat (Dönemedim… Görmem yine) · kullanıcı onayı 11 Aralık: 'Tamam ekle bunu da takvime'"
+    },
+    {
+      "id": "2026-12-14-reel-48-ayna",
+      "tur": "reel",
+      "zaman": "2026-12-14 19:12",
+      "medya": [
+        ".claude/zifir/medya/48-ayna.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/48-ayna-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.\n#türkçepop #yenimüzik #zifir",
+      "durum": "bekliyor",
+      "not": "44 sn, tamamen kodla çizilmiş vitray masal (ayna), stok görüntü yok · kullanıcı onayı 14 Aralık: 'Klasik captiondan yaz ve paylaş İnstagramda şimdi'"
     }
   ]
 }
