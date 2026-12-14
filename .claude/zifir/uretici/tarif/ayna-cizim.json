@@ -1,0 +1,428 @@
+{
+ "ses": "../yolun-sonunda/yolun-sonunda.wav",
+ "t0": 20.8,
+ "sakin": true,
+ "yazi_boy": 74,
+ "kunye": "ZİFİR  —  YOLUN SONUNDA",
+ "yazilar": [
+  [
+   0.4,
+   3.5,
+   "Bir adam vardı.",
+   ""
+  ],
+  [
+   3.6,
+   7.0,
+   "Her sabah",
+   "aynaya bakardı."
+  ],
+  [
+   7.1,
+   11.5,
+   "Ve her sabah,",
+   "kendinden bir parçanın\neksildiğini görürdü."
+  ],
+  [
+   11.6,
+   15.5,
+   "Birinin gülüşüne uysun diye",
+   "sesini kıstı."
+  ],
+  [
+   15.6,
+   19.0,
+   "Birinin gölgesine sığsın diye",
+   "adımlarını küçülttü."
+  ],
+  [
+   19.1,
+   24.0,
+   "Sevilmek için",
+   "her seferinde\nbiraz daha vazgeçti."
+  ],
+  [
+   24.1,
+   28.8,
+   "Bir gün aynaya baktı…",
+   "karşısındakini\ntanıyamadı."
+  ],
+  [
+   28.9,
+   32.7,
+   "Bir sonraki bakışında…",
+   ""
+  ],
+  [
+   32.8,
+   35.9,
+   "ayna",
+   "boştu."
+  ],
+  [
+   36.0,
+   40.3,
+   "Herkes için biraz değişen,",
+   "sonunda\nhiç kimse olur."
+  ],
+  [
+   40.4,
+   43.9,
+   "Dinlediğiniz şarkı",
+   "şimdi Spotify'da ve\ntüm platformlarda yayında"
+  ]
+ ],
+ "animasyon_fps": 12,
+ "ses_sonu": 1.6,
+ "planlar": [
+  {
+   "sahne": "ayna",
+   "sure": 7.0,
+   "kirp": [
+    1.9,
+    4.7
+   ],
+   "bakis_x": [
+    [
+     0,
+     -4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5.5,
+     0
+    ]
+   ],
+   "bakis_y": [
+    [
+     0,
+     2
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "yakin": [
+    [
+     0,
+     1.0
+    ],
+    [
+     7,
+     1.05
+    ]
+   ],
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     7,
+     1.06
+    ]
+   ],
+   "endise": [
+    [
+     0,
+     0
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  },
+  {
+   "sahne": "ayna",
+   "sure": 4.5,
+   "kayip": [
+    0.0,
+    0.14
+   ],
+   "kirp": [
+    1.6
+   ],
+   "bakis_y": [
+    [
+     0,
+     5
+    ],
+    [
+     1.4,
+     6
+    ],
+    [
+     2.4,
+     -1
+    ]
+   ],
+   "egim": [
+    [
+     0,
+     0
+    ],
+    [
+     4.5,
+     -3
+    ]
+   ],
+   "endise": [
+    [
+     0,
+     3
+    ],
+    [
+     4.5,
+     8
+    ]
+   ],
+   "kas": [
+    [
+     0,
+     0
+    ],
+    [
+     4.5,
+     3
+    ]
+   ],
+   "yakin": [
+    [
+     0,
+     1.05
+    ],
+    [
+     4.5,
+     1.07
+    ]
+   ],
+   "zoom": [
+    [
+     0,
+     1.06
+    ],
+    [
+     4.5,
+     1.08
+    ]
+   ]
+  },
+  {
+   "sahne": "gulus",
+   "sure": 4.0
+  },
+  {
+   "sahne": "golge",
+   "sure": 3.56
+  },
+  {
+   "sahne": "vazgec",
+   "sure": 4.94
+  },
+  {
+   "sahne": "ayna",
+   "sure": 4.8,
+   "kayip": [
+    0.16,
+    0.22
+   ],
+   "kirp": [
+    1.2,
+    1.55
+   ],
+   "egim": [
+    [
+     0,
+     0
+    ],
+    [
+     2.5,
+     -7
+    ],
+    [
+     4.8,
+     -5
+    ]
+   ],
+   "kas": [
+    [
+     0,
+     2
+    ],
+    [
+     2.2,
+     10
+    ]
+   ],
+   "endise": [
+    [
+     0,
+     4
+    ],
+    [
+     2.2,
+     10
+    ]
+   ],
+   "kisik": [
+    [
+     2.8,
+     0
+    ],
+    [
+     4.0,
+     0.7
+    ]
+   ],
+   "bakis_x": [
+    [
+     0,
+     0
+    ],
+    [
+     2.0,
+     -6
+    ],
+    [
+     3.5,
+     5
+    ]
+   ],
+   "el": [
+    2.0,
+    4.3
+   ],
+   "yakin": [
+    [
+     0,
+     1.0
+    ],
+    [
+     4.8,
+     1.08
+    ]
+   ],
+   "agiz": [
+    [
+     0,
+     0
+    ],
+    [
+     4.8,
+     -0.8
+    ]
+   ]
+  },
+  {
+   "sahne": "ayna",
+   "sure": 4.0,
+   "kayip": [
+    0.26,
+    0.32
+   ],
+   "egim": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "kas": [
+    [
+     0,
+     6
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "endise": [
+    [
+     0,
+     8
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "yavas_kirp": [
+    [
+     2.3,
+     0.9,
+     2.0
+    ]
+   ],
+   "yakin": [
+    [
+     0,
+     1.04
+    ],
+    [
+     4,
+     1.08
+    ]
+   ]
+  },
+  {
+   "sahne": "ayna",
+   "sure": 3.2,
+   "kayip": [
+    0.36,
+    0.36
+   ],
+   "kaybol": [
+    0.1,
+    1.2
+   ],
+   "egim": [
+    [
+     0,
+     6
+    ]
+   ],
+   "yavas_kirp": [
+    [
+     -1,
+     0.1,
+     5
+    ]
+   ],
+   "yakin": [
+    [
+     0,
+     1.08
+    ]
+   ]
+  },
+  {
+   "sahne": "ayna",
+   "bos": true,
+   "sure": 4.3,
+   "zoom": [
+    [
+     0,
+     1.12
+    ],
+    [
+     4.3,
+     1.0
+    ]
+   ]
+  },
+  {
+   "sahne": "ayna",
+   "bos": true,
+   "sure": 3.6
+  }
+ ]
+}
