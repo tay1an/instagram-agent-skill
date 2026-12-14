@@ -67,19 +67,19 @@ def sk(pts, k=S):
 
 # ----------------------------------------------------------------- aynadaki yüz (önden)
 def yuz_govde():
-    img = Image.new("RGB", (CW * S, CH * S)); d = ImageDraw.Draw(img)
+    """(oda arka planı float RGB, gövde RGBA) — süper örnekli tuvalde."""
     yy = np.linspace(0, 1, CH * S)[:, None, None]
     xx = np.linspace(-1, 1, CW * S)[None, :, None]
     ust, alt = np.array([92, 60, 38], np.float32), np.array([58, 38, 24], np.float32)
     bg = ust * (1 - yy) + alt * yy
     parl = np.exp(-(((xx) / 0.8) ** 2 + ((yy - 0.36) / 0.32) ** 2))
-    bg = bg + parl * np.array([60, 40, 22], np.float32)
-    img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(img)
+    bg = np.clip(bg + parl * np.array([60, 40, 22], np.float32), 0, 255)
+    img = Image.new("RGBA", (CW * S, CH * S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     d.polygon(sk(elips(330, 1060, 400, 330)), fill=GOMLEK, outline=KONTUR, width=7 * S)
     d.polygon(sk([(268, 560), (392, 560), (400, 800), (260, 800)]), fill=TEN_G, outline=KONTUR, width=6 * S)
     d.polygon(sk([(240, 772), (330, 872), (300, 900), (210, 800)]), fill=(96, 62, 36), outline=KONTUR, width=6 * S)
     d.polygon(sk([(420, 772), (330, 872), (360, 900), (450, 800)]), fill=(96, 62, 36), outline=KONTUR, width=6 * S)
-    return img
+    return bg, np.asarray(img, np.float32)
 
 
 def goz(boy_w, boy_h, gx, gy, kapak, kisik):
@@ -164,30 +164,34 @@ GOVDE = None
 
 
 def yansima(p, t):
-    """Aynanın içi (CW x CH RGB float): gövde + hareketli baş + (varsa) el."""
+    """Aynanın içi: (adamlı görüntü, boş oda, adam maskesi) CW x CH. Adam (gövde+baş) 'giris' ile kayabilir."""
     global GOVDE
     if GOVDE is None:
         GOVDE = yuz_govde()
+    bg, govde = GOVDE
     y = {"kapak": kirpma(t, p.get("kirp", []), p.get("yavas_kirp", [])),
          "gx": kf(p.get("bakis_x"), t), "gy": kf(p.get("bakis_y"), t), "kas": kf(p.get("kas"), t),
          "endise": kf(p.get("endise"), t), "kisik": kf(p.get("kisik"), t), "agiz": kf(p.get("agiz"), t)}
     bas = np.asarray(yuz_bas(y), np.float32)
     aci = kf(p.get("egim"), t) + 1.2 * math.sin(t * 0.9)                    # nefes gibi hafif salınım
     olc = kf(p.get("yakin"), t, 1.0)
+    gx, gy = kf(p.get("giris"), t) * S, kf(p.get("giris_y"), t) * S
     A = cv2.getRotationMatrix2D((330 * S, 700 * S), aci, olc)
-    A[0, 2] += kf(p.get("kay"), t) * S; A[1, 2] += 3 * S * math.sin(t * 1.3)
+    A[0, 2] += kf(p.get("kay"), t) * S + gx; A[1, 2] += 3 * S * math.sin(t * 1.3) + gy
     bas = cv2.warpAffine(bas, A, (CW * S, CH * S), flags=cv2.INTER_LINEAR)
-    g = np.asarray(GOVDE, np.float32)
-    if olc != 1.0:
-        G = cv2.getRotationMatrix2D((330 * S, 700 * S), 0, olc)
-        g = cv2.warpAffine(g, G, (CW * S, CH * S), borderMode=cv2.BORDER_REPLICATE)
+    G = cv2.getRotationMatrix2D((330 * S, 700 * S), 0, olc); G[0, 2] += gx; G[1, 2] += gy
+    g = cv2.warpAffine(govde, G, (CW * S, CH * S), flags=cv2.INTER_LINEAR)
+    ag = g[..., 3:] / 255
+    o = bg * (1 - ag) + g[..., :3] * ag
     a = bas[..., 3:] / 255
-    o = g * (1 - a) + bas[..., :3] * a
+    o = o * (1 - a) + bas[..., :3] * a
+    maske = np.maximum(ag, a)[..., 0]
     if p.get("el"):
         e0, e1 = p["el"]
         im = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)); el_ciz(ImageDraw.Draw(im), (t - e0) / (e1 - e0))
         o = np.asarray(im, np.float32)
-    return cv2.resize(o, (CW, CH), interpolation=cv2.INTER_AREA)
+    k = lambda x: cv2.resize(x, (CW, CH), interpolation=cv2.INTER_AREA)
+    return k(o), k(bg), k(maske)
 
 
 # ----------------------------------------------------------------- yardımcı: siluet, yürüyen adam
@@ -334,29 +338,57 @@ def sahne_vazgec(p, t, lbl):
 
 
 AYNA = None
+MER = None
 
 
 def sahne_ayna(p, t, pj, lbl, sira):
-    global AYNA
+    """Ayna + yansıma. Eksilen parçalar adamdan kopar (arkadaki oda görünür), cam sağlam kalır."""
+    global AYNA, MER
     if AYNA is None:
         AYNA = M.ayna_sahnesi()
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); n = lbl.max() + 1
+        say = np.maximum(np.bincount(lbl.ravel(), minlength=n), 1)
+        MER = np.stack([np.bincount(lbl.ravel(), xx.ravel(), n) / say, np.bincount(lbl.ravel(), yy.ravel(), n) / say], 1)
     duvar, cam, ic, cer = AYNA
     o = duvar.copy()
     x0, y0 = int(M.AY_C[0] - M.AY_R[0]), int(M.AY_C[1] - M.AY_R[1])
-    tam = np.zeros_like(o)
+    tam = np.zeros_like(o); oda = np.zeros_like(o); adam = np.zeros((H, W), np.float32)
     if not p.get("bos"):
-        tam[y0:y0 + CH, x0:x0 + CW] = yansima(p, t)
+        r, b, m = yansima(p, t)
     else:
-        tam[:] = cam
-    o[ic] = tam[ic] * 0.88 + cam[ic] * 0.12
-    oran = 0.0
-    if p.get("kayip"):
-        f0, f1 = p["kayip"]; oran = f0 + (f1 - f0) * t / p["sure"]
-    if p.get("kaybol"):
-        a0, a1 = p["kaybol"]; oran = max(oran, float(np.clip((t - a0) / (a1 - a0), 0, 1)))
+        _, b, m = yansima({}, 0); r = b; m = m * 0
+    tam[y0:y0 + CH, x0:x0 + CW] = r; oda[y0:y0 + CH, x0:x0 + CW] = b; adam[y0:y0 + CH, x0:x0 + CW] = m
+
+    def oran_(u):
+        v = 0.0
+        if p.get("kayip"):
+            f0, f1 = p["kayip"]; v = f0 + (f1 - f0) * max(0, u) / p["sure"]
+        if p.get("kaybol"):
+            a0, a1 = p["kaybol"]; v = max(v, float(np.clip((u - a0) / (a1 - a0), 0, 1)))
+        return v
+    oran = oran_(t)
     if oran > 0:
-        k = ic & (sira[lbl] < oran * len(sira))
-        o[k] = cam[k]
+        eks = (sira[lbl] < oran * len(sira)) & (adam > 0.5)
+        tam[eks] = oda[eks]
+    img = tam
+    if oran > 0:                                                           # kopan parçalar düşer
+        N = len(sira)
+        once = max(oran_(t - 1.4), oran_(0))
+        hiz = max(1e-6, (oran - oran_(t - 0.2)) / 0.2)
+        ids = np.nonzero((sira < oran * N) & (sira >= once * N))[0]
+        if len(ids):
+            mx, my = MER[ids, 0].astype(int).clip(0, W - 1), MER[ids, 1].astype(int).clip(0, H - 1)
+            ids = ids[adam[my, mx] > 0.5]
+            im = Image.fromarray(np.clip(tam, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+            for c in ids:
+                yas = min(1.4, (oran - sira[c] / N) / hiz)
+                x, yv = MER[c]; rr = 8 - 3 * yas
+                x += 25 * yas * math.sin(c); yv += 60 * yas + 220 * yas * yas
+                a = c % 7 + yas * 4
+                d.polygon([(x + rr * math.cos(a + q * 2.1), yv + rr * math.sin(a + q * 2.1)) for q in range(3)],
+                          fill=TEN if c % 3 else SAC)
+            img = np.asarray(im, np.float32)
+    o[ic] = img[ic] * 0.88 + cam[ic] * 0.12
     o[cer] = (70, 42, 24)
     z = kf(p.get("zoom"), t, 1.0)
     if z != 1.0:
