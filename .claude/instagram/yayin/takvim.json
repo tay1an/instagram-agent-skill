@@ -1240,6 +1240,28 @@
       "notu": "Kullanıcı onayladı, hemen paylaşım.",
       "medya_id": "18121733938803838",
       "yayin_zamani": "2026-12-11 20:26"
+    },
+    {
+      "id": "2026-12-14-reel-sabah-0700",
+      "tur": "reel",
+      "zaman": "2026-12-14 09:55",
+      "medya": [],
+      "aciklama": "Pazartesiyi tahin-pekmezle başlatın 😌\n\nHakiki Bursa tahini, içinde sadece susam var. Sipariş için DM'den TAHİN yazın, Türkiye'nin her iline gönderiyoruz.\n\n#AzizTahin #bursa #tahin",
+      "durum": "elle",
+      "notu": "Kullanıcı popüler Instagram sesiyle kendisi paylaştı (telifsiz stok + ürün fotoğrafları).",
+      "medya_id": "18131383696926851"
+    },
+    {
+      "id": "2026-12-15-reel-uzum-pekmez",
+      "tur": "reel",
+      "zaman": "2026-12-15 08:00",
+      "medya": [
+        ".claude/instagram/medya/reel-uzum-pekmez.mp4"
+      ],
+      "aciklama": "Orhaneli'den, Uludağ'ın eteklerinden doğal üzüm pekmezi 🍇\n\nSipariş için DM'den TAHİN yazın, Türkiye'nin her iline gönderiyoruz.\n\n#AzizTahin #pekmez #bursa",
+      "durum": "bekliyor",
+      "kanca": "Bu üzümler birkaç ay sonra ne oluyor? (merak sorusu)",
+      "notu": "Kullanıcı onayladı, hemen paylaşım. Mixkit müziği, telifsiz stok."
     }
   ]
 }
