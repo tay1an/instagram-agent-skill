@@ -19,13 +19,28 @@ W, H, FPS = 1080, 1920, 30
 def main(t, cikti, kucuk):
     bura = os.path.dirname(os.path.abspath(__file__))
     im = cv2.cvtColor(cv2.imread(os.path.join(bura, t["gorsel"])), cv2.COLOR_BGR2RGB).astype(np.float32)
-    cx, cy = t["merkez"]; r = t["yaricap"]
-    D = int(t.get("cap", 1000))                                         # karede kürenin çapı
-    disk = im[cy - r:cy + r, cx - r:cx + r]
-    disk = cv2.resize(disk, (D, D), interpolation=cv2.INTER_LANCZOS4)
-    yy, xx = np.mgrid[0:D, 0:D].astype(np.float32)
-    d = np.sqrt((xx - D / 2) ** 2 + (yy - D / 2) ** 2) / (D / 2)
-    maske = np.clip((1 - d) / 0.012, 0, 1)                               # yumuşak kenar
+    cx, cy = t["merkez"]
+    if t.get("tam_kare"):
+        # görselin tamamı (yalnız telefonun durum çubuğu kırpılır, köşedeki düğme silinir), kırpmadan döner
+        for x, y, rr in t.get("sil", []):
+            m0 = np.zeros(im.shape[:2], np.uint8); cv2.circle(m0, (x, y), rr, 255, -1)
+            im = cv2.inpaint(im.astype(np.uint8), m0, 9, cv2.INPAINT_TELEA).astype(np.float32)
+        y0 = t.get("ust_kirp", 0)
+        k = W / im.shape[1]
+        hh = int(round((im.shape[0] - y0) * k))
+        tam = cv2.resize(im[y0:], (W, hh), interpolation=cv2.INTER_LANCZOS4)
+        disk = np.zeros((max(H, hh), W, 3), np.float32); disk[:hh] = tam
+        maske = np.zeros(disk.shape[:2], np.float32); maske[:hh] = 1
+        piv = (cx * k, (cy - y0) * k)
+        D = None
+    else:
+        r = t["yaricap"]
+        D = int(t.get("cap", 1000))                                         # karede kürenin çapı
+        disk = im[cy - r:cy + r, cx - r:cx + r]
+        disk = cv2.resize(disk, (D, D), interpolation=cv2.INTER_LANCZOS4)
+        yy, xx = np.mgrid[0:D, 0:D].astype(np.float32)
+        d = np.sqrt((xx - D / 2) ** 2 + (yy - D / 2) ** 2) / (D / 2)
+        maske = np.clip((1 - d) / 0.012, 0, 1)                               # yumuşak kenar
     rng = np.random.default_rng(4)
     yild = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0.6, 2.2), rng.uniform(0, 6.3), rng.uniform(0.6, 1.8))
             for _ in range(140)]
@@ -46,17 +61,24 @@ def main(t, cikti, kucuk):
     for j in range(round(sure * FPS)):
         u = j / FPS
         aci = -t.get("donus", 14) * u
-        olc = 1 + t.get("nabiz_genlik", 0.05) * math.sin(2 * math.pi * u / t.get("nabiz", 2.4))
+        olc = t.get("taban_olcek", 1.0) + t.get("nabiz_genlik", 0.05) * (0.5 - 0.5 * math.cos(2 * math.pi * u / t.get("nabiz", 2.4)))  # nefes
         out = np.zeros((H, W, 3), np.float32)
         for x, y, s, f, h in yild:                                          # göz kırpan yıldızlar
             a = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(u * h * 2 + f))
             cv2.circle(out, (int(x), int(y)), int(round(s)), (255 * a, 245 * a, 235 * a), -1, cv2.LINE_AA)
-        A = cv2.getRotationMatrix2D((D / 2, D / 2), aci, olc)
-        A[0, 2] += merk[0] - D / 2; A[1, 2] += merk[1] - D / 2
-        k = cv2.warpAffine(disk, A, (W, H), flags=cv2.INTER_CUBIC)
-        m = cv2.warpAffine(maske, A, (W, H), flags=cv2.INTER_LINEAR)[..., None]
-        isil = cv2.GaussianBlur(k * m, (0, 0), 28) * 0.55                  # kürenin etrafa yaydığı ışık
-        out = out + isil
+        if D is None:                                                       # tam kare: kendi merkezinde döner
+            A = cv2.getRotationMatrix2D(piv, aci, olc)
+        else:
+            A = cv2.getRotationMatrix2D((D / 2, D / 2), aci, olc)
+            A[0, 2] += merk[0] - D / 2; A[1, 2] += merk[1] - D / 2
+        if D is None:                                                       # kenarlar boş kalmasın: yansıyarak devam
+            k = cv2.warpAffine(disk, A, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+        else:
+            k = cv2.warpAffine(disk, A, (W, H), flags=cv2.INTER_CUBIC)
+        m = (np.ones((H, W, 1), np.float32) if D is None
+             else cv2.warpAffine(maske, A, (W, H), flags=cv2.INTER_LINEAR)[..., None])
+        if D is not None:
+            out = out + cv2.GaussianBlur(k * m, (0, 0), 28) * 0.55          # kürenin etrafa yaydığı ışık
         out = out * (1 - m) + k * m
         if u < 0.5:
             out *= u / 0.5
