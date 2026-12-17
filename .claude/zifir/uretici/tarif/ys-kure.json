@@ -1,0 +1,16 @@
+{
+ "gorsel": "kaynak_kure.jpg",
+ "merkez": [583, 1298],
+ "yaricap": 545,
+ "cap": 1000,
+ "merkez_y": 0.42,
+ "donus": 14,
+ "nabiz": 2.4,
+ "nabiz_genlik": 0.05,
+ "ses": "../yolun-sonunda/yolun-sonunda.wav",
+ "srt": "../yolun-sonunda/sozler.srt",
+ "t0": 44.1,
+ "sure": 17.0,
+ "ses_sonu": 0.6,
+ "son_yazi": "Spotify'da, YouTube Music'te ve tüm platformlarda"
+}
