@@ -79,6 +79,21 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 17 Aralık 2026 (16 Aralık raporu)
+- 32 takipçi (+1) · medyan 1263 · haftalık izlenme 10318 (+1591), erişim 9037, kaydetme 64 (+13), paylaşma 34 (+2)
+- **En iyi hâlâ 12 Aralık hızlı kesim YS reel'i:** kullanıcının paylaştığı 2017 izlenme (1,6x, 48 beğeni, 5,6 sn);
+  takvimden çıkan kopyası 1670 (1,3x). Gerçek görüntü + hızlı kesim + nakarat en güçlü kalıp olmaya devam ediyor.
+- **14 Aralık ayna (çizim masal, 44 sn, takvimden):** 1194 (0,9x), ort. 7,9 sn (sürenin ~%18'i), kaydetme 3,
+  paylaşma 2. Uzun anlatı videoda izleyici erken çıkıyor; ilk kez denenen tarz, tek gönderiden kural yok (eğilim).
+- **15 Aralık 42-diyemedim (9 sn döngü, 21:53):** 1209 (1,0x), 4,1 sn. Ortalama.
+- **Duyuru açıklamaları yine en kötü:** 13 Aralık "Yolun Sonunda şimdi tüm platformlarda…" 208 (0,2x),
+  15 Aralık "yolun sonunda şimdi tüm müzik pl…" 777 (0,6x), 11 Aralık çıkış günü ikisi 153-168. Mevcut kuralı
+  (duyuru değil şarkının kendisi) güçlendiriyor.
+- 16 Aralık 43-bugu (yeni kesim, satır sonunda biter) rapora henüz girmedi; sonraki analizde bakılacak.
+- Takvim: 17 Aralık 45-marti'nin medyası filtresiz canlı renk render ile değiştirildi (kullanıcı kuralı); saat aynı.
+  17 Aralık'tan sonra bekleyen paylaşım yok: kullanıcıdan karar/malzeme istendi (47-gonder2 ertelendi, cam mozaik
+  ayna önizlemesi onay bekliyor). Öneri: bir sonraki reel 12 Aralık kalıbında (gerçek görüntü, hızlı kesim, nakarat).
+
 ### 14 Aralık 2026
 - 33 takipçi (+0) · medyan 1158 · haftalık erişim 7164 (-105), kaydetme 49, paylaşma 41, yorum 7
 - **En iyi YS reel'i: 12 Aralık hızlı kesmeli kurgu** (8 plan, ~2,3 sn'de bir kesme). İki kopya da
