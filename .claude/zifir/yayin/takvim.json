@@ -792,9 +792,11 @@
       ],
       "kapak": ".claude/zifir/medya/54-galaksi-kapak.jpg",
       "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.",
-      "durum": "bekliyor",
+      "durum": "yayinlandi",
       "not": "34,9 sn: Mixkit 30069 sarmal galaksi (telifsiz); Çok özledim… Görmem yine + kapanış (102.9-137.84) · kullanıcı onayı 17 Aralık: 'Hepsini paylaş sırayla ama şarkının farklı yerleri olsun'; her gün paylaşmadan önce sorulacak · 17 Aralık: kullanıcı isteğiyle hashtag kaldırıldı · 20 Aralık: kullanıcı 'Reels paylaş sıradakini' dedi · 20 Aralık: ilk denemede Instagram 'medya işlenemedi: ERROR' verdi; video Instagram uyumlu ayarlarla (level 4.1, 8 Mbps üst sınır, AAC 44.1 kHz) yeniden kodlandı, bir kez daha denendi",
-      "deneme": 1
+      "deneme": 1,
+      "medya_id": "17877647151641738",
+      "yayin_zamani": "2026-12-20 18:06"
     }
   ]
 }
