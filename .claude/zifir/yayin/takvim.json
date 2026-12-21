@@ -797,6 +797,30 @@
       "deneme": 1,
       "medya_id": "17877647151641738",
       "yayin_zamani": "2026-12-20 18:06"
+    },
+    {
+      "id": "2026-12-21-reel-55-ys-hikaye",
+      "tur": "reel",
+      "zaman": "2026-12-21 16:40",
+      "medya": [
+        ".claude/zifir/medya/55-ys-hikaye.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/55-ys-hikaye-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.",
+      "durum": "bekliyor",
+      "not": "YS 2. nakarat hikâyeli (88,9-117,5 sn), yeni görüntüler, sonda büyük platform kartı · kullanıcı onayı 21 Aralık: 'İkisini de şimdi paylaş. Hashtag olmasın.'"
+    },
+    {
+      "id": "2026-12-21-reel-56-uzak-hikaye",
+      "tur": "reel",
+      "zaman": "2026-12-21 16:40",
+      "medya": [
+        ".claude/zifir/medya/56-uzak-hikaye.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/56-uzak-hikaye-kapak.jpg",
+      "aciklama": "zifir · uzak. spotify'da, youtube music'te ve tüm platformlarda.",
+      "durum": "bekliyor",
+      "not": "Uzak çapa satırları + melodi (58,9-86,7 sn), hikâyeli, sonda büyük platform kartı · kullanıcı onayı 21 Aralık: 'İkisini de şimdi paylaş. Hashtag olmasın.'"
     }
   ]
 }
