@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "historyId": "362d476e-7800-4c2b-8a68-7ee1005bf1de",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/logo.png": {
+      "hash": "fdeabf0856b7dfc4e4385565199567e263dc8dc29a1eeb3d7a0b21e5792229c7",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/fd/fdeabf0856b7dfc4e4385565199567e263dc8dc29a1eeb3d7a0b21e5792229c7"
+    },
+    "fonts/InterDisplay-Black.otf": {
+      "hash": "c0ebb676933a45d73d16fea70c875f9f2b711b585c69b15962b7f2a890b5f8e8",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/c0/c0ebb676933a45d73d16fea70c875f9f2b711b585c69b15962b7f2a890b5f8e8"
+    },
+    "fonts/InterDisplay-Bold.otf": {
+      "hash": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/42/4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+    },
+    "fonts/InterDisplay-SemiBold.otf": {
+      "hash": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/12/12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f"
+    },
+    "fonts/Playfair-Italic.ttf": {
+      "hash": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/a5/a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "cfc3ba1b6f9cec91aff9df54a72eb90dd89f6cb56c48a0efef1ed4f69aaa8359",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/cf/cfc3ba1b6f9cec91aff9df54a72eb90dd89f6cb56c48a0efef1ed4f69aaa8359"
+    },
+    "meta.json": {
+      "hash": "02071b73d3235a75cdac1b2b004b2fccb1895c23a403ea1cf0f13b37d89823b8",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/02/02071b73d3235a75cdac1b2b004b2fccb1895c23a403ea1cf0f13b37d89823b8"
+    },
+    "package.json": {
+      "hash": "621dc3bea358cbaf3014108f5779af3fb1e339a2a1c7c1f4a9649cab05367579",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/62/621dc3bea358cbaf3014108f5779af3fb1e339a2a1c7c1f4a9649cab05367579"
+    },
+    "vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/362d476e-7800-4c2b-8a68-7ee1005bf1de/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "02a1f954-b651-4b9a-9442-dede0a3d1670",
+      "completedAt": 1797851225781,
+      "output": "/tmp/claude-0/-home-user-instagram-agent-skill/b08adc6f-b6cc-526f-a373-ee744c42c1e3/scratchpad/kk/kahraman2.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
