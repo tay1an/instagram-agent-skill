@@ -79,6 +79,27 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 21 Aralık 2026 (20 Aralık raporu)
+- 37 takipçi (+1) · medyan 1145 · haftalık izlenme 7436 (-506), erişim 6500, kaydetme 49 (-8), paylaşma 19 (+1)
+- **En iyi yeni: 16 Aralık 43-bugu (yeni kesim, 3 plan gerçek görüntü, satır sonunda biter):** 1586 (1,4x),
+  15 kaydetme (kaydetme/erişim %1,1), 4,7 sn. Kullanıcının aynı gün elle paylaştığı Uzak reel'i 1369 (1,2x, 8,7 sn).
+  Gerçek görüntü + birkaç kesme kalıbı yine tuttu (12 Aralık hızlı kesim 2032 hâlâ en iyi).
+- **Yeni tek plan / soyut reel'ler neredeyse hiç dağıtılmadı:**
+  tünel (17 Ara 23:50, Mixkit 720p, tek plan) 9 izlenme · ışık küresi (18 Ara 16:17, kullanıcının TikTok ekran
+  görüntüsünden canlandırma) 133 · ışık tozu (19 Ara 19:46, Mixkit ileri-geri döngü) 12 · girdap (19 Ara 22:54,
+  Mixkit tek plan) 1084 (0,9x, 4,7 sn). Galaksi (20 Ara 18:06) rapora henüz girmedi.
+  9-12 izlenme, 2 Kasım'daki "1 izlenme" reel'lerine benziyor: Instagram öneriye hiç sokmamış. Olası nedenler
+  (kesin değil): yaygın stok klip / başka platformdan alınmış görüntü "özgün olmayan içerik" sayılmış olabilir
+  (küre TikTok ekran görüntüsüydü); 3 günde 4 reel ve aynı gün iki paylaşım. Girdap aynı gün ikinci olmasına rağmen
+  1084 aldı, yani tek başına sıklık açıklamıyor.
+- Eğilim (kesin değil): YS'de tek plan, insansız, yavaş soyut döngü < gerçek görüntü + kesmeler. Kullanıcıdan tünel,
+  toz ve küre için Profesyonel panel → reel → "Önerilebilirlik" bilgisi istendi.
+- **Galaksi hata kaydı:** ilk denemede "medya işlenemedi: ERROR" (Instagram tarafında video işleme). libx264 high 4.1,
+  crf 18, maxrate 8M, AAC 44,1 kHz, faststart ile yeniden kodlanıp değiştirildi; ikinci deneme yayınlandı.
+- Takvim boş: bekleyen paylaşım yok. Öneri: sonraki reel'ler 12 Aralık / 43-bugu kalıbında (gerçek, az bilinen
+  görüntü, 3+ kesme, nakarat veya 2. kıta, satır sonunda biter), günde en fazla 1, 19:00-21:00. Sıradaki tek deney
+  değişkeni: aynı kalıpta YS'nin henüz kullanılmayan kısmı (2. nakarat 88,98-117,32 sn).
+
 ### 17 Aralık 2026 (16 Aralık raporu)
 - 32 takipçi (+1) · medyan 1263 · haftalık izlenme 10318 (+1591), erişim 9037, kaydetme 64 (+13), paylaşma 34 (+2)
 - **En iyi hâlâ 12 Aralık hızlı kesim YS reel'i:** kullanıcının paylaştığı 2017 izlenme (1,6x, 48 beğeni, 5,6 sn);
