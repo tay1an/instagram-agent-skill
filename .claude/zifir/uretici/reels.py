@@ -350,16 +350,18 @@ def font(path, size, wght=None):
 
 def text_layer(text, fnt, maxw, align_y, spacing=1.18, tracking=0):
     """Return RGBA float layer (H,W,4) with centered wrapped text + soft shadow."""
-    words, lines, cur = text.split(), [], ""
+    lines = []
     dummy = ImageDraw.Draw(Image.new("L", (1, 1)))
-    for w_ in words:
-        trial = (cur + " " + w_).strip()
-        if dummy.textlength(trial, font=fnt) <= maxw:
-            cur = trial
-        else:
-            lines.append(cur)
-            cur = w_
-    lines.append(cur)
+    for para in text.split("\n"):                     # "\n" = zorunlu satır sonu
+        cur = ""
+        for w_ in para.split():
+            trial = (cur + " " + w_).strip()
+            if dummy.textlength(trial, font=fnt) <= maxw:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = w_
+        lines.append(cur)
     lh = fnt.size * spacing
     img = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(img)

@@ -93,6 +93,9 @@ def uret(tarif, cikti, kucuk):
     son = None                                            # videonun sonunda künyenin altında küçük not
     if tarif.get("son_yazi"):
         son = (R.text_layer(tarif["son_yazi"], R.font(R.F_SANS, 34), 960, H * 0.755), tarif.get("son_sure", 2.2))
+    vurgu = None                                          # sonda büyük, dikkat çekici platform kartı
+    if tarif.get("son_vurgu"):
+        vurgu = (R.text_layer(tarif["son_vurgu"], R.font(R.F_SERIF, 64, 600), 1000, H * 0.30), tarif.get("vurgu_sure", 3.5))
     kapanis = None                                        # son saniyelerde üstte kullanıcının istediği soru
     if tarif.get("kapanis"):
         kapanis = (R.text_layer(tarif["kapanis"], R.font(R.F_ITAL, 54, 400), 900, H * 0.16), tarif.get("kapanis_sure", 3.0))
@@ -138,6 +141,12 @@ def uret(tarif, cikti, kucuk):
                 R.comp_text(out, kapanis[0], min(1, (t - sure + kapanis[1]) / 0.4), (240, 232, 222))
             if son is not None and t > sure - son[1]:
                 R.comp_text(out, son[0], min(1, (t - sure + son[1]) / 0.35) * 0.9, (235, 225, 215))
+            if vurgu is not None and t > sure - vurgu[1]:
+                va = min(1, (t - sure + vurgu[1]) / 0.45)
+                yy = np.arange(H, dtype=np.float32)           # yazının arkasında yumuşak koyu gölge (okunurluk)
+                prof = np.exp(-((yy - H * 0.30) / (H * 0.11)) ** 2)
+                out *= (1 - 0.55 * va * prof)[:, None, None]
+                R.comp_text(out, vurgu[0], va, (255, 244, 225), int(30 * (1 - va)))
             for s, e, L in lyr:
                 if s - 0.05 <= t <= e:
                     a = min(1, (t - s + 0.05) / 0.25, (e - t) / 0.2)

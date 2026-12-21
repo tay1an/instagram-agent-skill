@@ -3,8 +3,6 @@
  "sure": 27.8,
  "filtresiz": true,
  "ses_sonu": 0.8,
- "son_yazi": "Spotify'da, YouTube Music'te ve tüm platformlarda",
- "son_sure": 3.0,
  "planlar": [
   {
    "dosya": "/tmp/claude-0/-home-user/790412a6-080e-5e4a-9304-6ee960951448/scratchpad/hk/46700.mp4",
@@ -83,5 +81,7 @@
    "itme": 0.06,
    "mx": 0.5
   }
- ]
+ ],
+ "son_vurgu": "Spotify'da, YouTube Music'te\nve diğer tüm platformlarda",
+ "vurgu_sure": 3.5
 }
