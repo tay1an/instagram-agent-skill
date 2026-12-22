@@ -32,7 +32,7 @@ SOZ_Y = {0: 0.62, 1: 0.60, 2: 0.17, 3: 0.50, 4: 0.62, 5: 0.12}
 NOKTA_RENK = [np.array(c, np.float32) for c in [(255, 205, 130), (250, 236, 205), (255, 180, 95), (255, 246, 230)]]
 KAPAK_Y0 = 380                                  # kapak karesinin dikey yeri (1080×1080)
 KAPAK_GIR, KAPAK_TAM = 25.9, 27.4               # noktaların kapağa uçuşu / arka planın kapağa dönüşü
-YAZI_T = 27.9                                   # platform yazısı
+YAZI_T = 27.6                                   # platform yazısı (daktilo)
 
 
 def vurus(t):
@@ -76,9 +76,9 @@ def kap(im, w, h, mx=0.5, my=0.5, z=1.0):
     return cv2.warpAffine(im, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
 
 
-K = {ad: Klip(ad, b) for ad, b in [("35897", 8.3), ("100859", 1.0), ("100869", 2.0), ("2541", 3.0), ("35889", 1.0),
-                                    ("101211", 1.5), ("4664", 1.0), ("100953", 0.5), ("18308", 3.0), ("34041", 2.0),
-                                    ("4119", 1.0)]}
+K = {ad: Klip(ad, b) for ad, b in [("35897", 9.0), ("44370", 6.0), ("100859", 1.0), ("100869", 2.0), ("2541", 3.0),
+                                    ("25145", 2.0), ("35889", 1.0), ("9294", 0.2), ("101211", 1.5), ("100953", 0.5),
+                                    ("18308", 3.0), ("44474", 4.5), ("4664", 1.0), ("34041", 2.0), ("9317", 3.0), ("4119", 1.0)]}
 
 
 def k(ad, g, w=W, h=H, mx=0.5, my=0.5, z=1.0):
@@ -209,63 +209,129 @@ for si, (a, b, m) in enumerate(ST):
     SOZ.append((a, b, imgs, zam, yer))
 
 
+GIRIS = ["pop", "kay", "dus", "bulanik", "kucul", "yuksel"]   # her dizenin kendi giriş hareketi; tekrar yok
+
+
 def soz(fr, t):
     for si, (a, b, imgs, zam, yer) in enumerate(SOZ):
         bit = b + (0.6 if si == len(SOZ) - 1 else 0)
         if a - 0.05 <= t < bit - 0.1:
             cik = np.clip((bit - 0.1 - t) / 0.25, 0, 1)
+            tur = GIRIS[si]
             for i, (al, col) in enumerate(imgs):
                 g = t - zam[i]
                 if g < 0:
                     continue
-                s = 1 + 0.3 * math.exp(-g * 12) * math.cos(g * 26)
-                op = min(1, g * 8) * cik
+                e = ease(g / 0.45); s, ox, oy, bl = 1.0, 0.0, 0.0, 0
+                if tur == "pop":
+                    s = 1 + 0.3 * math.exp(-g * 12) * math.cos(g * 26)
+                elif tur == "kay":
+                    ox = (1 - e) * (220 if i % 2 == 0 else -220)
+                elif tur == "dus":
+                    oy = -(1 - e) * 160 + math.sin(min(1, g / 0.45) * math.pi) * 12
+                elif tur == "bulanik":
+                    bl = int(18 * (1 - e))
+                elif tur == "kucul":
+                    s = 1 + 0.9 * (1 - e)
+                else:
+                    oy = (1 - ease(g / 0.9)) * 90
+                op = min(1, g * (3 if tur in ("bulanik", "yuksel") else 8)) * cik
                 x, y = yer[i]
+                al2, col2 = al, col
                 if abs(s - 1) > 0.01:
                     al2 = cv2.resize(al, None, fx=s, fy=s); col2 = cv2.resize(col, (al2.shape[1], al2.shape[0]))
-                else:
-                    al2, col2 = al, col
-                dx, dy = (al2.shape[1] - al.shape[1]) / 2, (al2.shape[0] - al.shape[0]) / 2
+                if bl > 0:
+                    al2 = cv2.GaussianBlur(al2, (0, 0), bl)
+                dx, dy = (al2.shape[1] - al.shape[1]) / 2 - ox, (al2.shape[0] - al.shape[0]) / 2 - oy
                 yapistir(fr, cv2.GaussianBlur(al2, (0, 0), 14), np.zeros(3, np.float32), x - dx, y - dy + 8, op * 0.8)
                 yapistir(fr, cv2.GaussianBlur(al2, (0, 0), 22), np.array(RENK[si][1], np.float32), x - dx, y - dy, op * 0.35)
                 yapistir(fr, al2, col2, x - dx, y - dy, op)
 
 
-def yazi_blok(metin, boy, renk, y):
-    f = ImageFont.truetype(FONT, boy)
-    im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im)
-    satir = metin.split("\n"); lh = boy * 1.2; yy0 = y - lh * len(satir) / 2
-    for i, s in enumerate(satir):
-        d.text((W / 2, yy0 + lh * (i + 0.5)), s, font=f, fill=255, anchor="mm")
-    a = np.asarray(im, np.float32) / 255
-    g = np.linspace(0, 1, H)[:, None, None]
-    c0, c1 = np.array(renk[0], np.float32), np.array(renk[1], np.float32)
-    rel = np.clip((g * H - (yy0 - 10)) / (lh * len(satir) + 20), 0, 1)
-    return a, c0 * (1 - rel) + c1 * rel
+# ---------- son yazı: kapaktaki daktilo yazısıyla aynı aile, harf harf yazılır ----------
+DAKTILO = os.path.join(BURA, "fonts", "SpecialElite-Regular.ttf")
 
 
-PLATFORM = yazi_blok("Spotify'da, YouTube Music'te\nve tüm platformlarda", 78, ((255, 226, 150), (255, 140, 90)), KAPAK_Y0 + W + 175)
+def daktilo_satir(metin, boy, aralik):
+    f = ImageFont.truetype(DAKTILO, boy)
+    d = ImageDraw.Draw(Image.new("L", (1, 1)))
+    ws = [d.textlength(c, font=f) for c in metin]
+    toplam = sum(ws) + aralik * (len(metin) - 1)
+    harfler, x = [], W / 2 - toplam / 2
+    for c, w in zip(metin, ws):
+        if c != " ":
+            im = Image.new("L", (int(w) + 20, int(boy * 1.5)), 0)
+            ImageDraw.Draw(im).text((10, int(boy * 0.15)), c, font=f, fill=255)
+            harfler.append((np.asarray(im, np.float32) / 255, x - 10))
+        else:
+            harfler.append((None, x))
+        x += w + aralik
+    return harfler
+
+
+SON1 = daktilo_satir("SPOTIFY'DA, YOUTUBE MUSIC'TE", 40, 9)
+SON2 = daktilo_satir("VE TÜM PLATFORMLARDA", 72, 6)
+SON_Y1, SON_Y2 = KAPAK_Y0 + W + 70, KAPAK_Y0 + W + 150
+
+
+def son_yazi(fr, t):
+    g = t - YAZI_T
+    if g < 0:
+        return
+    hiz = 0.045
+    for satir, y, renk, gec in ((SON1, SON_Y1, np.array([245, 232, 205], np.float32), 0.0),
+                                (SON2, SON_Y2, np.array([255, 196, 110], np.float32), len(SON1) * hiz + 0.1)):
+        for j, (al, x) in enumerate(satir):
+            if al is None:
+                continue
+            gg = g - gec - j * hiz
+            if gg < 0:
+                break
+            op = min(1, gg / 0.05)
+            vur = int(6 * math.exp(-gg * 30))            # tuşa basılınca hafif çökme
+            yapistir(fr, cv2.GaussianBlur(al, (0, 0), 10), np.zeros(3, np.float32), x, y + 6, op * 0.8)
+            yapistir(fr, cv2.GaussianBlur(al, (0, 0), 16), np.array([255, 150, 60], np.float32), x, y, op * 0.5)
+            yapistir(fr, al, renk, x, y + vur, op)
+
+
 _kf = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 30)
 _ki = Image.new("L", (W, 60), 0); ImageDraw.Draw(_ki).text((W / 2, 30), "ZİFİR  —  YOLUN SONUNDA", font=_kf, fill=255, anchor="mm")
 KUNYE = np.asarray(_ki, np.float32) / 255
 
 
-# ---------- sahneler ----------
-SON_P = None
+# ---------- kurgu: dize başlarında ve vuruşlarda kesme; her klip bir kez ----------
+def vb(n):                                       # n. vuruşun video zamanı
+    return BEAT0 + n * B - T0
+
+
+PLAN = [(0.0, "yuruyus"), (vb(12), "deniz"), (ST[1][0], "serit"), (vb(21), "pencere"), (ST[2][0], "geri"),
+        (vb(29), "dalga"), (ST[3][0], "izgara"), (vb(37), "sarilma"), (ST[4][0], "iris"), (vb(44), "kuslar"),
+        (ST[5][0], "final")]
+SATIR_BAS = {a for a, _, _ in ST[1:]}
+RNG = np.random.default_rng(11)
+PATLA = (RNG.normal(0, 1, (70, 2)) * [340, 260] + [0, -120]).astype(np.float32)
+KUS = (np.c_[RNG.uniform(-0.1, 1.0, 46) * W, RNG.uniform(0.55, 1.05, 46) * H]).astype(np.float32)
+KUS_V = np.c_[RNG.uniform(80, 200, 46), RNG.uniform(-260, -120, 46)].astype(np.float32)
+UFUK = np.c_[np.linspace(-0.1, 1.1, 40) * W, np.full(40, 0.415 * H)].astype(np.float32)
+SERIT_X = [W / 3, 2 * W / 3]
 
 
 def sahne(i, t):
-    global SON_P
-    a = KES[i]; b = KES[i + 1] if i + 1 < len(KES) else SURE
-    g, u = t - a, (t - a) / (b - a)
+    a = PLAN[i][0]; b = PLAN[i + 1][0] if i + 1 < len(PLAN) else SURE
+    tur = PLAN[i][1]; g, u = t - a, (t - a) / (b - a)
     v = vurus(t); P, op = None, 1.0
-    if i == 0:   # gün batımında kıyıda yürüyen adam (siluet); kapaktaki S kıvrımı çizilir
-        fr = k("35897", g, mx=0.42, my=0.5, z=1.05 + 0.08 * u + 0.02 * v)
-        P, op = dizi(YOL[0], 0, ease(g / 3.6))
-    elif i == 1:  # telefon kulübesi: o zaman ikisi / şimdi boş kulübe yağmurda / içinde şehir taşıyan adam
+    if tur == "yuruyus":      # kıyıda yürüyen adam; kapaktaki S kıvrımı noktalarla çizilir
+        fr = k("35897", g, mx=0.42, my=0.5, z=1.05 + 0.06 * u)
+        P, op = dizi(YOL[0], 0, ease(g / 2.2))
+    elif tur == "deniz":      # gün batımında denizin üstünde alçak uçuş; ufukta noktalar akar
+        fr = k("44370", g, mx=0.55, my=0.45, z=1.1 - 0.06 * u)
+        kay = (g * 260) % (W * 1.2 / 39)
+        P = UFUK + [-kay, 0]; P = P[(P[:, 0] > -20) & (P[:, 0] < W + 20)]
+        op = np.clip(1 - np.abs(P[:, 0] - W / 2) / (W * 0.6), 0, 1) * ease(g / 0.5)
+    elif tur == "serit":      # telefon kulübesi üçlemesi; ek yerlerinden noktalar yağar
         fr = np.zeros((H, W, 3), np.float32); sw = W // 3
         for j, (ad, mx) in enumerate([("100859", 0.5), ("100869", 0.47), ("2541", 0.52)]):
-            gg = ease((g - j * 0.586) / 0.35)
+            gg = ease((g - j * B) / 0.35)
             if gg <= 0:
                 continue
             p = k(ad, g, sw, H, mx, 0.5, 1.0 + 0.06 * u)
@@ -274,72 +340,87 @@ def sahne(i, t):
             if off > 0: p[:off] = 0
             elif off < 0: p[off:] = 0
             fr[:, j * sw:(j + 1) * sw] = p
-        P, op = dizi(YOL[1], max(0, ease(g / 4.6) - 0.5), ease(g / 4.6))
-    elif i == 2:  # "dönemedim": kıyıdaki adamın önünde dalgalar geri sarılmaya çalışır, olmaz; nokta halkası kapanmaz
-        if g < 1.5:   d = g
-        elif g < 2.2: d = 1.5 - (g - 1.5) * 1.7
-        elif g < 2.8: d = 0.31 + (g - 2.2) * 1.2
-        elif g < 3.3: d = 1.03 - (g - 2.8) * 1.4
-        else:         d = 0.33 + (g - 3.3) * 0.9
+        ys = (np.arange(24) * 90 + g * 520) % (H + 200) - 100
+        P = np.vstack([np.c_[np.full(24, x), ys + j * 45] for j, x in enumerate(SERIT_X)]).astype(np.float32)
+        op = ease(g / 0.6) * np.clip(1 - np.abs(P[:, 1] - H / 2) / (H * 0.55), 0, 1)
+    elif tur == "pencere":    # pencerede gün batımı; nokta yok, yalnız yavaş yaklaşma
+        fr = k("25145", g, mx=0.36, my=0.5, z=1.05 + 0.12 * ease(u))
+    elif tur == "geri":       # "dönemedim": dalgalar bir kez geri sarılmaya çalışır, takılır, geri dönemez
+        if g < 1.3:   d = g
+        elif g < 1.9: d = 1.3 - (g - 1.3) * 1.6
+        elif g < 2.2: d = 0.34
+        else:         d = 0.34 + (g - 2.2) * 0.5
         fr = k("35889", d, mx=0.66, my=0.5, z=1.04)
-        hed = 0.93 * ease(g / 1.5) if g < 1.5 else 0.93 - 0.25 * math.sin(min(1, (g - 1.5) / 1.8) * math.pi) ** 2
+        hed = 0.93 * ease(g / 1.3) if g < 1.3 else 0.93 - 0.3 * ease((g - 1.3) / 0.6)
         P, op = dizi(YOL[2], 0, hed)
-    elif i == 3:  # "çok özledim": 2×2 anılar, her vuruşta biri yanar; noktalar yanan karenin çevresinde
+    elif tur == "dalga":      # dalga kayaya çarpar; noktalar çarpma anında dağılır
+        fr = k("9294", g, mx=0.42, my=0.55, z=1.06)
+        gg = ease(g / 1.2)
+        P = np.array([W * 0.5, H * 0.6], np.float32) + PATLA * gg + [0, 300 * g * g]
+        op = np.clip(1 - g / 1.7, 0, 1) * np.ones(len(P))
+    elif tur == "izgara":     # anılar vuruşlarda tek tek yerine oturur; noktalar ek yerlerini bir kez çizer
         fr = np.zeros((H, W, 3), np.float32); tw, th = W // 2 - 6, H // 2 - 6
-        aktif = int((t + T0 - BEAT0) / B) % 4
-        for j, (ad, mx) in enumerate([("101211", 0.55), ("4664", 0.3), ("100953", 0.5), ("18308", 0.42)]):
+        for j, (ad, mx) in enumerate([("101211", 0.55), ("100953", 0.5), ("18308", 0.42), ("44474", 0.55)]):
+            gg = ease((g - j * B) / 0.3)
+            if gg <= 0:
+                continue
             x0 = (j % 2) * (W // 2) + 3; y0 = (j // 2) * (H // 2) + 3
             p = k(ad, g, tw, th, mx, 0.5, 1.0 + 0.05 * u)
-            fr[y0:y0 + th, x0:x0 + tw] = p * (1.0 if j == aktif else 0.42)
-        x0 = (aktif % 2) * (W // 2) + 3; y0 = (aktif // 2) * (H // 2) + 3
-        P = dikdortgen(x0 + 14, y0 + 14, x0 + tw - 14, y0 + th - 14)
-        gg = ((t + T0 - BEAT0) % B) / B
-        P, op = dizi(P, 0, ease(gg / 0.6))
-    elif i == 4:  # dağın tepesinde gün batımını izleyen adam: karanlıktan açılan daire
-        im = k("34041", g, mx=0.5, my=0.4, z=1.15 - 0.1 * u)
+            s = 0.85 + 0.15 * gg
+            ph, pw = int(th * s), int(tw * s)
+            p = cv2.resize(p, (pw, ph))
+            yy0, xx0 = y0 + (th - ph) // 2, x0 + (tw - pw) // 2
+            fr[yy0:yy0 + ph, xx0:xx0 + pw] = p * gg
+        haci = np.vstack([np.linspace((W / 2, 20), (W / 2, H - 20), 34), np.linspace((20, H / 2), (W - 20, H / 2), 20)])
+        P, op = dizi(haci.astype(np.float32), 0, ease((g - 4 * B) / 0.8))
+    elif tur == "sarilma":    # altın gün batımında sarılan çift; nokta yok
+        fr = k("4664", g, mx=0.3, my=0.5, z=1.12 - 0.08 * ease(u))
+    elif tur == "iris":       # dağın tepesindeki adam; daire noktalardan bir halka olarak açılır
+        im = k("34041", g, mx=0.5, my=0.4, z=1.15 - 0.08 * u)
         r = ease(g / 0.9) * 1400
         m = np.zeros((H // 4, W // 4), np.float32); cv2.circle(m, (W // 8, int(H * 0.33) // 4), int(r / 4), 1, -1)
         fr = im * cv2.resize(cv2.GaussianBlur(m, (0, 0), 6), (W, H))[..., None]
-        P, op = dizi(YOL[4], max(0, ease(g / 3.6) - 0.65), ease(g / 3.6))
-    else:        # "görmem yine": gün batımı → noktalar kapaktaki yerlerine uçar, arka plan albüm kapağına döner
+        if r < 1300:
+            n = 44; aci = np.linspace(0, 2 * math.pi, n, endpoint=False) + g
+            P = np.c_[W / 2 + r * np.cos(aci), H * 0.33 + r * np.sin(aci)].astype(np.float32)
+            op = np.clip(1 - r / 1300, 0, 1) * np.ones(n)
+    elif tur == "kuslar":     # gün batımında martılar; noktalar onlarla birlikte havalanır
+        fr = k("9317", g, mx=0.5, my=0.5, z=1.0 + 0.04 * u)
+        P = KUS + KUS_V * g
+        op = np.clip(g / 0.4, 0, 1) * np.clip(1 - g / 2.4, 0, 1) * np.ones(len(P))
+    else:                     # "görmem yine": noktalar kapaktaki yerlerine uçar, arka plan albüm kapağına döner
         fr = k("4119", g, mx=0.5, my=0.5, z=1.04 + 0.05 * u)
-        tt = t
-        kg = ease_io((tt - (KAPAK_TAM - 1.1)) / 1.1)
+        kg = ease_io((t - (KAPAK_TAM - 1.1)) / 1.1)
         if kg > 0:
             fr = fr * (1 - kg) + KAPAK * kg
         P0 = YOL[5]
-        if tt < KAPAK_GIR:
+        if t < KAPAK_GIR:
             P, op = dizi(P0, 0, ease(g / 2.3))
         else:
             n = min(len(P0), NH)
-            hed = HEDEF[:n]; bas_ = P0[:n]
-            gec = np.array([ease_io((tt - KAPAK_GIR - 0.012 * j) / 1.3) for j in range(n)])[:, None]
-            yay = np.sin(gec * math.pi) * np.array([[0, -90]], np.float32)
-            P = bas_ * (1 - gec) + hed * gec + yay
+            gec = np.array([ease_io((t - KAPAK_GIR - 0.012 * j) / 1.3) for j in range(n)])[:, None]
+            P = P0[:n] * (1 - gec) + HEDEF[:n] * gec + np.sin(gec * math.pi) * np.array([[0, -90]], np.float32)
             op = np.ones(n)
-            if tt > KAPAK_TAM:
+            if t > KAPAK_TAM:
                 v *= 0.5
-    if P is not None:
+    if P is not None and len(P):
         nokta_ciz(fr, P, op, v, tohum=i, t=t)
     return fr
 
 
 def kare(f):
     t = f / FPS
-    i = max(j for j, s in enumerate(KES) if s <= t)
+    i = max(j for j, s in enumerate(PLAN) if s[0] <= t)
     fr = sahne(i, t)
-    g = t - KES[i]
-    if i > 0 and g < 0.1:
-        fl = (1 - g / 0.1) * 0.5
+    g = t - PLAN[i][0]
+    if i > 0 and g < 0.1:                        # dize başında güçlü, vuruş kesmesinde hafif ışık
+        fl = (1 - g / 0.1) * (0.5 if PLAN[i][0] in SATIR_BAS else 0.18)
         fr = fr * (1 - fl) + 255 * fl
     soz(fr, t)
     ko = 0.8 * (1 - ease_io((t - (KAPAK_TAM - 1.2)) / 0.8))
     if ko > 0:
         yapistir(fr, KUNYE, np.array([235, 225, 215], np.float32), 0, int(H * 0.715) - 30, ko)
-    if t > YAZI_T:
-        pa = ease((t - YAZI_T) / 0.6)
-        yapistir(fr, cv2.GaussianBlur(PLATFORM[0], (0, 0), 14), np.zeros(3, np.float32), 0, 8, pa * 0.8)
-        yapistir(fr, PLATFORM[0], PLATFORM[1], 0, int(26 * (1 - pa)), pa)
+    son_yazi(fr, t)
     if t < 0.2:
         fr *= t / 0.2 * 0.6 + 0.4
     if t > SURE - 0.4:
