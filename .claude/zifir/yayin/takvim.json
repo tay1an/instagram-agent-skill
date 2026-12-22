@@ -825,6 +825,19 @@
       "not": "Uzak çapa satırları + melodi (58,9-86,7 sn), hikâyeli, sonda büyük platform kartı · kullanıcı onayı 21 Aralık: 'İkisini de şimdi paylaş. Hashtag olmasın.'",
       "medya_id": "18130968952928698",
       "yayin_zamani": "2026-12-21 16:45"
+    },
+    {
+      "id": "2026-12-22-reel-57-ys-showreel",
+      "tur": "reel",
+      "zaman": "2026-12-22 18:00",
+      "medya": [
+        ".claude/zifir/medya/57-ys-showreel.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/57-ys-showreel-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.",
+      "durum": "yayinlandi",
+      "not": "YS 1. nakarat showreel v3 (30,25-60,9 sn): erkek siluet, kapak noktaları, final albüm kapağı, daktilo platform yazısı · 22 Aralık: kullanıcı kendisi paylaştı ('Paylaştım ben onu'), elle işaretlendi",
+      "yayin_zamani": "2026-12-22 (elle)"
     }
   ]
 }
