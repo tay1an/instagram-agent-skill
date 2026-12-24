@@ -851,6 +851,18 @@
       "durum": "yayinlandi",
       "not": "YS 1. kıta sonu → nakarat girişi (16,15-39,85 sn), yılbaşı gecesi hikâyesi, 10 kesme, kapak + daktilo platform yazısı · kullanıcı kendisi paylaştı, açıklamayı kendisi yazdı · 23 Aralık raporu: DhQ3rWWpJZE 1993 izlenme (1,6x)",
       "yayin_zamani": "2026-12-22 (elle)"
+    },
+    {
+      "id": "2026-12-24-reel-59-ys-algotur",
+      "tur": "reel",
+      "zaman": "2026-12-24 12:13",
+      "medya": [
+        ".claude/zifir/medya/59-ys-algotur.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/59-ys-algotur-kapak.jpg",
+      "aciklama": "zifir · yolun sonunda. spotify'da, youtube music'te ve tüm platformlarda.",
+      "durum": "bekliyor",
+      "not": "YS 2. kıta (61,15-84,45 sn), özledim kalıbı, Coverr görüntüleri, 10 kesme, kapak + daktilo platform yazısı · kullanıcı onayı 24 Aralık: 'Son oluşturduğunu paylaş şimdi', açıklama yalnızca şarkıyı duyursun"
     }
   ]
 }
