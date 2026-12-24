@@ -79,6 +79,27 @@ dönüşümü ayrıca izlenecek.
 
 ## Geçmiş analizler
 
+### 24 Aralık 2026 (23 Aralık raporu)
+- 43 takipçi (+6, 21 Aralık'a göre) · medyan 1228 · haftalık izlenme 6056 (-832), erişim 5358, kaydetme 53, paylaşma 22, yorum 4
+- **En iyi yeni: 22 Aralık 58-ys-özledim (DhQ3rWWpJZE), kullanıcı elle paylaştı:** 1993 izlenme (1,6x, 1 günlük veri),
+  17 kaydetme (%0,97), 9 paylaşma (%0,51), 4 yorum, 6,0 sn. Kalıp: video ilk karede vokalle açılıyor ("Bi bilsen ah ne çok
+  özledim seni"), gerçek görüntü, ~2,3 sn'de bir kesme (10 plan), yılbaşı gecesi hikâyesi, sonda kapak + platform yazısı.
+  Açıklamayı kullanıcı kendisi yazdı ("Son şarkım Yolun Sonunda şimdi tüm müzikal platformlarda 🙌"); iki fark aynı anda
+  değişti, hangisinin etkili olduğu kesin değil.
+- 22 Aralık 57-ys-showreel (DhPrIWAJAbr): 1303 (1,1x), 10 kaydetme, 7 paylaşma, 6,5 sn. Kesme sıklığı ~3-5 sn, nokta/kapak
+  efekti; ortalamada kaldı. Kullanıcı "1200'de doygunluğa ulaştı" dedi.
+- **En kötü: 21 Aralık 55-ys-hikaye (DhNnOMqiaQb) 37 ve 56-uzak-hikaye (DhNnS0WOmql) 158:** ikisi 1 dakika arayla
+  paylaşıldı. 11 Aralık'taki çift paylaşım da 174 + 157 kalmıştı. Eğilim güçleniyor: **aynı gün/aynı saat iki reel
+  ikisini de öldürüyor.** Günde en fazla 1 reel, aralarında en az ~20 saat.
+- Galaksi (20 Ara) 1247 (1,0x) ama kaydetme/erişim %1,6 ile dönemin en yüksek kaydetme oranı.
+- Takip dönüşümü hâlâ çok düşük (~1.200 izlenmede 1 takipçi). Kullanıcıyla konuşuldu: videolarda takip edilecek bir
+  "kişi" yok; yüz göstermeden Zifir'in kendisinin olduğu (eller, defter, ses) kişisel reel önerildi.
+- Görüntü kaynağı: Mixkit sık istekte Cloudflare 429 veriyor (geçici); Coverr anahtarsız ve 1080p, ana kaynak yapıldı.
+  Pexels yeni API anahtarı vermiyor.
+- Takvimde bekleyen paylaşım yok. Hazır: 59-ys-al-götür (2. kıta 61,15-84,45 sn, özledim kalıbı, Coverr görüntüleri),
+  kullanıcı onayı bekliyor. Sıradaki tek deney değişkeni: aynı özledim kalıbı + standart açıklama yerine kısa duygusal
+  açıklama ("her şeyimi verdim. bir tek söylemeyi beceremedim."), 19:00-21:00, önceki reel'den en az 20 saat sonra.
+
 ### 21 Aralık 2026 (20 Aralık raporu)
 - 37 takipçi (+1) · medyan 1145 · haftalık izlenme 7436 (-506), erişim 6500, kaydetme 49 (-8), paylaşma 19 (+1)
 - **En iyi yeni: 16 Aralık 43-bugu (yeni kesim, 3 plan gerçek görüntü, satır sonunda biter):** 1586 (1,4x),

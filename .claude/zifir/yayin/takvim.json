@@ -838,6 +838,19 @@
       "durum": "yayinlandi",
       "not": "YS 1. nakarat showreel v3 (30,25-60,9 sn): erkek siluet, kapak noktaları, final albüm kapağı, daktilo platform yazısı · 22 Aralık: kullanıcı kendisi paylaştı ('Paylaştım ben onu'), elle işaretlendi",
       "yayin_zamani": "2026-12-22 (elle)"
+    },
+    {
+      "id": "2026-12-22-reel-58-ys-ozledim",
+      "tur": "reel",
+      "zaman": "2026-12-22 21:00",
+      "medya": [
+        ".claude/zifir/medya/58-ys-ozledim.mp4"
+      ],
+      "kapak": ".claude/zifir/medya/58-ys-ozledim-kapak.jpg",
+      "aciklama": "Son şarkım Yolun Sonunda şimdi tüm müzikal platformlarda 🙌",
+      "durum": "yayinlandi",
+      "not": "YS 1. kıta sonu → nakarat girişi (16,15-39,85 sn), yılbaşı gecesi hikâyesi, 10 kesme, kapak + daktilo platform yazısı · kullanıcı kendisi paylaştı, açıklamayı kendisi yazdı · 23 Aralık raporu: DhQ3rWWpJZE 1993 izlenme (1,6x)",
+      "yayin_zamani": "2026-12-22 (elle)"
     }
   ]
 }
