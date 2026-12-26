@@ -1264,6 +1264,17 @@
       "notu": "Kullanıcı onayladı, hemen paylaşım. Mixkit müziği, telifsiz stok.",
       "medya_id": "17916728292656835",
       "yayin_zamani": "2026-12-15 08:00"
+    },
+    {
+      "id": "2026-12-26-hikaye-susam-yagi",
+      "tur": "hikaye",
+      "zaman": "2026-12-26 16:30",
+      "medya": [
+        ".claude/instagram/gorseller/hikaye-2026-12-26-susam-yagi.jpg"
+      ],
+      "durum": "bekliyor",
+      "kanca": "Bu mühürlü şişenin içindekini bilen çok az.",
+      "notu": "Kullanıcı onayladı, hemen otomatik paylaşım."
     }
   ]
 }
