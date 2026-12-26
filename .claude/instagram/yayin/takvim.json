@@ -1272,9 +1272,9 @@
       "medya": [
         ".claude/instagram/gorseller/hikaye-2026-12-26-susam-yagi.jpg"
       ],
-      "durum": "bekliyor",
+      "durum": "elle",
       "kanca": "Bu mühürlü şişenin içindekini bilen çok az.",
-      "notu": "Kullanıcı onayladı, hemen otomatik paylaşım."
+      "notu": "GitHub Actions devre dışı olduğu için kullanıcı elle paylaşacak."
     }
   ]
 }
